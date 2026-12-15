@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "release": "car-o03-release21",
+  "author": {
+    "name": "Won Chul Yang",
+    "affiliation": "Independent Researcher",
+    "email": "wcy0969@gmail.com",
+    "orcid": "0009-0004-6447-2688"
+  },
+  "certificate_count": 9,
+  "total_certificate_bytes": 174660,
+  "certificates": [
+    {
+      "file": "data/results_l1b_general.json",
+      "filename": "results_l1b_general.json",
+      "bytes": 40096,
+      "sha256": "136aaa83603615bf2b00c07014e5447b12d00f3f9652306acaa0523802e4e7f3",
+      "lf_only": true,
+      "description": "General-k shifts (38 fixed-k lines), n=4..8 (25/25), Theorem B1/B2/B3/B4, (9,1)/(9,2) probes"
+    },
+    {
+      "file": "data/results_l1b_n9.json",
+      "filename": "results_l1b_n9.json",
+      "bytes": 8402,
+      "sha256": "d0d6ee50757495e3f78124cd81e371d9c497a34803467544f10afb8d5c4ab96c",
+      "lf_only": true,
+      "description": "D_9(2) not in Z (5-adic CRT), n=9 (k=4..8), (9,1) r2>=1 residue & barriers, D_10(k>=4) proved"
+    },
+    {
+      "file": "data/results_n10_k3.json",
+      "filename": "results_n10_k3.json",
+      "bytes": 10212,
+      "sha256": "ffc9f3a9ddf48b8a087ea74735498100cabd1a6be8323200d92d535d07367848",
+      "lf_only": true,
+      "description": "D_10(3) not in Z (dual-modulus T1/T2 CRT, 8944 r2_eq1 keys, sealing n=10 for k>=3)"
+    },
+    {
+      "file": "data/results_n9_k1.json",
+      "filename": "results_n9_k1.json",
+      "bytes": 10088,
+      "sha256": "86c485c9d8848d53e7e96bb757c751c1f371d7ab0efd1cce892aec9ddadc9c74",
+      "lf_only": true,
+      "description": "(9,1) r2=0 tau=1,2,3 & b3=2 closures mod P=3^{126}+2, KG(9,4)/H1 c_k & mixed-CRT map"
+    },
+    {
+      "file": "data/results_k13_32_n11.json",
+      "filename": "results_k13_32_n11.json",
+      "bytes": 49201,
+      "sha256": "f2780af162469597b596928a7f94867857c329ae3edecc79e156642068801371",
+      "lf_only": true,
+      "description": "D_11(k) not in Z for k=6..10 (stabilized k>=10), p=17 periods (4,4,32,32,64,64,64), p=257 A_1 flip, 1012 slack"
+    },
+    {
+      "file": "data/results_n11_k5.json",
+      "filename": "results_n11_k5.json",
+      "bytes": 4869,
+      "sha256": "6e74f7e2664287c32e9fa3d5aa7e057214b9899e729abe0c691f8c095d3d03fb",
+      "lf_only": true,
+      "description": "D_11(5) not in Z (dual-modulus DecMod CRT over {3,5,7,11}, sealing n=11 for k>=5)"
+    },
+    {
+      "file": "data/results_k18_p257.json",
+      "filename": "results_k18_p257.json",
+      "bytes": 34541,
+      "sha256": "fb9f09032db05b5986d447b455f241eaecd6883613045c6df6c6485f1e233645",
+      "lf_only": true,
+      "description": "k=18 at p=257 partial conditional reduction (k18_resolved=false, 38 certified k)"
+    },
+    {
+      "file": "data/results_n9_k1_4plus5.json",
+      "filename": "results_n9_k1_4plus5.json",
+      "bytes": 4578,
+      "sha256": "98ddcd61bb4e94ded7d31f20365611d9b080d737e887f43d4094c4749c9eabe8",
+      "lf_only": true,
+      "description": "D_9(1) not in Z proved via 8-thread Rust 4+5 bipartite evaluation mod P & Q (sealing all n<=9)"
+    },
+    {
+      "file": "data/results_n12_k11.json",
+      "filename": "results_n12_k11.json",
+      "bytes": 12673,
+      "sha256": "ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e",
+      "lf_only": true,
+      "description": "D_12(k) not in Z for k>=11 via (8-E)*S=(64-E^2)*q & dual-modulus 3-prime Montgomery NTT"
+    }
+  ]
+}

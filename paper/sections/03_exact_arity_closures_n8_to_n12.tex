@@ -1,0 +1,162 @@
+\section{Exact Arity Closures for Small and Stabilized Arities}\label{sec:exact-closures}
+
+To verify Theorem~\ref{thm:main-exact}, we replay all $25$ baseline pairs for $4 \le n \le 8$ directly and establish non-integrality for $(9,1)$, $(9,2)$, $(10, k \ge 3)$, $(11, k \ge 5)$, and $(12, k \ge 11)$ via modulus and shifted-fraction bounds. Table~\ref{tab:finite-certs} summarizes the primary moduli, quotient bounds, bit margins, and modular checksums across the non-baseline closures $n = 9..12$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of finite-arity non-integrality certificates for $n = 9..12$. Bit lengths and margins compare the quotient residue $q_0$ (or truncated residue $q_{0,\mathrm{trunc}}$ at $n = 12$) against upper bound $q_{\max}$.}
+\label{tab:finite-certs}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l@{\hspace{4pt}}>{\raggedright\arraybackslash}p{18mm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{24mm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{28.5mm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{24.5mm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{24.5mm}@{}}
+\toprule
+Pair $(n,k)$ & $\gcd(e_{(k)},n)$ & $M'(n,k)$ bits & Modulus $T$ & Margin (bits) & $q_0 \bmod (10^9+7)$ \\
+\midrule
+$(9, 1)$ & $9$ & $200$ (prime $P$) & $P = 3^{126}+2$ & Exact $\bmod\, P$ & N/A ($\tilde{\Delta} \not\equiv 0$) \\
+$(9, 2)$ & $9$ & $19{,}073$ & $5^{30100},\allowbreak\; 5^{30110}$ & $+9,\; +34$ & $905402134$ ($T_2$) \\
+$(10, 3)$ & $5$ & $619{,}696$ & $a_8^9 a_7^{21},\allowbreak\; a_8^9 a_7^{21} a_5$ & $+562,\allowbreak\; +1{,}145$ & $277836500,\allowbreak\; 475963253$ \\
+$(10, 4)$ & $5$ & Growing to $k=9$ & $a_8^9$ & $+7{,}251$ & $690406428$ \\
+$(10, 5..9)$ & $5$ ($k=5..9$) & Growing to $k=9$ & $a_8^8$ vs.\ $a_8^8 a_7$ & $91{,}911\text{--}167{,}557$ & Dual-$T$ verified \\
+$(11, 5)$ & $11$ & $[15283842,\allowbreak\, 15283913]$ & $T_1,\; T_2$ (3,5,7,11) & $\ge +43{,}550,\allowbreak\; \ge +46{,}043$ & $428259169,\allowbreak\; 49138609$ \\
+$(11, 6..10)$ & $11$ & Growing to $k=10$ & $T_1, T_2 \mid a_9^9,\allowbreak\; T_3 \mid a_9^9 a_8$ & $93{,}342\text{--}537{,}202$ ($2^{1012} W_0$) & Triple-$T$ verified \\
+$(12, \ge 11)$ & $3$ & $\ge 1.611 \times 10^8$ & $T_*' \mid T_* \mid E^2$ & $+607{,}359,\allowbreak\; +619{,}806$ (trunc.) & $147301537,\allowbreak\; 922728589$ (trunc.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baseline Exact Pairs for Small Arities}\label{subsec:baseline-n4-to-n8}
+
+By Proposition~\ref{prop:stabilization-tiers}, for each $n \in \{4, 5, 6, 7, 8\}$ it suffices to verify $D_n(k) \notin \mathbb{Z}$ on the $n-1$ widths $1 \le k \le n - 1$, yielding $3 + 4 + 5 + 6 + 7 = 25$ independent exact cases. Release~20 \cite[Theorem~6.2]{Yang2026R20} established all $25$ cases by exact cover-polynomial evaluation. Here all $25$ pairs are independently replayed in pure integer arithmetic, confirming $\gcd(\Delta(n,k), M'(n,k)) = 1$ and $D_n(k) \notin \mathbb{Z}$ throughout.
+
+For reference cross-validation of diffuse polynomials across widths, at $n = 6$ the last six decimal digits of $(12\,\Delta(6,k)) \bmod M(6,k)$ for $k = 1..5$ are $(677028,\allowbreak 404823,\allowbreak 594331,\allowbreak 503744,\allowbreak 311820)$. At $n = 7$ ($k = 1..6$) the last six decimal digits of $(14\,\Delta(7,k)) \bmod M(7,k)$ are $(165918,\allowbreak 062918,\allowbreak 073468,\allowbreak 354003,\allowbreak 047176,\allowbreak 056652)$. At $n = 8$, the $238$-vertex diffuse covering graph $\Cover_8[\mathrm{diffuse}]$ reduces under upper-shadow and middle-layer folding to a $224$-term bivariate polynomial spanning $2{,}495{,}528$ intersecting families at $r_2 = 1$ together with $16{,}775{,}500$, $15{,}176{,}014$, and $143{,}992$ families at $(r_2=0, \tau=1,2,3)$, matching the $12$-digit suffixes of $(16\,\Delta(8,k)) \bmod M(8,k)$ across $k = 1..7$, namely
+\begin{align*}
+  (253895255265,\;& 048942829322,\; 876808102715,\; 285619575938,\\
+  &872372660902,\; 069907546584,\; 356284777427).
+\end{align*}
+
+\subsection{Complete Closure of Arity Nine}\label{subsec:closure-n9}
+
+Arity $n = 9$ stabilizes at $k \ge 8$. The range $k \ge 3$ was closed in Release~20 \cite[Section~6.3 and Theorem~6.3]{Yang2026R20}, giving $(9,3)$ residue $q_0(a_7^8 a_6^6) \equiv 325748103 \pmod{10^9+7}$. Here $k = 3$ is inherited from \cite[Section~6.3]{Yang2026R20} while $k = 4..8$ are independently replayed modulo $a_7^7$ ($k = 4$) and $a_7^6$ ($k = 5..8$), yielding $q_0 \bmod (10^9+7)$ residues $(892394464,\allowbreak 597569492,\allowbreak 79862846,\allowbreak 610974914,\allowbreak 200515198)$. Closing $(9,2)$ and $(9,1)$ completes all $k \ge 1$ for $n = 9$.
+
+\begin{proposition}[Non-integrality of $D_9(2)$]\label{prop:n9-k2}
+For $(n,k) = (9,2)$, $M'(9,2) \nmid \Delta(9,2)$ and $D_9(2) \notin \mathbb{Z}$.
+\end{proposition}
+
+\begin{proof}
+At $n = 9, k = 2$, $\gcd(M(9,2), 18) = 9$ and the reduced denominator is $M'(9,2) = 3^{126} \cdot 5^{8128} + 2$, a $5{,}742$-digit ($19{,}073$-bit) integer whose prime factors up to $10^7$ are $\{1931, 6451\}$, neither collapsing the upper-shadow layers. Factoring out $G_9(2) = a_7^{28} a_6^{56} a_5^{70}$ yields $W_0(9,2) = a_7^8 a_6^{28} a_5^{56}$ ($88{,}951$ bits, with $v_5(W_0) = 36{,}736$), strict upper ceiling $U_{\mathrm{tight}}(9,2) < 2 W_0$ ($88{,}951$ bits), and $q_{\max} = \lfloor U_{\mathrm{tight}}(9,2)/M'(9,2) \rfloor$ ($69{,}878$ bits).
+
+We partition all intersecting families $\mathcal{F}$ on $\Cover_9[\mathrm{diffuse}]$ disjointly by edge count $r_2 = |\mathcal{F}_2|$, triple count $b_3 = |\mathcal{F}_3|$, and (when $b_3 \ge 3$) covering number $\tau(\mathcal{F}_3)$ of the triple hypergraph $\mathcal{F}_3$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item $r_2 \ge 2$ aggregates into a $387$-term exact profile,
+\item $r_2 = 1$ aggregates into a $1{,}032$-term exact profile via $2{,}332$ bipartite upper-set masks $B(7,3)$, and
+\item $r_2 = 0$ splits into six disjoint subsectors: $b_3 = 0$ ($9$ Erd\H{o}s--Ko--Rado $4$-set stars of size $56 > 55$), $b_3 = 1$ ($84$ single triples, pairing with $4$-set vertex stars of size $47..50$ plus $165$ non-star $K_6$ profiles at $i_{\mathrm{sz}} = 47$), $b_3 = 2$ ($756$ adjacent pairs plus $1{,}890$ single-point-intersecting pairs processed by dynamic programming), and $b_3 \ge 3$ decomposed into $\tau(\mathcal{F}_3) = 3$ ($472{,}614$ exact triple families), $\tau(\mathcal{F}_3) = 1$ ($9$ vertex stars, $12{,}346$ $S_8$-orbits), and $\tau(\mathcal{F}_3) = 2$ ($1{,}044$ seven-vertex graph orbits plus $9{,}609$ cached connected components).
+\end{enumerate}
+Summing all sectors and subtracting $\tilde{d}_{\mathrm{act}}(9,2)$ modulo the nested $5$-adic moduli $T_1 = 5^{30100}$ ($69{,}891$ bits) and $T_2 = 5^{30110}$ ($69{,}914$ bits), each coprime to $M'(9,2)$, gives quotient residues $q_0(T_1)$ ($69{,}887$ bits, margin $+9$ bits over $q_{\max}$) and $q_0(T_2)$ ($69{,}912$ bits, margin $+34$ bits over $q_{\max}$, $q_0(T_2) \equiv 905402134 \pmod{10^9+7}$) with $q_0(T_2) \equiv q_0(T_1) \pmod{T_1}$. By Proposition~\ref{prop:quotient-criterion}, $D_9(2) \notin \mathbb{Z}$.
+\end{proof}
+
+At $(9,1)$, $5$-adic quotient bounds fail because $W_0(9,1)$ is far smaller relative to $3^{e}$ cancellations and $M'(9,1) = P = 3^{126} + 2$ has only $200$ bits. Instead, $P$ itself serves as an exact prime modulus.
+
+\begin{theorem}[Non-integrality of $D_9(1)$ via Pocklington prime and $(4+5)$-bipartite evaluation]\label{thm:n9-k1}
+The integer $P = M'(9,1) = 3^{126} + 2$ is prime, and $\Delta(9,1) \not\equiv 0 \pmod{P}$. Consequently $D_9(1) \notin \mathbb{Z}$.
+\end{theorem}
+
+\begin{proof}
+Since $a_8 = A(1,8) = 3^{S(8,1)2^7} = 3^{128}$, we have $M(9,1) = 3^{128} + 18$, $g = \gcd(3^{128}, 9) = 9$, and $M'(9,1) = 3^{126} + 2 = P$, a $61$-digit integer satisfying $P \equiv 3 \pmod{8}$. Define
+\[
+  F = 2 \cdot 5 \cdot 29 \cdot 73 \cdot 2857 \cdot 16493 \cdot 530713 \cdot 1180369 \cdot 109688713,
+\]
+a product of nine verified primes dividing $P - 1$ with $32$ decimal digits satisfying $F^2 > P$ and $\gcd(F, (P-1)/F) = 1$. With witness $a = 14$, deterministic modular exponentiation verifies $14^{P-1} \equiv 1 \pmod{P}$ and $\gcd(14^{(P-1)/q} - 1, P) = 1$ for every prime $q \mid F$, proving $P$ prime by Pocklington's theorem \cite{Pocklington1914}.
+
+We evaluate $\tilde{\Delta}(9,1) \bmod P$ exactly by closing every non-maximal sector of $\Cover_9[\mathrm{diffuse}]$ and transforming the remaining $b_3 \le 1$ sum into Kneser independence polynomials.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item Direct enumeration closes $r_2 \ge 2$ ($387$ terms), $r_2 = 1$ ($1{,}032$ terms), $\tau(\mathcal{F}_3) = 3$ ($472{,}614$ families), $\tau(\mathcal{F}_3) = 2$ ($198{,}863{,}154$ families), $\tau(\mathcal{F}_3) = 1$ ($2{,}415{,}911{,}877$ families), and $b_3 = 2$ ($756$ pairs of triples sharing an edge plus $1{,}890$ pairs intersecting in one vertex whose residual $2$-sets are disjoint, totaling $2{,}646$ families), whose combined $G_9(1)$-normalized net contribution minus $\tilde{d}_{\mathrm{act}}(9,1)$ is denoted $\tilde{\Delta}_{\mathrm{closed}}(9,1)$.
+\item In the remaining $(r_2 = 0,\; b_3 \le 1)$ regime after dividing by $G_9(1) = a_7^{28} a_6^{56} a_5^{70}$, $b_3 = 0$ leaves $a_7^8 a_6^{28} a_5^{56} = 3^{2304}$ multiplied by the univariate independence polynomial $I_{\KG(9,4)}(z)$ at $z = w_4 / a_5 = (3^8 - 1) 3^{-16} \bmod P$, whereas each of the $\binom{9}{3} = 84$ triples $T$ at $b_3 = 1$ contributes $w_3 = 80$, loses one $6$-set ($a_6^{27}$), leaves six $4$-sets containing $T$ whose complements are already blocked by $T$ (factor $a_4^6 = 3^{48}$) and six $5$-sets disjoint from $T$ (factor $a_5^{50}$), giving $84 \cdot 80 \cdot 3^{2224} I_{H_1}(z)$ where $H_1$ is the $105$-vertex induced subgraph of $\KG(9,4)$ on $4$-sets intersecting $T$ without containing $T$.
+\end{enumerate}
+Writing $\mathrm{rem}_{\mathrm{target}} \equiv -\tilde{\Delta}_{\mathrm{closed}}(9,1) \pmod{P}$, divisibility $P \mid \tilde{\Delta}(9,1)$ is equivalent to
+\[
+  3^{2304} I_{\KG(9,4)}(z) + 84 \cdot 80 \cdot 3^{2224} I_{H_1}(z) \equiv \mathrm{rem}_{\mathrm{target}} \pmod{P}.
+\]
+Splitting the ground set as $[9] = \{1,2,3,4\} \sqcup \{5,6,7,8,9\}$ reduces intersecting $4$-set families to bipartite dynamic programming over $S_5 \times S_3$ orbits ($1{,}540{,}146$ orbits, multiplicity sum $1024^3$) for $I_{H_1}(z)$ and $S_5 \times S_4$ orbits ($385{,}546{,}051$ orbits, multiplicity sum $2^{40}$) for $I_{\KG(9,4)}(z)$, cross-checked simultaneously modulo $P$ and modulo the auxiliary Mersenne prime $Q = 2^{61} - 1$. The exact evaluation yields
+\begin{align*}
+  &I_{\KG(9,4)}(z) \bmod P =\\
+  &\qquad 437508131635640473570141377366854177798915639950009652734578,\\
+  &\text{forbidden residue} =\\
+  &\qquad 370292960403746968877900601150983062635084215605369097595998,\\
+  &\tilde{\Delta}(9,1) \bmod P =\\
+  &\qquad 16354523267688034860888298150500883494549016977686987406415 \ne 0,\\
+  &\Delta(9,1) \bmod P =\\
+  &\qquad 933750426865290131912912699351043963080799430595822626209060 \ne 0.
+\end{align*}
+Thus $D_9(1) \notin \mathbb{Z}$.
+\end{proof}
+
+\subsection{Partial Closure of Arity Ten Above Two}\label{subsec:closure-n10}
+
+For $n = 10$, exact ratios stabilize at $k \ge 9$. Across $k \ge 4$, even-arity middle-layer folding pairs complement $5$-subsets via $(2a_5 - 1)$, reducing $r_2 \ge 2$ to a $3{,}655$-term polynomial and $r_2 = 1$ ($b_3 \ge 27$) to $98$ terms via the $K_8$ cross-intersecting sum bound $14 < 19$. Single-modulus exclusion $T = a_8^9$ closes $k = 4$ with $+7{,}251$-bit margin ($q_0 \bmod (10^9+7) = 690406428$), and two-modulus exclusion ($T_1 = a_8^8$ vs.\ $T_2 = a_8^8 a_7$) closes $k = 5..8$ and stabilized $k \ge 9$ with margins increasing from $+91{,}911$ to $+167{,}557$ bits.
+
+\begin{proposition}[Non-integrality of $D_{10}(3)$]\label{prop:n10-k3}
+For $(n,k) = (10,3)$, $\gcd(M(10,3), 20) = 5$, $M'(10,3) = 4 + A(3,9)/5$ is coprime to $T_1 = a_8^9 a_7^{21}$ and $T_2 = a_8^9 a_7^{21} a_5$, and $D_{10}(3) \notin \mathbb{Z}$.
+\end{proposition}
+
+\begin{proof}
+Without materializing $A(3,9)$, prime-power scaling gives $M'(10,3)$ exact bit-length $619{,}696$. From $W_0(10,3) = a_8^9 a_7^{36} a_6^{84} (2a_5 - 1)^{126}$ and $C_{\mathrm{pair}}(10) = 45+120+210 = 375$, Theorem~\ref{thm:two-w0-bound} yields $U_{\mathrm{loose}} = 2^{375} W_0$ ($1{,}956{,}571$ bits, $q_{\max,\mathrm{loose}} = 1{,}336{,}876$ bits), while direct integer bounds $45{,}000\,w_2 < a_8$, $120{,}000\,w_3 < a_7$, and $210{,}000\,w_4 < a_6$ establish $(a_8 + w_2)^{45}(a_7 + w_3)^{120}(a_6 + w_4)^{210} < 2\,a_8^{45} a_7^{120} a_6^{210}$, yielding $U_{\mathrm{tight}} = 2W_0$ ($1{,}956{,}197$ bits, $q_{\max,\mathrm{tight}} = 1{,}336{,}502$ bits).
+
+For $T_1 = 3^{2496} 5^{115488} 7^{379344}$ ($1{,}337{,}065$ bits) and $T_2 = 3^{2512} 5^{115608} 7^{379444}$ ($1{,}337{,}649$ bits), we evaluate the remaining families in two steps.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item Every family with $r_2 = 0$ and $b_3 \le 15$ blocks at least $b_4 \ge \lceil 7 b_3 / 4 \rceil$ four-subsets in the upper shadow of $\mathcal{F}_3$ (each triple has $7$ four-set extensions on $[10]$, and each $4$-set contains at most $4$ triples), removing their $a_6$ factors so $v_p \ge v_p(T_2)$ across every prime $p \in \{3,5,7\}$ and vanishing identically modulo $T_2$. In particular, exact enumeration of $\tau = 3$ intersecting triple families on $[10]$ yields distribution $\{6: 31500,\; 7: 255600,\; 8: 491400,\; 9: 390600,\; 10: 114072\}$, so $\max b_3 = 10 \le 15$ and the entire $\tau = 3$ sector vanishes identically modulo $T_2$.
+\item Exact colex enumeration of all surviving $(r_2 \ge 2)$, $(r_2 = 1)$ ($8{,}944$ unique keys), $(r_2 = 0, \tau = 2)$, and $(r_2 = 0, \tau = 1)$ channels modulo $T_2$ (observing $3^{2512}$ annihilation across all four sectors and $\tilde{d}_{\mathrm{act}}(10,3)$) recovers $q_0(T_1)$ ($1{,}337{,}064$ bits, $+562$ tight / $+188$ loose margin, $277836500 \bmod (10^9+7)$) and $q_0(T_2)$ ($1{,}337{,}647$ bits, $+1{,}145$ tight / $+771$ loose margin, $475963253 \bmod (10^9+7)$) with exact consistency $q_0(T_2) \equiv q_0(T_1) \pmod{T_1}$.
+\end{enumerate}
+Proposition~\ref{prop:quotient-criterion} concludes $D_{10}(3) \notin \mathbb{Z}$.
+\end{proof}
+
+\subsection{Partial Closure of Arity Eleven Above Four}\label{subsec:closure-n11}
+
+For $n = 11$, exact ratios stabilize at $k \ge 10$. From $G_{11}(k) = a_9^{45} a_8^{120} a_7^{210} a_6^{252}$ and $W_0(11,k) = a_9^{10} a_8^{45} a_7^{120} a_6^{210}$, Theorem~\ref{thm:two-w0-bound}(a) gives the conservative loose factor $2^{C_{\mathrm{pair}}(11)}$ with $C_{\mathrm{pair}}(11) = \binom{11}{2}+\binom{11}{3}+\binom{11}{4}+\binom{11}{5} = 1012$ (while the $G_{11}$-reduced exponent sum is $10+45+120+210 = 385$, $627$ bits tighter), and $2W_0$ tight bounds hold once $(1+2^{-11})^{1012} < 2$ is established.
+
+\begin{proposition}[Non-integrality of $D_{11}(5)$]\label{prop:n11-k5}
+For $(n,k) = (11,5)$, $\gcd(M(11,5), 22) = 11$, $M'(11,5) = 2 + A(5,10)/11$ has bit-length inside $[15283842,\, 15283913]$, and $D_{11}(5) \notin \mathbb{Z}$.
+\end{proposition}
+
+\begin{proof}
+Exact integer checks $a_6 > a_5^2$, $2^{11} w_s < a_{11-s}$ for $s = 2..5$, and $(1 + 2^{-11})^{1012} < 2$ certify Theorem~\ref{thm:two-w0-bound}(b), while $D_{\mathrm{LOG}} = 100{,}000$ outward scaling (cross-checked at $150{,}000$) gives $q_{\max,\mathrm{tight}} \le 16{,}961{,}586$ bits and $q_{\max,\mathrm{loose}} \le 16{,}962{,}597$ bits (under the $1012$-exponent bound $2^{1012} W_0$). Using Proposition~\ref{prop:geom-inversion} with $c = 2$, $B = A(5,10)/11$, and finite series degrees $\{3: 1,\; 5: 2,\; 7: 1,\; 11: 0\}$ modulo $T_1 = 3^{4708594} 5^{326400} 7^{1887741} 11^{1007328}$ ($D_{\mathrm{LOG}}$ lower bound $\ge 17{,}005{,}138$ bits, exact bit-length $17{,}005{,}164$) and $T_2 = 3^{4709000} 5^{326400} 7^{1888400} 11^{1007328}$ ($D_{\mathrm{LOG}}$ lower bound $\ge 17{,}007{,}631$ bits, exact bit-length $17{,}007{,}658$) avoids materializing $A(5,9)$ and $A(5,10)$.
+
+Sector evaluation combines four regimes, namely (i) the $6{,}530$-term $r_2 \ge 2$ profile ($5{,}350$ graph orbits), (ii) the closed $h \le 3$ missing-edge polynomial $C$ for $r_2 = 1$, verified over all $9$ isomorphism types (maximum $K_9$ cross-intersecting sum $16 < 36$, unique $K_3$ correction $84 w_3^{33} a_8^3 a_4^{119}(a_7 - 1)$), (iii) Kruskal--Katona vanishing \cite{Kruskal1963,Katona1968} for $r_2 = 1,\; h \ge 4$ with minimum $(3,5,7,11)$-valuations $(4709050, 354858, 1888485, 1034754)$ exceeding $T_2$, and (iv) total $r_2 = 0$ annihilation because every $r_2 = 0$ family retains all ten free $9$-sets ($a_9^{10}$) and $10 v_p(a_9) \ge e_p(T_2)$ across all $p \in \{3,5,7,11\}$. Shifted-fraction evaluation produces $q_0(T_1)$ ($D_{\mathrm{LOG}}$ lower bound $\ge 17{,}005{,}136$ bits, exact $17{,}005{,}163$ bits, margin $\ge +42{,}539$ loose / $\ge +43{,}550$ tight, $428259169 \bmod (10^9+7)$) and $q_0(T_2)$ ($D_{\mathrm{LOG}}$ lower bound $\ge 17{,}007{,}629$ bits, exact $17{,}007{,}657$ bits, margin $\ge +45{,}032$ loose / $\ge +46{,}043$ tight, $49138609 \bmod (10^9+7)$), consistently exceeding $q_{\max,\mathrm{loose}}$.
+\end{proof}
+
+For $k \in \{6, 7, 8, 9, 10\}$ (stabilizing for $k \ge 10$), write $v_m(p) = v_p(a_m)$ and evaluate $\tilde{\Delta}(11,k)$ via Proposition~\ref{prop:geom-inversion} across the triple modulus chain $T_1 = 3^{9v_9(3)} 5^{8v_9(5)} 7^{9v_9(7)} 11^{9v_9(11)} 13^{8v_9(13)}$, $T_2 = 5^{v_9(5)} T_1$, and $T_3 = 3^{v_8(3)} 5^{v_8(5)} 7^{v_8(7)} T_2$, using non-materialized prime-power folding on $m \in \{9,10\}$ (where $r_2 = 0$ again vanishes because $10 v_9(p) \ge e_p(T_3)$ for every active prime $p$). In the $r_2 = 1$ full-star term, the lower-layer factors contribute additional $5$-adic valuation $28{,}615 > v_5(a_8)$ on top of $9 v_9(5)$ (while remaining below $v_p(a_8)$ at $p \in \{3,7\}$), so $r_2 = 1$ vanishes identically in the $p = 5$ channel modulo $T_1, T_2, T_3$ while surviving in $p \in \{3, 7\}$. Across all five widths $k = 6..10$, $q_0(T_1)$ clears the conservative loose upper bound $2^{1012} W_0$ by $+93{,}342$ to $+264{,}776$ bits (and $+93{,}342$ to $+537{,}202$ bits up through $T_3$, corresponding to $+93{,}969$ to $+537{,}829$ bits against the reduced $2^{385} W_0$ bound) with full $(T_1, T_2, T_3)$ modular consistency, proving $D_{11}(k) \notin \mathbb{Z}$ for all $k \ge 5$.
+
+\subsection{Stabilized Closure of Arity Twelve}\label{subsec:closure-n12}
+
+\begin{theorem}[Non-integrality of stabilized $D_{12}(k)$]\label{thm:n12-k11}
+For every $k \ge 11$, $D_{12}(k) = D_{12}(11) \notin \mathbb{Z}$.
+\end{theorem}
+
+\begin{proof}
+At $k = 11$, $\gcd(M(12,11), 24) = 3$, and $M'(12,11) = E + 8$ where $E = A(11,11)/3$ has $\log_2 E \in [161{,}127{,}997,\; 161{,}128{,}687]$. Applying Proposition~\ref{prop:shifted-fraction}(b) with $c = 8$, $B = E$, and $G_{12}(11) = \prod_{m=7}^{10} a_m^{\binom{11}{m-1}}$ transforms $M'(12,11)\,q = S = \tilde{\Delta}(12,11)$ into $(8 - E) S = (64 - E^2) q$. We employ two nested moduli $T_*' \mid T_* \mid E^2$, namely
+\begin{align*}
+  T_*  &= 3^{47000000} 5^{2229000} 7^{13504000} 11^{13450000} 13^{3409000}, \\
+  T_*' &= 3^{46998000} 5^{2228500} 7^{13503000} 11^{13449000} 13^{3408500},
+\end{align*}
+whose bit-lengths lie in $[176{,}723{,}233,\; 176{,}724{,}030]$ and $[176{,}710{,}785,\; 176{,}711{,}582]$, respectively, with red quotient modulus $T_{\mathrm{red}} = T_*/\gcd(T_*, E) = 3^{8663075} 5^{681432} 7^{6207634}$ (since $23 \mid E$ while $23 \nmid T_*$).
+
+First, both $r_2 = 0$ and the non-star triangle $\mathcal{F}_2 = K_3$ vanish identically modulo $T_*$ (and hence modulo $T_*'$ and upon multiplying by $E$). Indeed, at $r_2 = 0$, every family retains all $11$ free $10$-sets ($11 v_p(a_{10})$). If $|\mathcal{F}_3| \le 47$, then $11 v_p(a_{10}) + (55 - |\mathcal{F}_3|) v_p(a_9) \ge 11 v_p(a_{10}) + 8 v_p(a_9) \ge e_p(T_*)$ holds across all five primes $p \in \{3, 5, 7, 11, 13\}$. If $|\mathcal{F}_3| \ge 48$, since the Hilton--Milner non-star bound \cite{HiltonMilner1967} for $3$-sets on $[12]$ is $1 + \binom{11}{2} - \binom{8}{2} = 28 < 48$, all of $\mathcal{F}_3$ lies inside a unique vertex star centered at some $v \in [12]$, and any $4$-, $5$-, or $6$-set avoiding $v$ misses at least $14$, $8$, or $3$ triples of that star, so every surviving member of $\mathcal{F}$ contains $v$. For $48 \le |\mathcal{F}_3| \le 52$, the exact factor $a_6^{462}$ ($6$-sets through $v$) together with $a_{10}^{11} a_9^{55 - |\mathcal{F}_3|}$ already gives $11 v_p(a_{10}) + (55 - |\mathcal{F}_3|) v_p(a_9) + 462 v_p(a_6) \ge e_p(T_*)$ across all five primes $p \in \{3, 5, 7, 11, 13\}$. For $53 \le |\mathcal{F}_3| \le 55$ (at most two missing link pairs), every $4$- and $5$-set through $v$ contains a triple of $\mathcal{F}_3$, factoring out $a_4^{165} a_5^{330} a_6^{462}$ and giving $11 v_p(a_{10}) + (55 - |\mathcal{F}_3|) v_p(a_9) + |\mathcal{F}_3| v_p(w_3) + 165 v_p(a_4) + 330 v_p(a_5) + 462 v_p(a_6) \ge e_p(T_*)$. For $\mathcal{F}_2 = K_3$, every active set in $\mathcal{F}$ of size $3, 4, 5$ must meet all three triangle edges and contain at least two vertices of $K_3$, leaving at least $8$ free $10$-sets, $27$ free $9$-sets, $48$ free $8$-sets, and $42$ free $7$-sets, giving valuation $8 v_p(a_{10}) + 27 v_p(a_9) + 48 v_p(a_8) + 42 v_p(a_7) + 3 v_p(w_2) \ge e_p(T_*)$ across all five primes.
+
+Every surviving sector therefore lies in a $2$-edge star $\mathcal{F}_2$ of $r \in \{1, \dots, 11\}$ edges on a fixed center ($12 \binom{11}{r}$ choices, where for $r = 1$ the center is the endpoint carrying the residual triples), leaving $t = 11 - r$ vertices disjoint from the rays of $\mathcal{F}_2$. Inside that star, each $3$-set avoiding the rays pairs the center with an edge on the $t$-vertex residual set. Indexing classes by the number $m$ of inactive residual pairs ($0 \le m \le \binom{t}{2}$, contributing factor $a_9^m$ alongside $g = \binom{t}{2} - m$ active triples weighted by $w_3^g$) assigns each $S_t$-orbit representative multiplicity $12 \binom{11}{r}$ times its $S_t$-orbit size. The resulting $\sum_{r=1}^{11}(\binom{11-r}{2}+1) = 176$ star classes $(r, m)$ split disjointly into three sets:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $10$ big classes $(1, 4..6)$, $(2, 12..14)$, and $(3, 19..22)$ forming $S_{\mathrm{big}}$, evaluated across $32{,}627$ Burnside orbits ($103$ $S_{10}$-orbits of $m \in \{4,5,6\}$ inactive pairs for $r=1$, $31{,}730$ $S_9$-orbits of $m \in \{12,13,14\}$ inactive pairs for $r=2$, and $794$ $S_8$-orbits of complementary active edge count $g = 28 - m \in \{6..9\}$ matching $m \in \{19..22\}$ for $r=3$, scanning $71{,}881$ candidate $(e_8, e_7, z)$ tuples with $58{,}270$ survivors), all satisfying $E \cdot \mathrm{class} \equiv 0 \pmod{T_*}$,
+\item $67$ full-dividing classes satisfying both $\mathrm{class} \equiv 0 \pmod{T_*}$ and $E \cdot \mathrm{class} \equiv 0 \pmod{T_*}$ (hence vanishing in $(8 - E)S \pmod{T_*}$ and $\bmod\, T_*'$), and
+\item $99$ non-dividing small classes, which include as a subset the $14$ red classes $r = 7..11$.
+\end{enumerate}
+Letting $S_{\mathrm{omitted}}$ absorb the vanishing $r_2 = 0$, $K_3$, and $67$ full-dividing classes of~(ii) (so $(8 - E) S_{\mathrm{omitted}} \equiv 0 \pmod{T}$), setting $S_{\mathrm{red}}^+ = \sum_{r=7}^{11} S_{r,\text{red}}$ and $S_{\mathrm{red}} := S_{\mathrm{red}}^+ - \tilde{d}_{\mathrm{act}}$ for the $14$ red classes less $\tilde{d}_{\mathrm{act}}$, and writing $S_{\mathrm{small}} := S_{\mathrm{small}}^+ - \tilde{d}_{\mathrm{act}}$ where $S_{\mathrm{small}}^+$ sums all $99$ classes of~(iii), the remaining $85$-class difference $S_{\mathrm{tail}} = S_{\mathrm{small}} - S_{\mathrm{red}} = S_{85}$ satisfies $E S_{85} \equiv 0 \pmod{T}$ by Kruskal--Katona bounds. Evaluating $R_{\mathrm{trunc}} \equiv 8 S_{\mathrm{big}} - E S_{\mathrm{red}} = 8 S_{\mathrm{big}} - E(S_{\mathrm{red}}^+ - \tilde{d}_{\mathrm{act}}) \pmod{T}$ explicitly removes the $E$-multiples of the $14$ red classes via $T_{\mathrm{red}}$ and satisfies all hypotheses of Proposition~\ref{prop:shifted-fraction}(b) with $c = 8$ and $B = E$, giving
+\[
+  R_{\mathrm{trunc}} \equiv 64 q - 8 S_{\mathrm{small}} \pmod{T}
+\]
+for $T \in \{T_*, T_*'\}$. Here $|8 S_{\mathrm{small}}| < 2^{176{,}700{,}264}$ (governed by the certified single-class upper bound $176{,}700{,}253$ bits at $(r,m) = (2,11)$), giving tail margins $\lfloor \log_2 T_* \rfloor - 176{,}700{,}264 \ge 22{,}969$ bits and $\lfloor \log_2 T_*' \rfloor - 176{,}700{,}264 \ge 10{,}521$ bits, far above $1{,}001$ bits. Meanwhile the loose bound yields $q_{\max,\mathrm{loose}} \le 2^{176103424}$ (ceiling $176{,}103{,}424$ bits, so $64 q_{\max,\mathrm{loose}} < 2^{176103430}$ leaves over $607{,}000$ bits below $T_*'$). Throughout all evaluations, folded modular channels for $m = 10$ remain strictly below $\lfloor \log_2 A(11,10) \rfloor = 16{,}831{,}813$ (maximum folded bit-length $3{,}071{,}175$), and red quotient remainders remain strictly below $\lfloor \log_2 A(11,11) \rfloor = 161{,}128{,}225$ (maximum remainder bit-length $17{,}427{,}064$), while $A(11,9)$ ($\lfloor \log_2 A(11,9) \rfloor = 1{,}878{,}461$) is likewise evaluated exclusively within prime-power channels.
+
+Shifted-fraction recovery on a $1024$-bit dyadic grid places $R_{\mathrm{trunc}}/T_*$ and $R_{\mathrm{trunc}}/T_*'$ strictly inside $(2^{-1000}, 1 - 2^{-1000}) \pmod{1}$ (at least $2^{999}$ grid units above $2^{-1000}$ and $2^{998}$ or $2^{989}$ grid units below $1 - 2^{-1000}$), excluding every integer $q \in [1, q_{\max,\mathrm{loose}}]$ by Proposition~\ref{prop:shifted-fraction}(b). Independent channel evaluation of $q_{0,\mathrm{trunc}} \equiv 64^{-1} R_{\mathrm{trunc}} \pmod{T}$ across auxiliary primes $\{10^9+7, 2^{61}-1, 998244353\}$ gives
+\[
+  \lfloor \log_2 q_{0,\mathrm{trunc}}(T_*) \rfloor \ge 176{,}723{,}230,\qquad
+  \lfloor \log_2 q_{0,\mathrm{trunc}}(T_*') \rfloor \ge 176{,}710{,}783,
+\]
+with truncated margins $+619{,}806$ bits and $+607{,}359$ bits above $q_{\max,\mathrm{loose}}$ (and checksum residues $922728589$ and $147301537$ modulo $10^9+7$). Thus $D_{12}(k) \notin \mathbb{Z}$ for all $k \ge 11$.
+\end{proof}

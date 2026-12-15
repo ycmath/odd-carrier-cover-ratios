@@ -1,0 +1,157 @@
+\section{Cover Polynomials, Quotient Certificates, and Non-Materialized Arithmetic}\label{sec:quotient-method}
+
+To test $M'(n,k) \mid \Delta(n,k)$ without explicitly assembling $A(k,m)$ for $m \ge 9$, we develop the covering-graph reduction, upper-shadow discrepancy bounds, quotient-modulus criteria, and prime-power folding.
+
+\subsection{Covering-Graph Formulation and the Reduced Denominator}\label{subsec:cover-formulation}
+
+Let $\mathcal{P}^*(n) = 2^{[n]} \setminus \{\emptyset, [n]\}$ for $n \ge 3$. Following Release~20 \cite{Yang2026R20}, the \emph{covering graph} $\Cover_n$ has vertex set $\mathcal{P}^*(n)$ and edges joining distinct $B, C \in \mathcal{P}^*(n)$ whenever $B \cup C = [n]$. Each block $B \in \mathcal{P}^*(n)$ receives weight $w_{k,n}(B) = a_{n-|B|} - 1$, where $a_m = A(k,m)$ is defined by~\eqref{eq:Akm-def} and $e_{(k)} = a_{n-1}$. The fixed-base fiber count equals the independent-set partition function
+\[
+  \mathrm{fiber}_n(k) = \sum_{\substack{I \subseteq \mathcal{P}^*(n) \\ I\text{ independent in }\Cover_n}} \prod_{B \in I} w_{k,n}(B),
+\]
+and $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$ with signature multiplicity $F(k,n)$.
+
+Partitioning $\mathcal{P}^*(n)$ into the $A$-band $\{B : |B| = n-1\}$, the $S$-band $\{B : |B| = 1\}$, and the diffuse band $\Cover_n[\mathrm{diffuse}] = \{B : 2 \le |B| \le n-2\}$ separates the singletons and complements. The $A$-band is a clique, while each singleton $\{i\}$ in the $S$-band is adjacent solely to $[n] \setminus \{i\}$ in the $A$-band and carries weight $w_{k,n}(\{i\}) = e_{(k)} - 1$. Passing from diffuse blocks $B$ to their complements $X = [n] \setminus B$ ($2 \le |X| \le n-2$) reverses containment and transforms the covering adjacency $B \cup C = [n]$ into disjointness $X \cap Y = \emptyset$. Thus an independent set in $\Cover_n[\mathrm{diffuse}]$ corresponds bijectively to an intersecting family $\mathcal{F} \subseteq \{X \subseteq [n] : 2 \le |X| \le n-2\}$, carrying monomial weight $\prod_{s=2}^{n-2} w_s^{c_s(\mathcal{F})}$ with $w_s = a_s - 1$ and $c_s(\mathcal{F}) = |\{X \in \mathcal{F} : |X| = s\}|$. Every subset $X \in \mathcal{F}$ disjoint from the complement of an $A$-band vertex $[n] \setminus \{j\}$ is forbidden from pairing with $[n] \setminus \{j\}$, so any family compatible with $[n] \setminus \{j\}$ must have $j \in X$ for all $X \in \mathcal{F}$. Every subcollection of $\{X \subseteq [n] : 2 \le |X| \le n-2,\; j \in X\}$ is automatically intersecting, which yields the exact formulas
+\begin{equation}\label{eq:dinact-dact}
+  d_{\mathrm{inact}}(n,k) = \sum_{\mathcal{F}} \prod_{s=2}^{n-2} (a_s - 1)^{c_s(\mathcal{F})},
+  \qquad
+  d_{\mathrm{act}}(n,k) = \prod_{m=2}^{n-2} a_m^{\binom{n-1}{m-1}},
+\end{equation}
+together with $\mathrm{fiber}_n(k) = e_{(k)}^{n-1}(e_{(k)}\,d_{\mathrm{inact}}(n,k) + 2n\,d_{\mathrm{act}}(n,k))$ and the diffuse ratio~\eqref{eq:Dnk-intro}.
+
+\begin{lemma}[Reduced integrality criterion \cite{Yang2026R20}]\label{lem:reduced-mod}
+Let $n \ge 3$ and $k \ge 1$, and set $M(n,k) = e_{(k)} + 2n$, $g = \gcd(M(n,k), 2n)$, and $M'(n,k) = M(n,k)/g$. Then $g = \gcd(e_{(k)}, n)$ and
+\[
+  D_n(k) \in \mathbb{Z} \iff M'(n,k) \mid \Delta(n,k),
+  \qquad \Delta(n,k) = d_{\mathrm{inact}}(n,k) - d_{\mathrm{act}}(n,k).
+\]
+\end{lemma}
+
+\begin{proof}
+Because every factor $2b+1$ in $e_{(k)} = A(k,n-1)$ is odd, $\gcd(e_{(k)}+2n, 2n) = \gcd(e_{(k)}, n)$. Writing $2n/M(n,k) = (2n/g)/M'(n,k)$ with $\gcd(2n/g, M'(n,k)) = 1$, equation~\eqref{eq:Dnk-intro} gives
+\[
+  d_{\mathrm{inact}}(n,k) - D_n(k) = \frac{(2n/g)\,\Delta(n,k)}{M'(n,k)},
+\]
+which lies in $\mathbb{Z}$ if and only if $M'(n,k)$ divides $\Delta(n,k)$.
+\end{proof}
+
+\begin{proposition}[Three-tier width stabilization]\label{prop:stabilization-tiers}
+Fix an arity $n \ge 3$. As a function of the carrier width $k \ge 1$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$ stabilize for all $k \ge n - 2$,
+\item $e_{(k)}$, $|L(n,k)|$, $\mathrm{fiber}_n(k)$, $M(n,k)$, $M'(n,k)$, and $D_n(k)$ stabilize for all $k \ge n - 1$, and
+\item the full constant-free clone count $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$ stabilizes for all $k \ge n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~\eqref{eq:Akm-def}, the upper product limit $\min(k,m)$ becomes constant at $k \ge m$. By~\eqref{eq:dinact-dact}, $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$ depend only on $a_2, \dots, a_{n-2}$, establishing~(i). Including $e_{(k)} = A(k,n-1)$ introduces $m = n - 1$, stabilizing $|L(n,k)|$, $\mathrm{fiber}_n(k)$, $M(n,k)$, $M'(n,k)$, and $D_n(k)$ at $k \ge n - 1$ for~(ii). Finally, any $n$-tuple of atoms uses at most $n$ paired carrier coordinates, so $F(k,n)$ stabilizes at $k \ge n$ \cite{Yang2026R20}.
+\end{proof}
+
+\subsection{Upper-Shadow Folding and Rigorous Discrepancy Bounds}\label{subsec:upper-shadow}
+
+For $n \ge 4$, upper layers $m > n/2$ consist of mutually intersecting subsets and factor symbolically once the lower layers $s < n/2$ are fixed. Define the upper-shadow star normalization
+\begin{equation}\label{eq:Gnk-def}
+  G_n(k) = \prod_{m = \lfloor n/2 \rfloor + 1}^{n-2} a_m^{\binom{n-1}{m-1}},
+\end{equation}
+with empty product $G_4(k) = 1$ at $n = 4$.
+
+\begin{lemma}[Upper-shadow divisibility and coprimality]\label{lem:upper-shadow-div}
+For every $n \ge 4$ and $k \ge 1$, the product $G_n(k)$ divides both $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$, yielding $\tilde{d}_{\mathrm{inact}}(n,k) = d_{\mathrm{inact}}(n,k)/G_n(k) \in \mathbb{Z}_{\ge 1}$,
+\[
+  \tilde{d}_{\mathrm{act}}(n,k) = \frac{d_{\mathrm{act}}(n,k)}{G_n(k)} = \prod_{m=2}^{\lfloor n/2 \rfloor} a_m^{\binom{n-1}{m-1}},
+  \qquad
+  \tilde{\Delta}(n,k) = \frac{\Delta(n,k)}{G_n(k)} > 0.
+\]
+Moreover, $\gcd(G_n(k), M'(n,k)) = 1$, so $D_n(k) \in \mathbb{Z} \iff M'(n,k) \mid \tilde{\Delta}(n,k)$.
+\end{lemma}
+
+\begin{proof}
+Split any intersecting family $\mathcal{F}$ in~\eqref{eq:dinact-dact} into $\mathcal{F}_{< n/2} = \{X \in \mathcal{F} : |X| < n/2\}$ and the remaining layers $|X| \ge n/2$. Generate the monotone upper set $\mathcal{U} = \{Z \subseteq [n] : \exists X \in \mathcal{F}_{< n/2},\; X \subseteq Z\}$. Because $\mathcal{F}_{< n/2}$ is intersecting, every level $\mathcal{U}_s = \mathcal{U} \cap \binom{[n]}{s}$ with $2 \le s < n/2$ is intersecting. By the Erd\H{o}s--Ko--Rado theorem \cite{ErdosKoRado1961}, $|\mathcal{U}_s| \le \binom{n-1}{s-1}$ (with non-star intersecting subfamilies obeying stricter Hilton--Milner bounds \cite{HiltonMilner1967}). An upper subset $Y$ of size $m = n - s > n/2$ intersects every $X \in \mathcal{F}_{< n/2}$ if and only if $[n] \setminus Y \notin \mathcal{U}_s$. Because all pairs of sets in $\{Y : |Y| > n/2\}$ automatically intersect each other, every allowed $Y$ of size $m \le n - 2$ may be included independently in $\mathcal{F}$, contributing $(1 + w_m) = a_m$. There are $\binom{n}{m} - |\mathcal{U}_s| \ge \binom{n}{s} - \binom{n-1}{s-1} = \binom{n-1}{s} = \binom{n-1}{m-1}$ allowed $Y$ at each $m > n/2$, so $G_n(k)$ divides every summand of $d_{\mathrm{inact}}(n,k)$. That $G_n(k) \mid d_{\mathrm{act}}(n,k)$ is immediate from~\eqref{eq:dinact-dact}.
+
+Every subset of $\{X : 1 \in X,\; 2 \le |X| \le n-2\}$ is intersecting, while for $n \ge 4$ the non-star triangle $\{\{1,2\},\{1,3\},\{2,3\}\}$ also contributes with positive weight $w_2^3 = (a_2-1)^3 \ge 8^3$ to $d_{\mathrm{inact}}(n,k)$. Thus $d_{\mathrm{inact}}(n,k) > d_{\mathrm{act}}(n,k)$ and $\tilde{\Delta}(n,k) > 0$.
+
+For coprimality, let $p \mid G_n(k)$ be prime. Then $p \mid (2b+1)$ for some $1 \le b \le \min(k, n-2)$, forcing $b \ge (p-1)/2$, hence $k \ge (p-1)/2$ and $n \ge (p+3)/2 \ge \max((p+1)/2, 3)$. By the fixed-prime valuation bound proved later in Theorem~\ref{thm:fixed-prime-exclusion}, $v_p(e_{(k)}) \ge 2^{n-1-(p-1)/2} > v_p(n)$, so $p \mid e_{(k)}/\gcd(e_{(k)}, n)$ while $p \nmid 2n/\gcd(e_{(k)}, n)$, giving $p \nmid M'(n,k)$.
+\end{proof}
+
+When $n = 2t$ is even, the middle layer $\binom{[n]}{t}$ splits into $\binom{n-1}{t-1} = \frac{1}{2}\binom{n}{t}$ complementary pairs $\{Z, [n]\setminus Z\}$. Fix $\mathcal{F}_{< t}$ and let $\mathrm{free}(Z)$ denote that $Z$ intersects every member of $\mathcal{F}_{< t}$. Any pair $\{Z, \bar{Z}\}$ with both $\mathrm{free}(Z)$ and $\mathrm{free}(\bar{Z})$ contributes $(1 + 2w_t) = 2a_t - 1$ to the upper sum, any half-free pair contributes $(1 + w_t) = a_t$, and any blocked pair contributes $1$. For odd or even $n$, complementary-pair relaxation gives an explicit ceiling for quotient certificates.
+
+\begin{theorem}[Star capacity bound and tight $2W_0$ inequality]\label{thm:two-w0-bound}
+Let $n \ge 4$, $k \ge 1$, and define
+\begin{equation}\label{eq:W0-def}
+  W_0(n,k) =
+  \begin{cases}
+    \displaystyle \prod_{s=2}^{(n-1)/2} a_{n-s}^{\binom{n-1}{s-1}}, & n \text{ odd}, \\[10pt]
+    \displaystyle \left(\prod_{s=2}^{n/2-1} a_{n-s}^{\binom{n-1}{s-1}}\right) (2a_{n/2} - 1)^{\binom{n-1}{n/2-1}}, & n \text{ even}.
+  \end{cases}
+\end{equation}
+With $C_{\mathrm{pair}}(n) = \sum_{s=2}^{\lceil n/2 \rceil - 1} \binom{n}{s}$, the normalized discrepancy obeys
+\begin{equation}\label{eq:ratio-product-bound}
+  0 < \tilde{\Delta}(n,k) < \tilde{d}_{\mathrm{inact}}(n,k) \le W_0(n,k) \prod_{s=2}^{\lceil n/2 \rceil - 1} \left(1 + \frac{w_s}{a_{n-s}}\right)^{\binom{n}{s}},
+\end{equation}
+where the right-hand inequality is equality at $n = 4$ (with $G_4(k) = 1$ and $d_{\mathrm{inact}}(4,k) = (2a_2 - 1)^3 = W_0(4,k)$) and strict for every $n \ge 5$. Two specializations follow immediately for all $n \ge 4$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item Since $w_s < a_{n-s}$ for all $s < n/2$, the loose bound $0 < \tilde{\Delta}(n,k) < 2^{C_{\mathrm{pair}}(n)} W_0(n,k)$ holds unconditionally.
+\item Whenever the pure-integer inequality $\prod_{s=2}^{\lceil n/2 \rceil - 1} (a_{n-s} + w_s)^{\binom{n}{s}} < 2 \prod_{s=2}^{\lceil n/2 \rceil - 1} a_{n-s}^{\binom{n}{s}}$ holds (which reduces to $1 < 2$ at $n = 4$), the tight bound $0 < \tilde{\Delta}(n,k) < 2 W_0(n,k)$ follows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In any intersecting family $\mathcal{F}$, no complementary pair $\{X, [n]\setminus X\}$ with $2 \le |X| = s < n/2$ can occur with both members present. Dropping all remaining intersection constraints gives an upper bound that factors over complementary pairs, where each pair $\{X, [n]\setminus X\}$ ($2 \le s < n/2$) contributes at most $1 + w_s + w_{n-s} = a_{n-s} + w_s$, and each middle-layer pair $\{Z, [n]\setminus Z\}$ for even $n$ contributes $1 + 2w_{n/2} = 2a_{n/2} - 1$. At $n = 4$, the middle layer $\binom{[4]}{2}$ decomposes completely into three complementary pairs, yielding exact equality $d_{\mathrm{inact}}(4,k) = W_0(4,k)$ (while $\tilde{\Delta}(4,k) = d_{\mathrm{inact}}(4,k) - d_{\mathrm{act}}(4,k) < W_0(4,k)$ stays strict because $d_{\mathrm{act}}(4,k) > 0$). For every $n \ge 5$, disjoint non-complementary $2$-sets such as $\{1,2\}$ and $\{3,4\}$ are included in the relaxed product while forbidden in $\mathcal{F}$, making the upper bound on $\tilde{d}_{\mathrm{inact}}(n,k)$ strict. Dividing by $G_n(k)$ replaces each exponent $\binom{n}{s}$ of $a_{n-s}$ by $\binom{n}{s} - \binom{n-1}{s} = \binom{n-1}{s-1}$, proving~\eqref{eq:ratio-product-bound}, and~(a)--(b) follow directly (at $n = 4$, $\tilde{\Delta}(4,k) < W_0(4,k) < 2 W_0(4,k)$).
+\end{proof}
+
+\subsection{Quotient-Modulus Certificates and Shifted Fractions}\label{subsec:quotient-shifted}
+
+\begin{proposition}[Quotient-modulus exclusion]\label{prop:quotient-criterion}
+Suppose $\tilde{\Delta}(n,k)$ satisfies $0 < \tilde{\Delta}(n,k) < U$, and let $T \ge 1$ be an integer coprime to $M'(n,k)$ satisfying $T > q_{\max} = \lfloor U / M'(n,k) \rfloor$. Let $q_0 \in \{0, 1, \dots, T-1\}$ be the unique residue solving
+\[
+  M'(n,k)\,q_0 \equiv \tilde{\Delta}(n,k) \pmod{T}.
+\]
+If $q_0 \notin \{1, \dots, q_{\max}\}$ (i.e.\ $q_0 = 0$ or $q_0 > q_{\max}$), then $M'(n,k) \nmid \tilde{\Delta}(n,k)$ and hence $D_n(k) \notin \mathbb{Z}$. Moreover, unconditionally for any two moduli $T_1 \mid T_2$ coprime to $M'(n,k)$, reducing the congruence modulo $T_2$ to $T_1$ yields compatibility $q_0(T_2) \equiv q_0(T_1) \pmod{T_1}$.
+\end{proposition}
+
+\begin{proof}
+If $D_n(k) \in \mathbb{Z}$, Lemma~\ref{lem:upper-shadow-div} yields an integer $q \ge 1$ with $M'(n,k)\,q = \tilde{\Delta}(n,k) < U$, so $1 \le q \le \lfloor U / M'(n,k) \rfloor = q_{\max} < T$. Reducing modulo $T$ forces $q \equiv q_0 \pmod{T}$ by coprimality, hence $q = q_0 \in \{1, \dots, q_{\max}\}$. Observing $q_0 \notin \{1, \dots, q_{\max}\}$ therefore rules out integrality. For nested $T_1 \mid T_2$, $M'(n,k) q_0(T_2) \equiv \tilde{\Delta}(n,k) \equiv M'(n,k) q_0(T_1) \pmod{T_1}$ gives $q_0(T_2) \equiv q_0(T_1) \pmod{T_1}$ by $\gcd(M'(n,k), T_1) = 1$.
+\end{proof}
+
+When $n$ is so large that $e_{(k)}$ is never formed explicitly, inverting $M'(n,k)$ modulo prime powers uses finite geometric expansion, and for stabilized $n = 12$ ($k \ge 11$) a quadratic congruence eliminates modular inversion of $M'(12,11)$ altogether.
+
+\begin{proposition}[Finite geometric inversion]\label{prop:geom-inversion}
+Write $M'(n,k) = c + B$ with $c = 2n/\gcd(e_{(k)}, n)$, $B = e_{(k)}/\gcd(e_{(k)}, n) = p^{v_p(B)} u$, where $v_p(B) \ge 1$ and $p \nmid u$, and let $E \ge 1$ with $d_p = \lceil E / v_p(B) \rceil - 1$. Then $\gcd(c, p) = 1$, $B^{d_p+1} \equiv 0 \pmod{p^E}$, and
+\[
+  M'(n,k)^{-1} \equiv c^{-1} \sum_{j=0}^{d_p} \bigl(-c^{-1} p^{v_p(B)} u\bigr)^j \pmod{p^E},
+\]
+where the $j$-th summand requires the unit factor $u$ (and $u^j$) only modulo $p^{E - j v_p(B)}$ (for $0 \le j \le d_p$, where $E - j v_p(B) \ge 1$).
+\end{proposition}
+
+\begin{proof}
+Since $c$ divides $2n$ and $v_p(B) \ge 1$, any prime factor $p \mid B$ satisfies $v_p(e_{(k)}) > v_p(n)$ and thus $p \nmid c$. Expanding $(1 + c^{-1} B)(\sum_{j=0}^{d_p} (-c^{-1} B)^j) = 1 - (-c^{-1} B)^{d_p+1}$ with $(d_p+1)v_p(B) \ge E$ proves the congruence, and writing $B^j = p^{j v_p(B)} u^j$ shifts the $j$-th modulus down to $p^{E - j v_p(B)}$.
+\end{proof}
+
+\begin{proposition}[Two-sided shifted-fraction criterion]\label{prop:shifted-fraction}
+Suppose $M'(n,k) = c + B$ with $c \ge 1$ coprime to $T = \prod_{i=1}^s M_i$ (pairwise coprime prime powers $M_i = p_i^{e_i}$) satisfying $T \mid B^2$, and set $S = \tilde{\Delta}(n,k)$. Multiplying $M'(n,k)\,q = S$ by $(c - B)$ gives $(c - B)\,S = (c^2 - B^2)\,q \equiv c^2 q \pmod{T}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \emph{Exact recovery.} Suppose $T > q_{\max}$, and let $q_0 \in \{0, \dots, T-1\}$ solve $c^2 q_0 \equiv (c - B) S \pmod{T}$ in each channel $M_i$. Writing $M_{\mathrm{cof},i} = T/M_i$ and $\beta_i \equiv q_0 M_{\mathrm{cof},i}^{-1} \pmod{M_i}$, the CRT sum $q_0/T \equiv \sum_{i=1}^s \beta_i / M_i \pmod{1}$ recovers $q_0 / T \in [0, 1)$ to $1024$-bit precision. Whenever this $1024$-bit dyadic bracket certifies either $q_0 = 0$ or $(q_0/T)_{\mathrm{lo}} > q_{\max}/T$, we have $q_0 \notin \{1, \dots, q_{\max}\}$ and hence $D_n(k) \notin \mathbb{Z}$ without assembling $q_0$.
+\item \emph{Truncated tail exclusion.} Suppose $S = S_{\mathrm{big}} + S_{\mathrm{omitted}} + S_{\mathrm{small}}$ and $S_{\mathrm{tail}} = S_{\mathrm{small}} - S_{\mathrm{red}}$ satisfy $(c - B) S_{\mathrm{omitted}} \equiv 0 \pmod{T}$, $B S_{\mathrm{big}} \equiv 0 \pmod{T}$, and $B S_{\mathrm{tail}} \equiv 0 \pmod{T}$ (taking $S_{\mathrm{red}} = 0$ recovers the non-red case), and evaluate $R_{\mathrm{trunc}} \in \{0, \dots, T-1\}$ solving $R_{\mathrm{trunc}} \equiv c\,S_{\mathrm{big}} - B\,S_{\mathrm{red}} \pmod{T}$. Then any integer quotient $q$ satisfies $R_{\mathrm{trunc}} \equiv c^2 q - c\,S_{\mathrm{small}} \pmod{T}$. Assume $T > 2^{1001} \max(c^2 q_{\max},\, |c\,S_{\mathrm{small}}|)$. When CRT fractional recovery certifies
+\[
+  2^{24} < \lfloor 2^{1024} R_{\mathrm{trunc}}/T \rfloor \le \lceil 2^{1024} R_{\mathrm{trunc}}/T \rceil < 2^{1024} - 2^{24},
+\]
+we have $R_{\mathrm{trunc}}/T \notin (-2^{-1000}, +2^{-1000}) \pmod{1}$, ruling out $1 \le q \le q_{\max}$ and proving $D_n(k) \notin \mathbb{Z}$. Moreover, computing $q_{0,\mathrm{trunc}} \equiv c^{-2} R_{\mathrm{trunc}} \pmod{T}$ in each channel $M_i$ yields the truncated residue for dyadic comparison against $q_{\max}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(a), because $T \mid B^2$, $\gcd(c^2, T) = 1$, and $T > q_{\max}$, any integer solution $1 \le q \le q_{\max}$ satisfies $q \equiv q_0 \pmod{T}$ and hence $q = q_0 \in \{1, \dots, q_{\max}\}$. Observing either $q_0 = 0$ (where every channel $q_0 \bmod M_i = 0$) or an explicit lower dyadic bracket $(q_0/T)_{\mathrm{lo}} > q_{\max}/T$ therefore rules out $1 \le q \le q_{\max}$ (note that in $c^2 q_0 = k_0 T + R$ with $R \equiv (c - B) S \pmod{T}$, $k_0 \equiv -R T^{-1} \pmod{c^2}$ is an exact congruence against auxiliary moduli exceeding $c^2$, whereas $q_0/T$ is recovered directly channelwise). In~(b), expanding $(c - B) S \equiv (c S_{\mathrm{big}} - B S_{\mathrm{big}}) + 0 + (c S_{\mathrm{small}} - B S_{\mathrm{red}} - B S_{\mathrm{tail}}) \equiv (c S_{\mathrm{big}} - B S_{\mathrm{red}}) + c S_{\mathrm{small}} \equiv R_{\mathrm{trunc}} + c S_{\mathrm{small}} \pmod{T}$ and comparing with $(c - B) S \equiv c^2 q \pmod{T}$ yields $R_{\mathrm{trunc}} \equiv c^2 q - c\,S_{\mathrm{small}} \pmod{T}$. Whenever $1 \le q \le q_{\max}$, the hypothesis $T > 2^{1001}\max(c^2 q_{\max}, |c\,S_{\mathrm{small}}|)$ yields $|c^2 q - c\,S_{\mathrm{small}}|/T < 2^{-1001} + 2^{-1001} = 2^{-1000}$, forcing $R_{\mathrm{trunc}}/T \in (-2^{-1000}, +2^{-1000}) \pmod{1}$. The $1024$-bit CRT interval places $R_{\mathrm{trunc}}/T$ strictly inside $(2^{-1000}, 1 - 2^{-1000})$, excluding every integer $q \in [1, q_{\max}]$.
+\end{proof}
+
+\subsection{Non-Materialized Prime-Power Folding and Integer Bit Bounds}\label{subsec:non-mat}
+
+For stabilized $k = 11$ and $m \ge 9$, exact values $a_m = A(11,m)$ have bit-lengths exceeding $1.87 \times 10^6$ ($\lfloor \log_2 A(11,9) \rfloor = 1{,}878{,}461$) up to $1.61 \times 10^8$ ($\lfloor \log_2 A(11,11) \rfloor = 161{,}128{,}225$), while even for $k = 1$ the block $A(1,9) = 3^{256}$ has $406$ bits. No unreduced $A(k,m)$ for $m \ge 9$ is ever constructed explicitly. Every modular residue $a_m \bmod p^E$ for $p^E \le T$ is evaluated solely inside prime-power channels $(p, E)$ via fast modular exponentiation
+\[
+  a_m \bmod p^E \equiv \prod_{b=1}^{\min(k,m)} (2b+1)^{S(m,b) 2^{m-b}} \pmod{p^E},
+\]
+incorporating two optimizations.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-channel pruning.} Any term containing $a_m^{e_m}$ whose $p$-adic valuation satisfies $e_m v_p(a_m) \ge E$ vanishes modulo $p^E$ and is omitted before recursion.
+\item \emph{Exponent-reduced folding.} When $0 < e_m v_p(a_m) < E$, factoring out $p^{e_m v_p(a_m)}$ leaves $(a_m / p^{v_p(a_m)})^{e_m}$ evaluated modulo $p^{E - e_m v_p(a_m)}$, strictly bounded above in bit-length by $\lceil (E - e_m v_p(a_m))\log_2 p \rceil$.
+\end{enumerate}
+For all certificate and non-materialization guard bit-length comparisons involving $A(k,m)$ at $m \ge 9$ without floating-point rounding risk, integer logarithm scaling brackets each odd prime $p$ via exact bit-length bounds $\mathrm{lo}_p = \lfloor D_{\mathrm{LOG}} \log_2 p \rfloor$ and $\mathrm{hi}_p = \mathrm{lo}_p + 1$, defined purely over $\mathbb{Z}$ by $2^{\mathrm{lo}_p} \le p^{D_{\mathrm{LOG}}} < 2^{\mathrm{hi}_p}$ with $D_{\mathrm{LOG}} = 100{,}000$ (cross-checked at $D_{\mathrm{LOG}}' = 150{,}000$). Summing outward over prime-power factorizations certifies conservative bit-length intervals for every modulus and upper bound.

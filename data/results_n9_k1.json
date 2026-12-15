@@ -1,0 +1,356 @@
+{
+  "pair": "(9, 1)",
+  "orbit_notation": "O_{1,9}",
+  "status": "OPEN (irreducible middle-band wall at b_3 = 0,1; r_2=0 b_3 >= 2 & tau=1,2,3 CLOSED mod P)",
+  "total_elapsed_sec": 556.129,
+  "prime_certificate": {
+    "elapsed_sec": 0.0058,
+    "M_prime_9_1_digits": 61,
+    "M_prime_9_1_bits": 200,
+    "M_prime_9_1_mod_8": 3,
+    "pocklington_F_primes": [
+      2,
+      5,
+      29,
+      73,
+      2857,
+      16493,
+      530713,
+      1180369,
+      109688713
+    ],
+    "pocklington_witness": 14,
+    "pocklington_prime_verified": true,
+    "gcd_G9_Mp91": 1
+  },
+  "n7_n8_crosschecks": {
+    "elapsed_sec": 31.241,
+    "n7_exact_k1_to_6_match": true,
+    "n7_total_intersecting_F3": 1278686,
+    "n7_tau_counts": {
+      "0": 2,
+      "1": 228753,
+      "2": 1017317,
+      "3": 32615
+    },
+    "n7_KG73_frontier_dp_match": true,
+    "n8_exact_k1_to_7_match": true,
+    "n8_total_intersecting_F3": 32095507,
+    "n8_tau_counts": {
+      "0": 2,
+      "1": 16775500,
+      "2": 15176014,
+      "3": 143992
+    }
+  },
+  "r2_ge1_meta": {
+    "elapsed_sec": 5.199,
+    "r2_ge2_terms": 387,
+    "r2_eq_1_terms": 1032,
+    "r2_eq_1_unique_bipartite": 2332
+  },
+  "r2_ge1_and_v3": {
+    "tilde_r2_ge2_mod_P": "418799816488528119240482113465791404609099510847920837411659",
+    "tilde_r2_1_mod_P": "44676797146623241568170911776099983884835675738425174807147",
+    "d_act_tilde_mod_P": "360454392719026790589442365996362256",
+    "tilde_r2_ge1_net_mod_P": "463476613635151360808652664787498669467144597143980015856550",
+    "G9_delta_r2_ge1_mod_P": "578853771368211622739171534818274865918487268498034195736309",
+    "v3_tilde_Delta": 562,
+    "v3_Delta": 5266
+  },
+  "r2_zero_closed_sectors_mod_P": {
+    "elapsed_sec": 391.067,
+    "tau3": {
+      "elapsed_sec": 0.79,
+      "completions": 4937,
+      "unique_masks": 1203,
+      "max_act4": 24,
+      "families_by_b3": {
+        "6": 10080,
+        "7": 91800,
+        "8": 181440,
+        "9": 146160,
+        "10": 43134
+      },
+      "total_families": 472614,
+      "mod_P": "292969199254060415772244728388698385086922605654465595282710"
+    },
+    "tau2": {
+      "elapsed_sec": 54.823,
+      "nonzero_q_cases": 43259,
+      "zero_q_batches": 3715,
+      "unique_noniso_masks": 19944,
+      "families_by_b3": {
+        "3": 13860,
+        "4": 202986,
+        "5": 1343412,
+        "6": 5286330,
+        "7": 13795236,
+        "8": 25733862,
+        "9": 36018276,
+        "10": 39062940,
+        "11": 33530112,
+        "12": 23051196,
+        "13": 12720456,
+        "14": 5588352,
+        "15": 1916964,
+        "16": 496440,
+        "17": 91476,
+        "18": 10668,
+        "19": 588
+      },
+      "total_families": 198863154,
+      "mod_P": "1118212600837335470148127512935297475185273944042206879735653"
+    },
+    "tau1": {
+      "elapsed_sec": 104.74,
+      "unique_masks": 7431,
+      "total_families": 2415911877,
+      "b3_3_to_4_verified_exact": true,
+      "mod_P": "902618313941017135208092843490158658070057119054311668415711"
+    },
+    "b3_2": {
+      "elapsed_sec": 230.681,
+      "details": {
+        "adj": {
+          "multiplicity": 756,
+          "b4": 11,
+          "act4_vertices": 90,
+          "w_a": 23,
+          "w_b": 23,
+          "max_states_a": 1061818,
+          "max_states_b": 1061818,
+          "I_H_mod_P": "997456770313823208409454271602296351220610221901336292439646",
+          "contrib_mod_P": "189483672988094897931697208319932081749825732631612482987657"
+        },
+        "disj": {
+          "multiplicity": 1890,
+          "b4": 12,
+          "act4_vertices": 85,
+          "w_a": 22,
+          "w_b": 22,
+          "max_states_a": 487404,
+          "max_states_b": 524394,
+          "I_H_mod_P": "262837386874150745467694647011107373717697494730046247519691",
+          "contrib_mod_P": "688345529712779062926223034856569882314053680781409689304856"
+        }
+      },
+      "mod_P": "877829202700873960857920243176501964063879413413022172292513"
+    },
+    "stats": {
+      "total_unique_big_comps": 9633,
+      "kronecker_easy_comps": 9625,
+      "hard_dual_order_comps": 8,
+      "hard_max_width": 20,
+      "hard_max_states": 110702,
+      "dc_crosschecked_comps": 30
+    }
+  },
+  "extended_ck_and_tau1_kg94": {
+    "elapsed_sec": 128.573,
+    "kg73_cluster_expansion_c0_to_c8_match": true,
+    "kg94_c0_to_c10": [
+      1,
+      126,
+      7560,
+      287700,
+      7803810,
+      160753950,
+      2616523644,
+      34570138320,
+      378003718575,
+      3470388658940,
+      27048946386672
+    ],
+    "kg94_tau1_le_exact_c0_to_c10": [
+      1,
+      126,
+      7560,
+      203280,
+      3091410,
+      33646284,
+      290262504,
+      2083070520,
+      12777121035,
+      68173134120,
+      320450765544
+    ],
+    "kg94_tau2_ge_exact_c0_to_c10": [
+      0,
+      0,
+      0,
+      84420,
+      4712400,
+      127107666,
+      2326261140,
+      32487067800,
+      365226597540,
+      3402215524820,
+      26728495621128
+    ],
+    "b3_0_tau1_le_mod_P": "1107819387069161643201226187365673241793238058488096268404070",
+    "h1_b3_1_c0_to_c9": [
+      1,
+      105,
+      5220,
+      163610,
+      3632160,
+      60834051,
+      799544460,
+      8468806560,
+      73680438015,
+      534024683900
+    ]
+  },
+  "updated_target_and_mixed_crt": {
+    "rem_target_after_tau1_tau2_tau3_b3_2_mod_P": "274955595544422714378586294359351070019459518117294038115856",
+    "b3_0_low_tau2_c0_to_c10_mod_P": "1088300872019389120401802416284212679116294021106864259843157",
+    "b3_1_low_c0_to_c9_mod_P": "350368763955668359881847125816147756829784278923173982164893",
+    "rem_target_after_centered_mod_P": "348507589775444295676126756318321540208634624549346440836398",
+    "ub_b3_0_bits": 3564,
+    "ub_b3_1_bits": 3456,
+    "U_rem_new_bits": 3564,
+    "q_rem_pure_bits": 3364,
+    "q_rem_new_bits": 3364,
+    "prior_q_rem_bits": 3382,
+    "bits_saved_vs_prior": 18,
+    "needed_pure_3_adic_T_exp": 2123,
+    "prior_needed_3_adic_T_exp": 2134,
+    "max_6560_56_bits": 711,
+    "mixed_crt_tradeoff_profile": [
+      {
+        "K_center": 9,
+        "T_non3_label": "6560^9",
+        "T_non3_bits": 115,
+        "q_rem_bits": 3382,
+        "A_3adic_needed": 2062,
+        "b3_0_3adic_min_isz": 16,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 11,
+        "middle_band_gap_b3_0": "[9, 15]"
+      },
+      {
+        "K_center": 11,
+        "T_non3_label": "6560^11",
+        "T_non3_bits": 140,
+        "q_rem_bits": 3364,
+        "A_3adic_needed": 2035,
+        "b3_0_3adic_min_isz": 17,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 12,
+        "middle_band_gap_b3_0": "[11, 16]"
+      },
+      {
+        "K_center": 14,
+        "T_non3_label": "6560^14",
+        "T_non3_bits": 178,
+        "q_rem_bits": 3335,
+        "A_3adic_needed": 1993,
+        "b3_0_3adic_min_isz": 20,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 15,
+        "middle_band_gap_b3_0": "[14, 19]"
+      },
+      {
+        "K_center": 18,
+        "T_non3_label": "6560^18",
+        "T_non3_bits": 229,
+        "q_rem_bits": 3296,
+        "A_3adic_needed": 1935,
+        "b3_0_3adic_min_isz": 24,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 19,
+        "middle_band_gap_b3_0": "[18, 23]"
+      },
+      {
+        "K_center": 22,
+        "T_non3_label": "6560^22",
+        "T_non3_bits": 279,
+        "q_rem_bits": 3254,
+        "A_3adic_needed": 1877,
+        "b3_0_3adic_min_isz": 27,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 22,
+        "middle_band_gap_b3_0": "[22, 26]"
+      },
+      {
+        "K_center": 26,
+        "T_non3_label": "6560^26",
+        "T_non3_bits": 330,
+        "q_rem_bits": 3212,
+        "A_3adic_needed": 1819,
+        "b3_0_3adic_min_isz": 31,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 26,
+        "middle_band_gap_b3_0": "[26, 30]"
+      },
+      {
+        "K_center": 30,
+        "T_non3_label": "6560^30",
+        "T_non3_bits": 381,
+        "q_rem_bits": 3168,
+        "A_3adic_needed": 1759,
+        "b3_0_3adic_min_isz": 35,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 30,
+        "middle_band_gap_b3_0": "[30, 34]"
+      },
+      {
+        "K_center": 35,
+        "T_non3_label": "6560^35",
+        "T_non3_bits": 444,
+        "q_rem_bits": 3112,
+        "A_3adic_needed": 1684,
+        "b3_0_3adic_min_isz": 39,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 34,
+        "middle_band_gap_b3_0": "[35, 38]"
+      },
+      {
+        "K_center": 40,
+        "T_non3_label": "6560^40",
+        "T_non3_bits": 508,
+        "q_rem_bits": 3055,
+        "A_3adic_needed": 1608,
+        "b3_0_3adic_min_isz": 44,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 39,
+        "middle_band_gap_b3_0": "[40, 43]"
+      },
+      {
+        "K_center": 44,
+        "T_non3_label": "6560^44",
+        "T_non3_bits": 558,
+        "q_rem_bits": 3008,
+        "A_3adic_needed": 1546,
+        "b3_0_3adic_min_isz": 48,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 43,
+        "middle_band_gap_b3_0": "[44, 47]"
+      },
+      {
+        "K_center": 48,
+        "T_non3_label": "6560^48",
+        "T_non3_bits": 609,
+        "q_rem_bits": 2961,
+        "A_3adic_needed": 1484,
+        "b3_0_3adic_min_isz": 52,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 47,
+        "middle_band_gap_b3_0": "[48, 51]"
+      },
+      {
+        "K_center": 52,
+        "T_non3_label": "6560^52",
+        "T_non3_bits": 660,
+        "q_rem_bits": 2913,
+        "A_3adic_needed": 1422,
+        "b3_0_3adic_min_isz": 56,
+        "b3_0_3adic_max_isz": 53,
+        "b3_1_3adic_min_isz": 51,
+        "middle_band_gap_b3_0": "NONE (3-adic tail empty)"
+      }
+    ],
+    "obstruction_summary": "Any T = 3^A * 2^D * 5^C * 41^B with D <= 5*K, C <= K, B <= K requires A >= ~2178 - 16*K + log3(C(126,K)), leaving an unbridged KG(9,4) tau>=2 middle band [K, L-1] with L = (2304 - A)//16 + 1 <= 53 for all K <= 48; even 6560^56 is only 711 bits vs 3,364-bit q_rem, and D > 280 or C,B > 56 fails to truncate KG(9,4)."
+  }
+}

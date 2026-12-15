@@ -1,0 +1,52 @@
+{
+  "upload_type": "software",
+  "title": "Non-Integrality of Odd Flat Carrier Cover Ratios: Exact Arity Closures, Quotient-Modulus Certificates, and Proth-Prime Shift Families (Release 21)",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Release 21 of the Dual-Rail Carrier Program advancing CAR-O03 (D_n(k) = fiber_n(k) / |L(n, k)| not in Z, aligned (n, k) <-> O_{k,n}). Closes D_9(1) not in Z via 4+5 bipartite Rust evaluation mod P = 3^{126} + 2 and Q = 2^{61} - 1 (completing all n = 4..9, all k >= 1), D_9(2) not in Z (5-adic CRT), D_{10}(k) not in Z for all k >= 3 (composite dual-modulus CRT at k = 3 and even-n folding for k >= 4), D_{11}(k) not in Z for all k >= 5 (trapped-Decimal dual/triple-modulus CRT), and stabilized D_{12}(k) not in Z for all k >= 11 (two-sided quotient identity (8 - E)*S = (64 - E^2)*q via 3-prime 62-bit Montgomery NTT). Also proves generalized Proth and 2-power-order Vandermonde shifts across 38 fixed-k lines (including first Vandermonde k = 2 proofs), an infinite Zsigmondy family for k = 1, and Universal Fixed-Prime Exclusion (Theorem B1: n >= max((p+1)/2, 3)). Enforces the Homonym Firewall (explicit D_n(k), aligned (n, k) <-> O_{k,n}, and distinct counting layers) and strict m <= 8 non-materialization of big-integer A(k, m). Open remainder: (10, 1..2), (11, 1..4), (12, 1..10), n >= 13, general (n, k), and k = 18 at p = 257 (partial conditional reduction). Dual-licensed: Apache-2.0 for code and JSON certificates (LICENSE), CC BY 4.0 for manuscript and prose (LICENSE-text).",
+  "license": "apache-2.0",
+  "notes": "Dual-licensed: software, verification suite, and frozen JSON certificates are licensed under Apache-2.0 (LICENSE); manuscript and documentation prose are licensed under CC BY 4.0 (LICENSE-text). Continues the expanded Section-6 edition of ycmath/odd-carrier-all-strata-assembly (DOI pending Zenodo mint); Zenodo concept DOI 10.5281/zenodo.25179276 archives the prior v1.0.0 R-#15 snapshot.",
+  "keywords": [
+    "odd flat carriers",
+    "CAR-O03",
+    "diffuse ratio",
+    "combinatorics",
+    "Kneser graphs",
+    "quotient-modulus certificates",
+    "Proth primes",
+    "exact verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ycmath/odd-carrier-all-strata-assembly",
+      "relation": "continues",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179276",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21887403",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22069704",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

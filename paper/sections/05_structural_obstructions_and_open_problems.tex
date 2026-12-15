@@ -1,0 +1,66 @@
+\section{Structural Obstructions and Open Problems}\label{sec:obstructions-open}
+
+While quotient-modulus certificates close all arities $4 \le n \le 9$ and stabilized bands up to $n = 12$, and Vandermonde shifts establish infinite progressions across $38$ fixed widths, five structural barriers explain why neither method settles the full conjecture $(n \ge 4,\; k \ge 1)$ uniformly.
+
+\subsection{Rank-Four Minimal Obstruction and Odd-Order Matrix Rank}\label{subsec:rank-obstructions}
+
+\begin{proposition}[Universal minimal-rank barrier for $k \ge 2$]\label{prop:hmin-ge-4}
+For every $k \ge 2$ and every odd prime $p > 2k + 1$, no prime-$p$ finite cutoff can terminate at rank $s \le 3$, meaning it is impossible to have $A(k,m) \equiv 1 \pmod{p}$ for all $m \ge 4$. Equivalently, whenever a finite largest active cutoff $h_{\min}(p,k)$ exists (with $A(k,m) \equiv 1 \pmod{p}$ for all $m > h_{\min}(p,k)$ and $A(k, h_{\min}(p,k)) \not\equiv 1 \pmod{p}$), one has $h_{\min}(p,k) \ge 4$.
+\end{proposition}
+
+\begin{proof}
+Because $A(k,4)$ stabilizes at $k \ge 4$ and $A(k,5)$ stabilizes at $k \ge 5$, checking $k \in \{2, 3, 4, 5\}$ covers all $k \ge 2$. Direct exact evaluation gives $\gcd(A(k,4) - 1,\; A(k,5) - 1) = 2^{e_k}$ for every $k \in \{2, 3, 4, 5\}$, stabilizing at $\gcd(A(5,4) - 1,\; A(5,5) - 1) = 2$. Consequently no odd prime $p$ divides both $A(k,4) - 1$ and $A(k,5) - 1$, forcing $A(k,m) \not\equiv 1 \pmod{p}$ for at least one $m \in \{4, 5\}$ and ruling out $s \le 3$ cutoffs. (Certain pairs, such as $(p=7, k=2)$ where $A(2,m) \equiv 4 \pmod{7}$ for all $m \ge 3$, admit no finite cutoff at all.)
+\end{proof}
+
+To survey cutoffs beyond Proposition~\ref{prop:hmin-ge-4}, an exhaustive scan of all $17{,}982$ primes $5 \le p \le 200{,}000$ across $k = 1..64$ identifies only eight primes satisfying $A(k, m) \equiv 1 \pmod{p}$ across the eventual-stability window $1089 \le m \le 1152$, namely
+\[
+  \{5,\; 17,\; 41,\; 193,\; 257,\; 12289,\; 59393,\; 65537\},
+\]
+while an extended Proth search ($u < 5000, 4 \le a \le 60$ and $u < 20000, 4 \le a \le 30$) requiring $k_{\mathrm{avail}} \ge 5$ yields only $\{257, 65537\}$. Using non-materialized $m \le 8$ exponents $a \in \{2..7\}$, $\gcd(3^{2^a}-1, 5^{2^a}-1, 7^{2^a}-1)$ possesses zero odd prime factors outside $\{17\}$, and among all primes $p \le 2 \times 10^6$ satisfying $\ord_p(3), \ord_p(5), \ord_p(7) \mid 2^a$ only $\{17, 257, 65537\}$ occur.
+
+Three further algebraic locks restrict the shift method.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \emph{Upper-triangular shift lock at $p = 65537$.} Across $k = 13..64$ modulo $65537$ ($16 \le h_{\min} \le h_{\mathrm{eff}} \le 79$), solving $(\mathcal{S}_{p^r T} - I)\hat{L} \in \mathrm{span}\{e_1, e_2\} \pmod{2^{16}}$ over step exponents $T = 2^J$ ($0 \le J \le 22$, $r \in \{1, 2\}$) yields a strictly upper-triangular system in the nilpotent shift $\delta$. Nonzero intermediate $2$-adic valuations block every pure-$s_2$ shift ($0$ hits across $r \in \{1,2\}$) and permit $s \le 2$ shifts only at $k \in \{33, 34, 35\}$, all already inside the $38$ certified widths.
+\item \emph{Odd-order rank obstruction.} For odd primes $p = q \cdot 2^a + 1$ whose bases $2b+1$ ($1 \le b \le k$) include an element whose multiplicative order is divisible by an odd prime divisor $\ell \mid q$, passing modulo the odd-order subgroup decouples from the nilpotent $2$-Sylow Vandermonde shift. In the Stirling recurrence $v_b(m) = 2b\,v_b(m-1) + v_{b-1}(m-1)$ over $\mathbb{F}_\ell$, the column matrix $[v(1), \dots, v(k)]$ ($v_b(m) = S(m,b) 2^{m-b}$) is upper-unitriangular over $\mathbb{Z}$, while the lower-bidiagonal recurrence matrix $R$ has diagonal entries $2b \pmod{\ell}$ (invertible uniformly when $\ell > k$, whereas small primes dividing $b$ such as $\ell = 3$ at $p = 13, k = 3$ vanish on $2b \equiv 0 \pmod{3}$). Whenever $\ell > k$, $[v(h), \dots, v(h+k-1)] = R^{h-1}[v(1), \dots, v(k)]$ spans $\mathbb{F}_\ell^k$ for every $h \ge 1$, so any nonzero $\ell$-adic order-projection vector cannot vanish identically across $m \in \{h, \dots, h+k-1\}$, obstructing finite-horizon vanishing of $A(k,m) - 1 \pmod{p}$.
+\item \emph{Conditional parity-flip reduction at $(k = 18, p = 257)$.} Modulo $257$, scanning all phases modulo $\{4096,\, 8192,\, 16384\}$ across $k = 1..64$ ($4096$ for $h_{\min} \le 32$, $8192$ for $33 \le h_{\min} \le 64$, and $16384$ for $h_{\min} \ge 65$, in particular $4096$ at $k = 18$, $8192$ at $k = 34$, and $16384$ at $k = 64$) yields zero shifts collapsing to $s \le 3$. At $k = 18$ (and $k = 34$), $c = 128$ is the unique core for $n \ge 27$, and shifting by $T = 2048$ (respectively $4096$) realizes the $2$-Sylow vector $128 e_2 \pmod{256}$. Because $\delta e_2 = e_1$ and $\delta^2 e_2 = 0$, the shift identity $\mathcal{S}_{257^2 t}(128 e_2) \equiv 128 e_2 + 128 t e_1 \pmod{256}$ yields the parity-dependent sign-flip law
+\[
+  A_2(t + T) \equiv -A_2(t) \pmod{257},
+  \qquad
+  A_1(t + T) \equiv (-1)^t A_1(t) \pmod{257}.
+\]
+While $k = 18$ thus reduces modulo $257$ to $c = 128$, at the symmetric phases $A_2(t)^2 \equiv -1 \pmod{257}$ ($32$ out of $4096$ phases, such as $t = 639$ where the closed part evaluates to $132 \pmod{257}$) $18$ higher-order correction terms $H_r$ ($1 \le r < 25,\; 4 \nmid r$) remain unresolved (and $23$ at $t = 0$, where the closed part is $239 \pmod{257}$), while evaluating $Z_{\ge 2}(t)$ across ranks $r = 1..23$ faces a combinatorial pool of $|U| = 126$ active subsets ($86$-bit subset space at $r = 1$). Hence $(k = 18, p = 257)$ remains open as a conditional reduction.
+\end{enumerate}
+
+\subsection{Quotient-Modulus Scaling Limits and the Lambert-$W$ Crossover}\label{subsec:lambert-w}
+
+Across stabilized widths $k \ge n - 1$ for $11 \le n \le 24$, comparing the loose quotient bound $\log_2 q_{\max}$ against $a_{n-2}^{n-2}$ and $a_{n-2}^{n-1}$ demonstrates sharp finite thresholds for single-power quotient moduli, since $a_{n-2}^{n-2}$ exceeds $q_{\max,\mathrm{loose}}$ only at $n = 11$, while $a_{n-2}^{n-1}$ exceeds $q_{\max,\mathrm{loose}}$ only at $n \in \{11, 12\}$ and falls below $q_{\max,\mathrm{loose}}$ across all tested arities $13 \le n \le 24$.
+
+Heuristically, by saddle-point asymptotics of the Stirling weights $S(m,b) 2^{m-b}$, the dominant index concentrates near $b \sim m / W(2m)$, yielding the step-ratio heuristic $L_{m+1}/L_m \sim 2m / W(2m)$ governed by the principal Lambert-$W$ function. The leading residual capacity in $\log_2(W_0 / M')$ above $(n-1) L_{n-2}$ is $\binom{n-1}{2} L_{n-3} - L_{n-1}$. Even if a quotient modulus reaches $(n-1) L_{n-2}$ at cost $O(1)$ in layer $(n-2)$, it fails to overtake this leading quotient capacity once
+\[
+  \frac{\binom{n-1}{2}\,L_{n-3}}{L_{n-1}} \ge 1,
+\]
+which crosses unity at $n = 25$ (evaluating to $0.9847$ at $n = 24$, $1.0071$ at $n = 25$, and diverging asymptotically as $\frac{1}{8} W(2n)^2 \to \infty$). Bridging $n \ge 13$ therefore requires incorporating multiple prime powers from $a_{n-2}$ together with folded lower blocks or shifted-fraction reductions akin to Theorem~\ref{thm:n12-k11}.
+
+\subsection{Open Problems}\label{subsec:open-problems}
+
+Four concrete open questions isolate the remaining frontier of $D_n(k) \notin \mathbb{Z}$.
+
+\begin{openproblem}[Low-width closures at $n = 10, 11, 12$]\label{prob:low-k-n10-to-n12}
+Prove $D_n(k) \notin \mathbb{Z}$ for the remaining sixteen finite pairs $(10,1)$, $(10,2)$, $(11,1..4)$, and $(12,1..10)$. At $(10,1)$, the upper bound $q_{\max,\mathrm{tight}}$ requires $12{,}655$ bits ($a_8^9 a_7^{107} = 3^{8000} > 3^{7985}$). At $(10,2)$, $q_{\max,\mathrm{tight}}$ requires $407{,}088$ bits, $5$-adic evaluation against $5^{175324}$ is controlled by the survival inequality $2016\,b_3 + 468\,b_4 + 496\,i_{\mathrm{sz}} - 120\,\mathrm{one}_5 > 12068$ (where $b_3, b_4, i_{\mathrm{sz}}$ count lost upper blocks of valuation $v_5(a_7)=2016$, $v_5(a_6)-v_5(a_4)=468$, $v_5(a_6)=496$, and $0 \le \mathrm{one}_5 \le 126$ counts half-forced middle-layer pairs with $v_5(a_5)=120$), and the verified squarefree prime divisor $409 \mid M'(10,2)$ is coprime to every block weight $A(2,m)$ ($m \ge 1$).
+\end{openproblem}
+
+\begin{openproblem}[Stabilized closure for $n \ge 13$]\label{prob:stabilized-n13}
+Extend quotient-modulus or two-sided shifted-fraction bounds beyond $n = 12$ to establish $D_n(n-1) \notin \mathbb{Z}$ for $n \ge 13$, where tested single powers $a_{n-2}^{n-1}$ ($13 \le n \le 24$) and asymptotic Lambert-$W$ scaling fall below $q_{\max,\mathrm{loose}}$.
+\end{openproblem}
+
+\begin{openproblem}[Resolution of $(k = 18, p = 257)$ and intermediate widths $k = 13..32$]\label{prob:k18-p257}
+Evaluate or bound $Z_{\ge 2}(t)$ modulo $257$ at $c = 128$ ($r = 2$) under the parity-flip shift $A_1(t+2048) \equiv (-1)^t A_1(t) \pmod{257}$, either completing a positive-density family for $k = 18$ or classifying all widths in $k = 13..32$.
+\end{openproblem}
+
+\begin{openproblem}[Uniform non-integrality for all $n \ge 4$ and $k \ge 1$]\label{prob:car-o03-general}
+Prove that $M'(n,k) \nmid \Delta(n,k)$ and hence $D_n(k) \notin \mathbb{Z}$ for every integer $n \ge 4$ and $k \ge 1$.
+\end{openproblem}
+
+\subsection{Tool-Use Disclosure}\label{subsec:tool-disclosure}
+
+Won Chul Yang authored the research program, mathematical formulation, and theorem design. AI-assisted computational and editorial tools were used during proof engineering, search orchestration, code review, and manuscript drafting. All $n = 4..8$ exact baselines, algebraic identities, congruence scans, positional manuscript bindings, and structural bounds for $n = 9..12$ are verified by exact integer arithmetic scripts and standalone verification gates, while heavy multi-hour enumerations ($D_9(2)$, $D_{10}(3)$, $D_{11}(k \ge 5)$, the full $S_5 \times S_4$ scalar evaluation in $D_9(1)$, and $D_{12}(k \ge 11)$) are archived in frozen SHA-256-indexed JSON certificates supplemented by live unit and self-test replays of the sector generators and modular primitives. This manuscript has not undergone independent human peer review, and the author assumes full responsibility for all contents and claims.

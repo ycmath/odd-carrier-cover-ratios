@@ -1,0 +1,152 @@
+\section{Vandermonde Shifts, Infinite Prime Families, and Congruence Exclusions}\label{sec:infinite-families}
+
+We now prove Theorems~\ref{thm:main-infinite} and~\ref{thm:main-exclusions}, establishing positive-density infinite arithmetic progressions along fixed widths $k$ via generalized Vandermonde shifts, constructing an infinite prime family for $k = 1$, and deriving exact fixed-prime exclusions and $\bmod\; p^2$ hyperplane reductions.
+
+\subsection{Generalized Proth Vandermonde Shift Theorem}\label{subsec:vandermonde-shift}
+
+Let $p = u \cdot 2^a + 1 \ge 5$ be an odd prime with $u$ odd and $a \ge 1$, and fix a $2$-Sylow generator $g_2 \in \mathbb{F}_p^\times$ of multiplicative order $2^a$. For any element $x \in \mathbb{F}_p^\times$ whose order divides $2^a$, write $\log_{g_2}(x) \in \mathbb{Z}/2^a\mathbb{Z}$ for its $2$-Sylow discrete logarithm.
+
+\begin{lemma}[Active Vandermonde cutoff]\label{lem:vandermonde-cutoff}
+Let $k \ge 1$ and suppose $\ord_p(2b+1) = 2^{e_b}$ divides $2^a$ for every $1 \le b \le k$ (requiring $2k+1 < p$). Set $h_{\mathrm{eff}} = \max_{1 \le b \le k}(b + e_b - 1) \le k + a - 1$. Then for every $m > h_{\mathrm{eff}}$, $A(k,m) \equiv 1 \pmod{p}$. Writing $h_{\min} \le h_{\mathrm{eff}}$ for the largest $m \ge 2$ with $A(k,m) \not\equiv 1 \pmod{p}$, one has $w_m = A(k,m) - 1 \equiv 0 \pmod{p}$ for all $m > h_{\min}$.
+\end{lemma}
+
+\begin{proof}
+From~\eqref{eq:Akm-def}, $\log_{g_2} A(k,m) \equiv \sum_{b=1}^{\min(k,m)} S(m,b)\,2^{m-b} \log_{g_2}(2b+1) \pmod{2^a}$. Because $2^{e_b} \log_{g_2}(2b+1) \equiv 0 \pmod{2^a}$, the $b$-th summand vanishes modulo $2^a$ whenever $m - b \ge e_b$. Every $m > h_{\mathrm{eff}}$ satisfies $m - b \ge e_b$ for all $1 \le b \le k$, so $A(k,m) \equiv 1 \pmod{p}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-infinite}\textup{(a)}]
+By hypothesis, $c = (p-1)/2 \ge 3$ and $h_{\min}^2 < p^r$, so for every $t \ge 1$ the arity $n = c + p^r t$ satisfies $2n \equiv p - 1 \equiv -1 \pmod{p}$ and $n - 1 \ge p^r + 2 > \sqrt{p^r} > h_{\min}$. Lemma~\ref{lem:vandermonde-cutoff} therefore gives $e_{(k)} = A(k, n-1) \equiv 1 \pmod{p}$, whence $\gcd(e_{(k)}, n) \not\equiv 0 \pmod{p}$ and $p \mid M'(n,k)$ (dividing $e_{(k)} + 2n \equiv 0 \pmod{p}$ only by odd primes coprime to $p$).
+
+Decompose $[n] = [c] \sqcup O$ with $|O| = N = p^r t$, and let $G = C_{p^r}$ act trivially on $[c]$ and diagonally on $O \cong (\mathbb{Z}/p^r\mathbb{Z}) \times [T_0]$ ($N = p^r T_0$). Modulo $p$, every diffuse block $Y$ of size $|Y| > h_{\min}$ carries weight $w_{|Y|} \equiv 0 \pmod{p}$, so only $G$-invariant intersecting families $\mathcal{F}$ whose members all satisfy $2 \le |Y| \le h_{\min}$ survive in $\Delta(n,k) \bmod p$. For any $Y_1, Y_2 \in \mathcal{F}$ with $Y_1 \cap Y_2 \cap [c] = \emptyset$, the number of shifts $g \in \mathbb{Z}/p^r\mathbb{Z}$ for which $(Y_1 \cap O) \cap g(Y_2 \cap O) \ne \emptyset$ is at most $|Y_1 \setminus [c]|\,|Y_2 \setminus [c]| \le h_{\min}^2 < p^r$. Choosing $g$ outside that bad set produces $g(Y_2) \in \mathcal{F}$ disjoint from $Y_1$, contradicting the intersecting property. Hence every member $Y \in \mathcal{F}$ meets $[c]$, and the traces $\mathcal{G} = \{Y \cap [c] : Y \in \mathcal{F}\}$ form an intersecting family on $2^{[c]} \setminus \{\emptyset\}$.
+
+Inside each non-empty $G$-orbit $\mathcal{O}$ of $j$-subsets of $O$ ($1 \le j \le h_{\min} - s$, so $|\mathcal{O}| = p^e$ with $1 \le e \le r$), choosing either none or all of $\mathcal{O}$ contributes $1 + w_{s+j}^{p^e} \equiv a_{s+j}^{|\mathcal{O}|} \pmod{p}$. Writing $Z_{\ge 2}(c; x_2, \dots, x_c) = \sum_{\mathcal{G}} \prod_{X \in \mathcal{G}} (x_{|X|} - 1)$ summed over all intersecting families $\mathcal{G} \subseteq \{X \subseteq [c] : |X| \ge 2\}$, and separating singleton traces $s = 1$ (which require $j \ge 1$ diffuse extensions and force all remaining traces to lie inside a single vertex star on $[c]$) from singleton-free trace families yields \cite[Theorem~6.5]{Yang2026R20}
+\[
+  \Delta(c + N, k) \equiv Z_{\ge 2}\bigl(c; \tilde{a}_2, \dots, \tilde{a}_c\bigr) + \bigl((c-1)\tilde{a}_1 - c\bigr) \prod_{m=2}^{c} \tilde{a}_m^{\binom{c-1}{m-1}} \pmod{p},
+\]
+with shifted layer parameters $\tilde{a}_s(N) = \hat{a}_s \prod_{j=1}^{h_{\min}-s} \hat{a}_{s+j}^{\binom{N}{j}} \equiv \prod_{j=0}^{h_{\min}-s} \hat{a}_{s+j}^{\binom{N}{j}} \pmod{p}$ for $1 \le s \le c$ (using the trace seed $\hat{a}_1 = 1$, $\hat{a}_m = A(k,m)$ for $2 \le m \le h_{\min}$, and $\hat{a}_m = 1$ for $m > h_{\min}$). Using $\hat{L} = (\log_{g_2} \hat{a}_1, \dots, \log_{g_2} \hat{a}_{h_{\min}})^T$ over $\mathbb{Z}/2^a\mathbb{Z}$ and nilpotent upper shift $\delta$, the Vandermonde shift matrix $\mathcal{S}_N = \sum_{j=0}^{h_{\min}} \binom{N}{j} \delta^j$ satisfies $\mathcal{S}_{N_1 + N_2} = \mathcal{S}_{N_1} \mathcal{S}_{N_2}$. By hypothesis, $(\mathcal{S}_{p^r T} - I) \hat{L} \equiv (\log_{g_2} \lambda)\, e_1 \pmod{2^a}$ with $\lambda \not\equiv 1 \pmod{p}$ and $e_1 = (1, 0, \dots, 0)^T$. Because $\delta e_1 = 0$, every $N_0 = p^r q_0$ satisfies $\mathcal{S}_{N_0} e_1 = e_1$, and commutativity gives
+\[
+  (\mathcal{S}_{p^r T} - I) \mathcal{S}_{N_0} \hat{L} = \mathcal{S}_{N_0} (\mathcal{S}_{p^r T} - I) \hat{L} \equiv (\log_{g_2} \lambda)\, e_1 \pmod{2^a}.
+\]
+Consequently, on every phase $q_0 \in \{0, \dots, T-1\}$, writing $t = q_0 + m T$ ($m \ge 1$) preserves $\tilde{a}_s$ for all $s \ge 2$ and multiplies $\tilde{a}_1$ by $\lambda \not\equiv 1 \pmod{p}$ under $m \mapsto m + 1$, giving $\Delta(c + p^r(q_0 + mT), k) \equiv \alpha(q_0) + \beta(q_0)\,\lambda^m \pmod{p}$ with $\beta(q_0) = (c-1)\tilde{a}_1(q_0) \prod_{s=2}^c \tilde{a}_s(q_0)^{\binom{c-1}{s-1}} \not\equiv 0 \pmod{p}$ (since $p \ge 5 \implies p \nmid (c-1)$). Let $d = \ord_p(\lambda) \ge 2$. As $m$ runs modulo $d$, $\lambda^m$ takes $d$ distinct values modulo $p$, so at most one residue class $m \equiv m_{\mathrm{bad}}(q_0) \pmod{d}$ can solve $\alpha(q_0) + \beta(q_0)\,\lambda^m \equiv 0 \pmod{p}$. Each remaining active residue $m_0 \pmod{d}$ (at least $d - 1$ per phase $q_0$) defines a progression $n = c + p^r(q_0 + m T)$ ($m \equiv m_0 \pmod{d}$, $m \ge 1$) of individual density $1/(d p^r T)$ satisfying $D_n(k) \notin \mathbb{Z}$, and summing across all $T$ phases gives a union of asymptotic density at least $\frac{T(d-1)}{d p^r T} = \frac{d-1}{d p^r} \ge \frac{1}{2p^r}$.
+\end{proof}
+
+\subsection{Certified Fixed-Width Lines, Universal Primes, and True Minimal Periods}\label{subsec:certified-lines}
+
+Exhaustive scans of the Fermat primes $\{17, 257, 65537\}$ up to $k \le (p-3)/2$, primes up to $2 \times 10^6$, and Proth primes \cite{Proth1878} of the form $p = u \cdot 2^a + 1$ certify $38$ distinct widths $k \in [1, 16390]$, namely
+\begin{align*}
+  \{1..12,\;& 33..35,\; 65..71,\; 129,\; 257..259,\; 1025,\\
+  &2049,\; 2050,\; 4097,\; 8193,\; 8194,\; 16385..16390\}.
+\end{align*}
+Table~\ref{tab:fixed-k-lines} summarizes the coverage across Fermat and Proth primes, including the large Proth primes $5 \cdot 2^{55} + 1$ and $5 \cdot 2^{127} + 1$ ($130$ bits), where $(5/p) = +1$ avoids the quadratic non-residue lock $(5/\mathrm{Fer}_m) = (\mathrm{Fer}_m/5) = (2/5) = -1$ on Fermat primes $\mathrm{Fer}_m = 2^{2^m} + 1$ ($m \ge 2$). Direct primality verification also confirms that $\mathrm{Fer}_5..\mathrm{Fer}_9$ are all composite.
+
+\begin{table}[!htbp]
+\centering
+\caption{Certified fixed-$k$ Vandermonde shift families across Fermat and Proth primes, yielding $38$ distinct widths in $\{1..16390\}$.}
+\label{tab:fixed-k-lines}
+\small
+\begin{tabular}{@{}l@{\hspace{6pt}}>{\raggedright\arraybackslash}p{35mm}@{\hspace{6pt}}l@{\hspace{6pt}}>{\raggedright\arraybackslash}p{41mm}@{}}
+\toprule
+Prime $p$ & Exponents $r$ used & Certified count & Representative widths $k$ \\
+\midrule
+$17$ ($2^4+1$) & $r=1$ ($k=1$); $r=2$ ($k=2..7$) & $7$ ($6$ shift + $k=2$) & $1..7$ \\
+$257$ ($2^8+1$) & $r=1$ ($8$ widths); $r=2$ ($7$ widths) & $15$ & Subset ($8$ in $k \le 12$, $7$ above) \\
+$65537$ ($2^{16}+1$) & $r=1$ ($12$ widths); $r=2$ ($15$ widths) & $27$ & Subset up to $k = 16390$ \\
+$5 \cdot 2^{55} + 1$, $5 \cdot 2^{127} + 1$ & $r=1$ ($k \in \{1, 2\}$) & $2$ ($k=1, 2$) & $1, 2$ (Proth $k=2$, $(5/p)=+1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-infinite}\textup{(b)}]
+Let $p$ be an odd prime with $\ord_p(3) = 2^e$ ($e \ge 4$). Write $p = u \cdot 2^a + 1$ with $a \ge e \ge 4$. At $k = 1$, $A(1,m) = 3^{2^{m-1}}$ satisfies $\log_{g_2} A(1,m) \equiv 2^{m-1} \log_{g_2}(3) \pmod{2^a}$ for $m \ge 2$, while $\ord_p(3) = 2^e$ gives $v_2(\log_{g_2}(3)) = a - e$ and hence $h_{\min} = h_{\mathrm{eff}} = e$. Since $2^e \mid (p-1)$ implies $p \ge 2^e + 1 > e^2 = h_{\min}^2$ for every $e \ge 4$, set $r = 1$, $T = 2^{e-3}$, and $N = p T = p \cdot 2^{e-3}$. Recalling $\hat{a}_1 = 1$ ($\log_{g_2}\hat{a}_1 = 0$) and factoring out $\log_{g_2}(3)$ of $2$-adic valuation $a - e$, evaluating the $s$-th coordinate ($1 \le s \le e$) of $(\mathcal{S}_N - I)\hat{L} \pmod{2^a}$ reduces to evaluating
+\[
+  \sum_{j=1}^{e-s} \binom{N}{j} 2^{s+j-1} \pmod{2^e}.
+\]
+Because $2^{s+j-1} \equiv 0 \pmod{2^e}$ for every $j > e - s$, extending the sum through $j = N$ preserves the residue modulo $2^e$ and yields
+\[
+  2^{s-1} \sum_{j=1}^{N} \binom{N}{j} 2^j = 2^{s-1}\bigl((1 + 2)^N - 1\bigr) = 2^{s-1}(3^N - 1) \pmod{2^e}.
+\]
+Since $e \ge 4$, $N$ is even with $v_2(N) = e - 3 \ge 1$, and lifting the exponent at $2$ gives $v_2(3^N - 1) = v_2(3^2 - 1) + v_2(N) - 1 = 3 + (e - 3) - 1 = e - 1$. Hence for $s \ge 2$, $v_2(2^{s-1}(3^N - 1)) = s + e - 2 \ge e$, so coordinates $s \ge 2$ vanish modulo $2^e$, while at $s = 1$ one obtains $3^N - 1 \equiv 2^{e-1} \pmod{2^e}$, giving $(\mathcal{S}_{pT} - I)\hat{L} \equiv 2^{a-1} e_1 \equiv (\log_{g_2}(-1))\, e_1 \pmod{2^a}$. Thus Theorem~\ref{thm:main-infinite}(a) applies with $r = 1$, $T = 2^{e-3}$, and $\lambda \equiv -1 \pmod{p}$ ($d = 2$), giving non-integrality progressions modulo $2pT = p \cdot 2^{e-2}$ of union density at least $1/(2p)$. Finally, by Zsigmondy's theorem \cite{Zsigmondy1892}, for each $r \ge 3$ the integer $3^{2^{r+1}} - 1$ possesses an odd primitive prime divisor $p \mid (3^{2^r}+1)/2$ satisfying $\ord_p(3) = 2^{r+1} \ge 16$, producing infinitely many distinct primes.
+\end{proof}
+
+Direct verification of Theorem~\ref{thm:main-infinite}(b) covers $16$ explicit primes up to $5 \cdot 2^{127} + 1$, including the $31$-digit integer
+\[
+  P_{64} = \frac{3^{64}+1}{2} = 1{,}716{,}841{,}910{,}146{,}256{,}242{,}328{,}924{,}544{,}641,
+\]
+certified prime via Pocklington's theorem \cite{Pocklington1914} using witness $6$ and prime factors $\{2,\allowbreak 5,\allowbreak 17,\allowbreak 41,\allowbreak 193,\allowbreak 926510094425921\}$ dividing $P_{64}-1$.
+
+Notice that Theorem~\ref{thm:main-infinite}(b) and the fixed-$k$ scans employ a power-of-$2$ step $T = 2^J$ to suppress all shifts at $s \ge 2$ uniformly, whereas in concrete cases a strictly smaller minimal period $T_{\min}$ governs the shifted parameter vector $(\tilde{a}_1(t), \dots, \tilde{a}_{h_{\min}}(t)) \bmod 17$ along $n = 8 + 17^r t$. Evaluating the exact $224$-term $\Cover_8[\mathrm{diffuse}]$ polynomial modulo $17$ across $k = 1..7$ (using $r = 1,2,3$ for $k = 1$ and $r = 2,3$ for $k = 2..7$) determines all $15$ true minimal vector periods and exact mod-$17$ non-integrality obstruction densities in Table~\ref{tab:p17-periods} (on the remaining zero phases modulo $17$, integrality is undecided by the mod-$17$ test alone).
+
+\begin{table}[!htbp]
+\centering
+\caption{Minimal shifted-vector periods, nonzero mod-$17$ phase fractions, and mod-$17$ non-integrality obstruction densities for $p = 17$, $c = 8$, $k = 1..7$, $n = 8 + 17^r t$.}
+\label{tab:p17-periods}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Width $k$ & $h_{\min}$ & Minimal vector period $T_{\min}$ & Mod-$17$ active phases & Density ($r = 2$) & Density ($r = 3$) \\
+\midrule
+$1$ & $4$ & $4$ & $3/4$ & $3/1156$ & $3/19652$ \\
+$2$ & $5$ & $4$ & $1$ & $1/289$ & $1/4913$ \\
+$3$ & $5$ & $32$ & $15/16$ & $15/4624$ & $15/78608$ \\
+$4$ & $6$ & $32$ & $1$ & $1/289$ & $1/4913$ \\
+$5$ & $6$ & $64$ & $15/16$ & $15/4624$ & $15/78608$ \\
+$6$ & $7$ & $64$ & $31/32$ & $31/9248$ & $31/157216$ \\
+$7$ & $7$ & $64$ & $57/64$ & $57/18496$ & $57/314432$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fixed-Prime Exclusions, 5-Adic Saturation, and Modulo-$p^2$ Reduction}\label{subsec:target-b-exclusions}
+
+We next prove all parts of Theorem~\ref{thm:main-exclusions}, establishing sharp valuations blocking prime divisibility of $M'(n,k)$ and collapsing $\bmod\; p^2$ congruences.
+
+\begin{theorem}[Fixed-prime exclusion]\label{thm:fixed-prime-exclusion}
+Let $p \ge 3$ be an odd prime, set $m_p = (p-1)/2$, and let $k \ge m_p$ and $n \ge \max((p+1)/2, 3)$. Then $v_p(e_{(k)}) \ge 2^{n - 1 - m_p} > v_p(n)$, and consequently $p \nmid M'(n,k)$.
+\end{theorem}
+
+\begin{proof}
+Since $1 \le m_p \le \min(k, n-1)$, the factor $(2m_p + 1) = p$ appears in~\eqref{eq:Akm-def} with exponent $S(n-1, m_p) 2^{n-1-m_p} \ge 2^{n-1-m_p}$. For $p = 3$ ($m_3 = 1$) and $n = 3$, $2^{3-1-1} = 2 > 1 = v_3(3)$, while for $n \ge 4$, $2^{n-2} \ge n > \log_3 n \ge v_3(n)$. For $p \ge 5$ ($m_p \ge 2$), if $n < p$ then $v_p(n) = 0 < 1 \le 2^{n-1-m_p}$, and if $n \ge p$ then $n - 1 - m_p = n - (p+1)/2 \ge (n-1)/2$, and $2^{(n-1)/2} > \log_5 n \ge v_p(n)$ holds for all $n \ge 5$ ($2^2 = 4 > 1$ at $n = 5$). Writing $g = \gcd(e_{(k)}, n)$, we have $v_p(g) = v_p(n) < v_p(e_{(k)})$, so $p \mid (e_{(k)}/g)$ while $p \nmid (2n/g)$. Thus $p \nmid M'(n,k) = e_{(k)}/g + 2n/g$.
+\end{proof}
+
+Notice that Theorem~\ref{thm:fixed-prime-exclusion} applies above $(p=3, k=1, n=2)$, where the ratio $D_2(k)$ lies outside $n \ge 3$. Specializing to $p = 5$ ($m_5 = 2$) together with explicit mod-$500$ cycle classification yields complete $5$-adic saturation.
+
+\begin{corollary}[Complete $5$-adic saturation]\label{cor:five-adic-saturation}
+For every $k \ge 2$ and every $n \ge 3$, $5 \nmid M'(n,k)$. For $k = 1$, $125 \mid M'(n,1)$ holds if and only if $n \equiv 57, 72, 102, 267 \pmod{500}$, all four of which reduce modulo $100$ into the twelve proved mod-$25$ non-integrality classes $\{2, 72\} \cup \{10j + 7 : 0 \le j \le 9\} \pmod{100}$, whereas the eight inert classes $n \equiv 12, 22, 32, 42, 52, 62, 82, 92 \pmod{100}$ satisfy $25 \nmid M'(n,1)$ and $\Delta(n,1) \equiv 10$ or $20 \pmod{25}$. Thus mod-$5^e$ lifting produces zero new congruence classes for any $5^e \ge 125$.
+\end{corollary}
+
+\begin{proof}
+At $p = 5$, $m_5 = 2$, so Theorem~\ref{thm:fixed-prime-exclusion} directly excludes all $k \ge 2$ and $n \ge 3$ (at $k=2, n=3$, $v_5(A(2,2)) = S(2,2)2^0 = 1 > 0 = v_5(3)$). At $k = 1$, base $3$ satisfies $\ord_{125}(3) = 100$. For $n \ge 4$, $2^{n-2} \equiv 0 \pmod{4}$ and $\ord_{25}(2) = 20$ yield period $20$ for $2^{n-2} \bmod 25$ and hence period $20$ for $2^{n-2} \bmod 100$ by the Chinese remainder theorem (checking $n = 3$ separately gives $M(3,1) = 3^2 + 6 = 15$ and $M'(3,1) = 15/\gcd(9,3) = 5$, with $125 \nmid 5$). Combining with the period-$125$ cycle of $2n \bmod 125$ gives period $\operatorname{lcm}(20, 125) = 500$ for $(3^{2^{n-2}} + 2n) \bmod 125$. Exhaustive scan over $n \in \{4..503\}$ confirms exact solutions $n \equiv 57, 72, 102, 267 \pmod{500}$, whose reductions modulo $100$ are $\{57, 72, 2, 67\} \subset \{2, 72\} \cup \{10j + 7 : 0 \le j \le 9\}$, all proved non-integral in the mod-$25$ family \cite[Theorem~6.4]{Yang2026R20}. The remaining eight mod-$100$ classes congruent to $2 \pmod{10}$ all satisfy $M'(n,1) \not\equiv 0 \pmod{25}$ and $5 \mid \Delta(n,1)$ with $\Delta(n,1) \bmod 25 \in \{10, 20\}$, preventing any mod-$25$ obstruction.
+\end{proof}
+
+Finally, we record the $\bmod\; p^2$ hyperplane and large-set reduction and the universal dyadic valuation laws.
+
+\begin{proposition}[Modulo-$p^2$ hyperplane and large-set reduction]\label{prop:mod-p2-burnside}
+Let $p \ge 5$ be prime, $k = 1$, $c = (p-1)/2$, and suppose there exists an integer $h \ge 2$ with $h^2 < p$ such that $A(1,m) \equiv 1 \pmod{p}$ for all $m > h$. Partition $[n] = [c] \sqcup E_1 \sqcup \dots \sqcup E_t$ for $n = c + p^2 t$ ($t \ge 1$) into $[c]$ and $t$ blocks $E_i$ of size $p^2$, and let $G_P = (\mathbb{Z}/p^2\mathbb{Z})^t$ act regularly on each $E_i$ while fixing $[c]$ pointwise. Then modulo $p^2$, $\Delta(n,1) \bmod p^2$ reduces to subtracting $d_{\mathrm{act}}(n,1) \bmod p^2$ from three intersecting-family regimes.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $G_P$-fixed families on small blocks ($|Y| \le h$),
+\item moving small-block families whose stabilizer $H = \ker(\chi) \le G_P$ ($\chi : G_P \to \mathbb{Z}/p\mathbb{Z}$) is an index-$p$ hyperplane of support size $1 \le |\supp(H)| \le h - 1$, where $\supp(H) = \{i \in [t] : \chi|_{E_i} \not\equiv 0\}$, and
+\item single large-set families containing one $G_P$-fixed large block $Y$ of size $y_0 + p^2 r_{\mathrm{blk}}$ ($0 \le y_0 \le c$, $0 \le r_{\mathrm{blk}} \le t$, with $h + 1 \le y_0 + p^2 r_{\mathrm{blk}} \le n - 2$, where $r_{\mathrm{blk}} = 0$ is admissible whenever $c \ge h + 1$) paired with a $G_P$-fixed small intersecting family hitting $Y$, summed modulo $p$.
+\end{enumerate}
+All families with two or more large blocks vanish identically modulo $p^2$.
+\end{proposition}
+
+\begin{proof}
+Because $p \mid w_m$ for all $m \ge h + 1$, any family with at least two large sets carries a product divisible by $p^2$. If $\mathcal{F}$ has a single large set $Y$ ($p \mid w_{|Y|}$), any non-$G_P$-fixed configuration $(Y, \mathcal{F}_{\mathrm{small}})$ lies in a $G_P$-orbit of size divisible by $p$, so $p^2$ divides its orbit sum. Hence only $G_P$-fixed pairs $(Y, \mathcal{F}_{\mathrm{small}})$ survive modulo $p^2$, forcing $|Y| = y_0 + p^2 r_{\mathrm{blk}}$ ($0 \le y_0 \le c$, $0 \le r_{\mathrm{blk}} \le t$, including $r_{\mathrm{blk}} = 0$ whenever $y_0 \ge h + 1$) and leaving the small-set hitting factor modulo $p$ in~(iii).
+
+For small-block families ($|X| \le h$ for every $X \in \mathcal{F}$), any $G_P$-orbit with $[G_P : \operatorname{Stab}_{G_P}(\mathcal{F})] \ge p^2$ cancels modulo $p^2$. If $[G_P : H] = p$, then $H = \ker(\chi)$ is the unique hyperplane stabilizing $\mathcal{F}$ (since any two distinct maximal subgroups generate $G_P$). Because $p G_P \le \ker(\chi) = H$, the diagonal element $(p, \dots, p) \in p G_P$ lies in $H$ and acts on each $E_i$ with order $p$, so every $H$-orbit on $[n] \setminus [c]$ has size at least $p$, so $h^2 < p$ and the union bound on $(X \setminus [c]) \times (Y \setminus [c])$ force every $X \in \mathcal{F}$ to meet $[c]$, giving $|X \setminus [c]| \le h - 1$. Whenever $|\supp(H)| \ge h$, each $X \in \mathcal{F}$ avoids at least one coordinate $i_0 \in \supp(H)$, and the projection of $H$ onto $\prod_{j \ne i_0} (\mathbb{Z}/p^2\mathbb{Z})$ is surjective. Thus $\operatorname{Orb}_H(X) = \operatorname{Orb}_{G_P}(X)$ for every $X \in \mathcal{F}$, forcing $\mathcal{F}$ to be $G_P$-fixed and contradicting $[G_P : H] = p$. Because $G_P$ is abelian, every member of a $G_P$-orbit of stabilizer $H$ lies in $\mathrm{Fix}(H) \setminus \mathrm{Fix}(G_P)$, isolating classes~(i)--(ii). Direct verification confirms exact agreement at $p = 5$ ($h = 2$, $n = 2 + 25t$ for $t = 1..25$). In a separate arithmetic check at $p = 17$ ($h = 4$) along $n = 8 + 17s$ (with $17 \nmid s$, outside $n = 8 + 17^2 t$), $17^2 \mid M'(8 + 17s, 1)$ occurs at $s \equiv 15, 28, 35, 54, 56, 98, 121, 133 \pmod{136}$ and $17 \mid \Delta(8 + 17s, 1)$ selects $s \equiv 54, 98 \pmod{136}$ ($n \equiv 926, 1674 \pmod{2312}$).
+\end{proof}
+
+\begin{proposition}[Universal dyadic valuation laws]\label{prop:dyadic-laws}
+For every $n \ge 4$ and $k \ge 1$, $\Delta(n,k)$ satisfies
+\[
+  \Delta(n,k) \equiv 2 \sum_{\substack{3 \le m \le \min(k, n-2) \\ m\text{ odd}}} \binom{n-1}{m} \pmod{4},
+  \qquad
+  \Delta(n,1) \equiv 8 \binom{n-1}{2} \pmod{16}.
+\]
+Both congruences match all $25$ exact pairs at $n = 4..8$ ($25/25$ modulo $4$ and $5/5$ for $k = 1$ modulo $16$).
+\end{proposition}
+
+\begin{proof}
+Each base $2b+1$ has $(2b+1)^2 \equiv 1 \pmod{8}$, and for $m \ge 3$ the exponent $2^{m-b}$ is even except when $b = m$ (giving odd exponent $S(m,m)2^0 = 1$ precisely when $m \le k$). Moreover, at $m = 2$, $A(1,2) = 3^2 = 9 \equiv 1 \pmod{4}$ and $A(k,2) = 3^2 \cdot 5 = 45 \equiv 1 \pmod{4}$ for all $k \ge 2$, so $4 \mid w_2$ universally. For $m \ge 3$, $a_m \equiv 2m+1 \pmod{4}$ when $m \le k$ and $a_m \equiv 1 \pmod{4}$ when $m > k$, so $w_m = a_m - 1$ is always even and divisible by $4$ whenever $m > k$ or $m$ is even. Modulo $4$, every diffuse family with $|\mathcal{F}| \ge 2$ vanishes ($4 \mid w_{m_1} w_{m_2}$), leaving $1 + \sum_{m=2}^{n-2} \binom{n}{m} w_m$ versus $\prod_{m=2}^{n-2} (1 + w_m)^{\binom{n-1}{m-1}} \equiv 1 + \sum_{m=2}^{n-2} \binom{n-1}{m-1} w_m \pmod{4}$. Subtracting gives $\sum_{m=3}^{n-2} \binom{n-1}{m} w_m \equiv 2 \sum_{3 \le m \le \min(k,n-2),\, m\text{ odd}} \binom{n-1}{m} \pmod{4}$. At $k = 1$, $a_m = 3^{2^{m-1}} \equiv 1 \pmod{16}$ for $m \ge 4$ ($16 \mid w_m$), while $w_2 = 8$ and $w_3 = 80 \equiv 0 \pmod{16}$, yielding $\Delta(n,1) \equiv (1 + 8\binom{n}{2}) - (1 + 8\binom{n-1}{1}) = 8\binom{n-1}{2} \pmod{16}$.
+\end{proof}

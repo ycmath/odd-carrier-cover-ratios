@@ -1,0 +1,68 @@
+\section{Introduction and Summary of Results}\label{sec:intro}
+
+The constant-free clone $O_{k,n}$ on the odd flat carrier lattice $M_k$ captures all $n$-ary operations $R^n \to R$ realized by $R$-preserving constant-free terms in meet ($\wedge$), join ($\vee$), and the carrier involution $P$ restricted to the $2k+1$ atom domain $R \subset M_k$ \cite{Yang2026R13,Yang2026R14}. Across all arities $n \ge 3$, exact enumeration of $O_{k,n}$ factors into a combinatorial even-signature multiplicity $F(k,n)$ counting admissible parity assignments and an active-layer polynomial fiber count $\mathrm{fiber}_n(k)$ counting one-hot-consistent gap profiles satisfying $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$ \cite[Theorem~5.2]{Yang2026R20}. Comparing $\mathrm{fiber}_n(k) = e_{(k)}^{n-1}(e_{(k)}\,d_{\mathrm{inact}}(n,k) + 2n\,d_{\mathrm{act}}(n,k))$ \cite[Theorem~5.3]{Yang2026R20} against the signature-layer count $|L(n,k)| = e_{(k)}^{n-1} M(n,k)$ with $M(n,k) = e_{(k)} + 2n$ and Stirling-weighted products
+\begin{equation}\label{eq:Akm-def}
+  A(k,m) = \prod_{b=1}^{\min(k,m)} (2b+1)^{S(m,b)\,2^{m-b}},
+  \qquad e_{(k)} = A(k,n-1),
+\end{equation}
+where $S(m,b)$ denotes the Stirling number of the second kind, defines the \emph{diffuse cover ratio}
+\begin{equation}\label{eq:Dnk-intro}
+  D_n(k) = \frac{\mathrm{fiber}_n(k)}{|L(n,k)|} = d_{\mathrm{inact}}(n,k) - \frac{2n\,\Delta(n,k)}{M(n,k)} \in \mathbb{Q}.
+\end{equation}
+Here $d_{\mathrm{inact}}(n,k), d_{\mathrm{act}}(n,k) \in \mathbb{Z}_{\ge 0}$ count the inactive-state and active-state monotone hypergraph coverings on $[n]$, and $\Delta(n,k) = d_{\mathrm{inact}}(n,k) - d_{\mathrm{act}}(n,k)$. Notice that $D_n(k)$ is a normalized counting ratio (exceeding $1$ in general, for instance $D_4(1) = 403785/89$). For $n = 3$, one has $\Delta(3,k) = 0$ and $D_3(k) = 1 \in \mathbb{Z}$ identically \cite[Section~6]{Yang2026R20}. The covering-ratio problem asks whether this integrality phenomenon terminates strictly after $n = 3$, namely whether $D_n(k) \notin \mathbb{Z}$ holds for every $n \ge 4$ and every $k \ge 1$.
+
+Release~20 \cite{Yang2026R20} established $D_n(k) \notin \mathbb{Z}$ across all $4 \le n \le 8$ and $k \ge 1$ \cite[Theorem~6.2]{Yang2026R20}, verified $D_9(k) \notin \mathbb{Z}$ for $k \ge 3$ \cite[Theorem~6.3]{Yang2026R20}, resolved the infinite $k = 1$ progression modulo $p = 5$ along the congruence family $n \equiv 7 \pmod{10}$ and $n \equiv 2, 72 \pmod{100}$ ($n \ge 72$) \cite[Theorem~6.4]{Yang2026R20}, and proved the $p$-group fixed-point reduction modulo odd primes $p \ge 5$ around core size $c = (p-1)/2$ when $n \equiv c \pmod{p^r}$ \cite[Theorem~6.5]{Yang2026R20}. That work left open the low-width arity cases $(9,1)$, $(9,2)$, and all $n \ge 10$, as well as general fixed-$k$ prime-power shift criteria beyond $k = 1$ and the structural limits of both quotient-modulus bounding and Vandermonde-shift collapses.
+
+\subsection{Notation and Structural Conventions}\label{subsec:conventions}
+
+Because multiple enumerative quantities depend on both the lattice width $k$ and the operation arity $n$, several conventions remain fixed throughout the paper. Notice the deliberate index reversal between the clone notation $O_{k,n}$ (width $k$ first, arity $n$ second) and the ratio notation $D_n(k)$ (arity $n$ first, width $k$ second), written consistently alongside the explicit pair $(n,k)$. Five quantities must remain strictly distinct. First, $|L(n,k)| = e_{(k)}^{n-1} M(n,k)$ denotes the signature-layer count, whereas $M(n,k) = e_{(k)} + 2n$ is its linear factor and $M'(n,k) = M(n,k)/\gcd(e_{(k)},n) = M(n,k)/\gcd(M(n,k),2n)$ is the reduced modulus entering the integrality criterion $D_n(k) \in \mathbb{Z} \iff M'(n,k) \mid \Delta(n,k)$ \cite[Lemma~6.1]{Yang2026R20}. Second, $\mathrm{fiber}_n(k) = e_{(k)}^{n-1}(e_{(k)} d_{\mathrm{inact}}(n,k) + 2n d_{\mathrm{act}}(n,k))$ is the unnormalized per-signature cover count, whereas $|O_{k,n}| = F(k,n)\,\mathrm{fiber}_n(k)$ multiplies by the even-signature count $F(k,n)$. Third, raw covering sums $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$ differ from their upper-shadow normalized forms $\tilde{d}_{\mathrm{inact}}(n,k) = d_{\mathrm{inact}}(n,k)/G_n(k)$ and $\tilde{d}_{\mathrm{act}}(n,k) = d_{\mathrm{act}}(n,k)/G_n(k)$ defined in Section~\ref{subsec:upper-shadow}. Fourth, stabilization separates into three tiers as $k$ grows for fixed $n$ \cite[Theorem~5.4]{Yang2026R20}. Specifically, the covering sums $d_{\mathrm{inact}}(n,k)$ and $d_{\mathrm{act}}(n,k)$ stabilize at $k \ge n - 2$, the layer count $|L(n,k)|$, the fiber $\mathrm{fiber}_n(k)$, the moduli $M(n,k)$ and $M'(n,k)$, and the ratio $D_n(k)$ stabilize at $k \ge n - 1$, and the full clone cardinality $|O_{k,n}|$ stabilizes at $k \ge n$. Fifth, partial fixed-$k$ collapses at an odd prime $p$, such as the parity-dependent reduction of $(k=18, p=257)$, are distinct from unconditional closure of a pair $(n,k)$ for all parameters. Related carrier-lattice bridges to weighted poset odometers appear in \cite{Yang2026Bridge}.
+
+\subsection{Summary of Main Theorems}\label{subsec:main-theorems}
+
+Our results split into three main theorems covering exact arity closures, fixed-$k$ Vandermonde shifts, and congruence exclusions, supplemented by an analysis of arithmetic obstructions. Table~\ref{tab:master-frontier} summarizes the complete status of $D_n(k) \notin \mathbb{Z}$ for $4 \le n \le 12$ and $n \ge 13$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Closure summary for $D_n(k) \notin \mathbb{Z}$ across arity $n$ and carrier width $k$, noting stabilization $D_n(k) = D_n(n-1)$ for all $k \ge n - 1$.}
+\label{tab:master-frontier}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{35mm}l>{\raggedright\arraybackslash}p{50mm}@{}}
+\toprule
+Arity $n$ & Proven widths $k$ & Open widths $k$ & Primary proof mechanism \\
+\midrule
+$4 \le n \le 8$ & All $k \ge 1$ ($25$ pairs) & None & Direct exact $\gcd(\Delta(n,k), M'(n,k)) = 1$ \\
+$9$ & $k = 1$, $k = 2$, $k \ge 3$ ($k \ge 8$ stab.) & None & $4+5$ bipartite mod $3^{126}+2$; $5$-adic quotient \\
+$10$ & $k = 3$, $k = 4..8$, $k \ge 9$ (stab.) & $k \in \{1, 2\}$ & Composite $(3,5,7)$-quotient; even-$n$ folding \\
+$11$ & $k = 5$, $k = 6..9$, $k \ge 10$ (stab.) & $k \in \{1, 2, 3, 4\}$ & Dual/triple prime-power quotients; $M'=2+B$ \\
+$12$ & $k \ge 11$ (stab.) & $1 \le k \le 10$ & Two-sided $(8-E)S = (64-E^2)q$ shifted proof \\
+$n \ge 13$ & Congruence subfamilies & All remaining $(n,k)$ & Proth/Vandermonde progressions ($38$ fixed-$k$ lines) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact Arity Closures for $n \le 12$]\label{thm:main-exact}
+The diffuse cover ratio satisfies $D_n(k) \notin \mathbb{Z}$ unconditionally for every pair in the union
+\[
+  \{(n,k) : 4 \le n \le 9,\; k \ge 1\} \;\cup\; \{(10,k) : k \ge 3\} \;\cup\; \{(11,k) : k \ge 5\} \;\cup\; \{(12,k) : k \ge 11\}.
+\]
+In particular, the arity $n = 9$ is closed completely for all $k \ge 1$, the arity $n = 10$ is closed for all $k \ge 3$, the arity $n = 11$ is closed for all $k \ge 5$, and the stabilized ratio $D_{12}(k) = D_{12}(11)$ is non-integral for all $k \ge 11$.
+\end{theorem}
+
+\begin{theorem}[Vandermonde Shifts and Universal $k = 1$ Primes]\label{thm:main-infinite}
+Let $p = u \cdot 2^a + 1 \ge 7$ be an odd prime with $u$ odd and $a \ge 2$, set $c = (p-1)/2$, and let $g_2 \in \mathbb{F}_p^\times$ be a $2$-Sylow generator of multiplicative order $2^a$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \emph{Generalized Vandermonde shift.} Fix a width $k \ge 1$ with $2k + 1 < p$ such that $\ord_p(2b+1) = 2^{e_b}$ divides $2^a$ for every $1 \le b \le k$, put $h_{\mathrm{eff}} = \max_{1 \le b \le k}(b + e_b - 1) \le k + a - 1$, and assume there exists a largest integer $h_{\min} \in [2, h_{\mathrm{eff}}]$ with $A(k, h_{\min}) \not\equiv 1 \pmod{p}$ (so $w_m = A(k,m) - 1 \equiv 0 \pmod{p}$ for all $m > h_{\min}$). Define the trace seed $\hat{a}_1 = 1$ and $\hat{a}_m = A(k,m)$ for $2 \le m \le h_{\min}$, write $\hat{L} = (\log_{g_2} \hat{a}_1, \dots, \log_{g_2} \hat{a}_{h_{\min}})^T \in (\mathbb{Z}/2^a\mathbb{Z})^{h_{\min}}$, and let $\mathcal{S}_N = \sum_{j=0}^{h_{\min}} \binom{N}{j}\delta^j$ where $(\delta v)_s = v_{s+1}$ ($(\delta v)_{h_{\min}} = 0$). Suppose for an integer $r \ge 1$ with $h_{\min}^2 < p^r$ and a period $T \ge 1$ that
+\[
+  (\mathcal{S}_{p^r T} - I)\hat{L} \equiv (\log_{g_2} \lambda)\, e_1 \pmod{2^a}
+\]
+for a fixed multiplier $\lambda \in \mathbb{F}_p^\times \setminus \{1\}$ of order $d = \ord_p(\lambda) \ge 2$, where $e_1 = (1, 0, \dots, 0)^T$. Then for every phase $q_0 \in \{0, \dots, T-1\}$ and every residue $m_0 \pmod{d}$ avoiding at most one excluded residue modulo $d$, the arithmetic progression $n = c + p^r(q_0 + m T)$ ($m \equiv m_0 \pmod{d}$, $m \ge 1$) of individual density $1/(d p^r T)$ satisfies $D_n(k) \notin \mathbb{Z}$, and their union over all phases and active residues has asymptotic density at least $(d-1)/(d p^r) \ge 1/(2p^r)$. This certifies $38$ explicit fixed-$k$ widths spanning $k \in [1, 16390]$ across $p \in \{17, 257, 65537\}$ and the Proth primes $5 \cdot 2^{55} + 1$ and $5 \cdot 2^{127} + 1$ at $k = 2$.
+\item \emph{Universal $k = 1$ prime family.} Every prime $p$ satisfying $\ord_p(3) = 2^e$ with $e \ge 4$ satisfies the generalized Vandermonde hypotheses at $k = 1$ and $r = 1$ with period $T = 2^{e-3}$ and multiplier $\lambda \equiv -1 \pmod{p}$ ($d = 2$), yielding non-integrality progressions modulo $p \cdot 2^{e-2}$ whose union has asymptotic density at least $1/(2p)$. By Zsigmondy's theorem \cite{Zsigmondy1892}, the numbers $(3^{2^r}+1)/2$ for $r \ge 3$ generate infinitely many such primes.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Fixed-Prime Exclusions and $\bmod\; p^2$ Reduction]\label{thm:main-exclusions}
+For every odd prime $p \ge 3$, every width $k \ge (p-1)/2$, and every arity $n \ge \max((p+1)/2, 3)$, the reduced denominator satisfies $p \nmid M'(n,k)$. For $p = 5$, complete saturation holds, namely $5 \nmid M'(n,k)$ for every $k \ge 2$ and $n \ge 3$, while for $k = 1$ every solution of $125 \mid M'(n,1)$ reduces modulo $100$ into the twelve proved mod-$25$ non-integrality classes $\{2, 72\} \cup \{10j + 7 : 0 \le j \le 9\} \pmod{100}$, generating zero new congruence classes at any $5^e \ge 125$. For any prime $p \ge 5$ admitting an integer $h \ge 2$ with $h^2 < p$ and $A(1,m) \equiv 1 \pmod{p}$ for all $m > h$ (putting $c = (p-1)/2$), computing $\Delta(n,1) \bmod p^2$ along $n = c + p^2 t$ ($t \ge 1$) reduces under the $p$-group action to fixed small-block families, moving small-block $C_p$-orbits stabilized by hyperplanes of support weight at most $h - 1$, and single large-block extensions, accompanied by universal dyadic congruence laws for $\Delta(n,k)$ modulo $4$ ($n \ge 4,\; k \ge 1$) and modulo $16$ ($n \ge 4,\; k = 1$).
+\end{theorem}
+
+Section~\ref{sec:quotient-method} develops the covering polynomial, upper-shadow bounds, quotient-modulus certificates, two-sided shifted-fraction bounds, and non-materialized prime-power evaluation. Section~\ref{sec:exact-closures} proves Theorem~\ref{thm:main-exact} from $n = 4$ through stabilized $n = 12$. Section~\ref{sec:infinite-families} proves Theorems~\ref{thm:main-infinite} and~\ref{thm:main-exclusions}. Section~\ref{sec:obstructions-open} establishes the structural obstructions limiting existing attacks, analyzes the conditional parity-flip reduction at $(k=18, p=257)$, and formulates the remaining open problems.

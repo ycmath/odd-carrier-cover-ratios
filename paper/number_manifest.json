@@ -1,0 +1,564 @@
+{
+  "schema_version": "1.2.0",
+  "required_tex_files": [
+    "sections/00_title_abstract.tex",
+    "sections/01_introduction.tex",
+    "sections/02_cover_polynomial_and_quotient_method.tex",
+    "sections/03_exact_arity_closures_n8_to_n12.tex",
+    "sections/04_vandermonde_shifts_and_infinite_families.tex",
+    "sections/05_structural_obstructions_and_open_problems.tex",
+    "sections/A_artifact_map.tex"
+  ],
+  "positional_bindings": [
+    {
+      "id": "abs.n10_n11_n12_bands",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "all \\$4 \\\\le n \\\\le 9\\$ and \\$k \\\\ge 1\\$, as well as for \\$\\(10,k \\\\ge 3\\)\\$, \\$\\(11,k \\\\ge 5\\)\\$, and the stabilized band \\$\\((12,k \\\\ge 11)\\)\\$",
+      "group": 1,
+      "expected": "12,k \\ge 11"
+    },
+    {
+      "id": "intro.clone_index_order",
+      "file": "sections/01_introduction.tex",
+      "regex": "satisfying \\$(\\|O_\\{k,n\\}\\| = F\\(k,n\\)\\\\,\\\\mathrm\\{fiber\\}_n\\(k\\))\\$",
+      "group": 1,
+      "expected": "|O_{k,n}| = F(k,n)\\,\\mathrm{fiber}_n(k)"
+    },
+    {
+      "id": "intro.dnk_ratio_formula",
+      "file": "sections/01_introduction.tex",
+      "regex": "D_n\\(k\\) = \\\\frac\\{(\\\\mathrm\\{fiber\\}_n\\(k\\))\\}\\{\\|L\\(n,k\\)\\|\\}",
+      "group": 1,
+      "expected": "\\mathrm{fiber}_n(k)"
+    },
+    {
+      "id": "intro.exact_4_8_pairs",
+      "file": "sections/01_introduction.tex",
+      "regex": "All \\$k \\\\ge 1\\$ \\(\\$(\\d+)\\$ pairs\\)",
+      "group": 1,
+      "expected": "25",
+      "json_check": "results_l1b_general.json:exact_n4_to_8_verified_pairs"
+    },
+    {
+      "id": "intro.certified_38_lines",
+      "file": "sections/01_introduction.tex",
+      "regex": "This certifies \\$(\\d+)\\$ explicit fixed-\\$k\\$ widths",
+      "group": 1,
+      "expected": "38",
+      "json_check": "results_l1b_general.json:target_a_generalized_shifts.combined_certified_k_count"
+    },
+    {
+      "id": "intro.max_certified_k",
+      "file": "sections/01_introduction.tex",
+      "regex": "spanning \\$k \\\\in \\[1, (\\d+)\\]\\$",
+      "group": 1,
+      "expected": "16390",
+      "json_check": "results_l1b_general.json:target_a_generalized_shifts.combined_certified_k_values[-1]"
+    },
+    {
+      "id": "sec2.dlog_scale",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "regex": "D_\\{\\\\mathrm\\{LOG\\}\\} = ([0-9{,}]+)\\$ \\(cross-checked at \\$D_\\{\\\\mathrm\\{LOG\\}\\}' = ([0-9{,}]+)\\$\\)",
+      "group": 1,
+      "expected": "100{,}000"
+    },
+    {
+      "id": "sec2.dlog_alt_scale",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "regex": "D_\\{\\\\mathrm\\{LOG\\}\\}' = ([0-9{,}]+)\\$",
+      "group": 1,
+      "expected": "150{,}000"
+    },
+    {
+      "id": "sec2.a1_9_bits",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "regex": "A\\(1,9\\) = 3\\^\\{256\\}\\$ has \\$(\\d+)\\$ bits",
+      "group": 1,
+      "expected": "406"
+    },
+    {
+      "id": "sec3.n8_cover_vertices",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "the \\$(\\d+)\\$-vertex diffuse covering graph",
+      "group": 1,
+      "expected": "238"
+    },
+    {
+      "id": "sec3.n8_poly_terms",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "reduces under upper-shadow and middle-layer folding to a \\$(\\d+)\\$-term bivariate polynomial",
+      "group": 1,
+      "expected": "224",
+      "json_check": "results_k13_32_n11.json:target_a_finite_phase_criterion.core_identity_and_p17_checks.c8_cover8_terms"
+    },
+    {
+      "id": "sec3.n8_tau1_count",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "together with \\$([0-9{,}]+)\\$, \\$15\\{,\\}176\\{,\\}014\\$, and \\$143\\{,\\}992\\$ families",
+      "group": 1,
+      "expected": "16{,}775{,}500"
+    },
+    {
+      "id": "sec3.n9_k3_inherited",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "q_0\\(a_7\\^8 a_6\\^6\\) \\\\equiv (\\d+) \\\\pmod\\{10\\^9\\+7\\}",
+      "group": 1,
+      "expected": "325748103"
+    },
+    {
+      "id": "sec3.n9_k2_bits_unit",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "a \\$5\\{,\\}742\\$-digit \\(\\$([0-9{,}]+)\\$-bit\\) integer",
+      "group": 1,
+      "expected": "19{,}073",
+      "json_check": "results_l1b_n9.json:target_a_n9_k2.M_prime_9_2_bits"
+    },
+    {
+      "id": "sec3.n9_k2_b3_1_k6",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "plus \\$(\\d+)\\$ non-star \\$K_6\\$ profiles at \\$i_\\{\\\\mathrm\\{sz\\}\\} = 47\\$",
+      "group": 1,
+      "expected": "165",
+      "json_check": "results_l1b_n9.json:target_a_n9_k2.crosschecks.b3_1_K6_nonstar_exact_count"
+    },
+    {
+      "id": "sec3.n9_k2_q0_t2_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "q_0\\(T_2\\) \\\\equiv (\\d+) \\\\pmod\\{10\\^9\\+7\\}",
+      "group": 1,
+      "expected": "905402134",
+      "json_check": "results_l1b_n9.json:target_a_n9_k2.q0_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n9_k1_witness",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "With witness \\$a = (\\d+)\\$",
+      "group": 1,
+      "expected": "14",
+      "json_check": "results_l1b_n9.json:n9_prime_probes.M_prime_9_1_pocklington_witness"
+    },
+    {
+      "id": "sec3.n9_k1_pairs",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\$(\\d+)\\$ pairs of triples sharing an edge plus \\$([0-9{,}]+)\\$ pairs intersecting in one vertex",
+      "group": 1,
+      "expected": "756"
+    },
+    {
+      "id": "sec3.n9_k1_pairs_disj",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\$756\\$ pairs of triples sharing an edge plus \\$([0-9{,}]+)\\$ pairs intersecting in one vertex",
+      "group": 1,
+      "expected": "1{,}890"
+    },
+    {
+      "id": "sec3.n9_k1_h1_orbits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "S_5 \\\\times S_3\\$ orbits \\(\\$([0-9{,}]+)\\$ orbits",
+      "group": 1,
+      "expected": "1{,}540{,}146",
+      "json_check": "results_n9_k1_4plus5.json:burnside_checks.S5_x_S3_H1_orbits"
+    },
+    {
+      "id": "sec3.n9_k1_kg_orbits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "S_5 \\\\times S_4\\$ orbits \\(\\$([0-9{,}]+)\\$ orbits",
+      "group": 1,
+      "expected": "385{,}546{,}051",
+      "json_check": "results_n9_k1_4plus5.json:burnside_checks.S5_x_S4_KG94_orbits"
+    },
+    {
+      "id": "sec3.n9_k1_ikg_mod_p",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "&I_\\{\\\\KG\\(9,4\\)\\}\\(z\\) \\\\bmod P =\\\\\\\\\\s*&\\\\qquad (\\d+),",
+      "group": 1,
+      "expected": "437508131635640473570141377366854177798915639950009652734578",
+      "json_check": "results_n9_k1_4plus5.json:delta_and_verdict.I_KG94_mod_P"
+    },
+    {
+      "id": "sec3.n9_k1_forbidden_mod_p",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "&\\\\text\\{forbidden residue\\} =\\\\\\\\\\s*&\\\\qquad (\\d+),",
+      "group": 1,
+      "expected": "370292960403746968877900601150983062635084215605369097595998",
+      "json_check": "results_n9_k1_4plus5.json:delta_and_verdict.forbidden_residue_mod_P"
+    },
+    {
+      "id": "sec3.n9_k1_delta_mod_p",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "&\\\\Delta\\(9,1\\) \\\\bmod P =\\\\\\\\\\s*&\\\\qquad (\\d+) \\\\ne 0",
+      "group": 1,
+      "expected": "933750426865290131912912699351043963080799430595822626209060",
+      "json_check": "results_n9_k1_4plus5.json:delta_and_verdict.Delta_9_1_mod_P"
+    },
+    {
+      "id": "sec3.n10_k3_qmax_tight",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "q_\\{\\\\max,\\\\mathrm\\{tight\\}\\} = ([0-9{,}]+)\\$ bits",
+      "group": 1,
+      "expected": "1{,}336{,}502",
+      "json_check": "results_n10_k3.json:proof_D10_3.q_max_tight_bits"
+    },
+    {
+      "id": "sec3.n10_k3_r2_eq1_keys",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\$\\(r_2 = 1\\)\\$ \\(\\$([0-9{,}]+)\\$ unique keys\\)",
+      "group": 1,
+      "expected": "8{,}944",
+      "json_check": "results_n10_k3.json:proof_D10_3.sector_replay_ledger.r2_eq1.checksums.unique_keys"
+    },
+    {
+      "id": "sec3.n10_k3_q0_t1_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\$q_0\\(T_1\\)\\$ \\(\\$1\\{,\\}337\\{,\\}064\\$ bits.*?, \\$(\\d+) \\\\bmod \\(10\\^9\\+7\\)\\$\\)",
+      "group": 1,
+      "expected": "277836500",
+      "json_check": "results_n10_k3.json:proof_D10_3.q0_T1_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n10_k3_q0_t2_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "and \\$q_0\\(T_2\\)\\$ \\(\\$1\\{,\\}337\\{,\\}647\\$ bits.*?, \\$(\\d+) \\\\bmod \\(10\\^9\\+7\\)\\$\\)",
+      "group": 1,
+      "expected": "475963253",
+      "json_check": "results_n10_k3.json:proof_D10_3.q0_T2_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n11_k5_q0_t1_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "q_0\\(T_1\\).*?43\\{,\\}550\\$ tight, \\$(\\d+) \\\\bmod",
+      "group": 1,
+      "expected": "428259169",
+      "json_check": "results_n11_k5.json:proof_D11_5.T1.q0_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n11_k5_q0_t2_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "q_0\\(T_2\\).*?46\\{,\\}043\\$ tight, \\$(\\d+) \\\\bmod",
+      "group": 1,
+      "expected": "49138609",
+      "json_check": "results_n11_k5.json:proof_D11_5.T2.q0_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n11_k6_10_add5",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "valuation \\$([0-9{,}]+) > v_5\\(a_8\\)\\$",
+      "group": 1,
+      "expected": "28{,}615",
+      "json_check": "results_k13_32_n11.json:target_b_n11_k6_to_10_proofs.k6_to_10_certificates[0].r2_eq_1_add_5_valuation"
+    },
+    {
+      "id": "sec3.n12_burnside_orbits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "evaluated across \\$([0-9{,}]+)\\$ Burnside orbits",
+      "group": 1,
+      "expected": "32{,}627",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.total_orbits"
+    },
+    {
+      "id": "sec3.n12_tuples",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "scanning \\$([0-9{,}]+)\\$ candidate \\$\\(e_8, e_7, z\\)\\$ tuples",
+      "group": 1,
+      "expected": "71{,}881",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.total_cand_tuples"
+    },
+    {
+      "id": "sec3.n12_surv_tuples",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "tuples with \\$([0-9{,}]+)\\$ survivors",
+      "group": 1,
+      "expected": "58{,}270",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.surv_cand_tuples"
+    },
+    {
+      "id": "sec3.n12_qmax_bits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\(ceiling \\$([0-9{,}]+)\\$ bits",
+      "group": 1,
+      "expected": "176{,}103{,}424",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.q_max_loose_upper_bits"
+    },
+    {
+      "id": "sec3.n12_margins",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "with truncated margins \\$\\+([0-9{,}]+)\\$ bits and \\$\\+([0-9{,}]+)\\$ bits",
+      "group": 1,
+      "expected": "619{,}806",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
+    },
+    {
+      "id": "sec3.n12_margin_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "with truncated margins \\$\\+[0-9{,}+]+\\$ bits and \\$\\+([0-9{,}]+)\\$ bits",
+      "group": 1,
+      "expected": "607{,}359",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
+    },
+    {
+      "id": "sec4.hat_a1_seed",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "regex": "trace seed \\$(\\\\hat\\{a\\}_1 = 1)\\$",
+      "group": 1,
+      "expected": "\\hat{a}_1 = 1"
+    },
+    {
+      "id": "sec4.p64_prime",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "regex": "P_\\{64\\} = \\\\frac\\{3\\^\\{64\\}\\+1\\}\\{2\\} = ([0-9]+(?:\\{,\\}[0-9]+)*),",
+      "group": 1,
+      "expected": "1{,}716{,}841{,}910{,}146{,}256{,}242{,}328{,}924{,}544{,}641"
+    },
+    {
+      "id": "sec4.ord25_2",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "regex": "\\\\ord_\\{25\\}\\(2\\) = (\\d+)",
+      "group": 1,
+      "expected": "20"
+    },
+    {
+      "id": "sec4.mod289_s_all",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "regex": "occurs at \\$s \\\\equiv ([0-9, ]+) \\\\pmod\\{136\\}",
+      "group": 1,
+      "expected": "15, 28, 35, 54, 56, 98, 121, 133"
+    },
+    {
+      "id": "sec5.primes_200k",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "scan of all \\$([0-9{,}]+)\\$ primes \\$5 \\\\le p \\\\le 200\\{,\\}000\\$",
+      "group": 1,
+      "expected": "17{,}982",
+      "json_check": "results_k13_32_n11.json:target_a_finite_phase_criterion.all_primes_le_200k_scanned"
+    },
+    {
+      "id": "sec5.k18_t639_closed",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "evaluates to \\$(\\d+) \\\\pmod\\{257\\}\\$[^\\d]*\\$(\\d+)\\$ higher-order correction terms",
+      "group": 1,
+      "expected": "132",
+      "json_check": "results_k18_p257.json:c128_reductions_and_diagnostics.k18_t639_reduction.evaluated_closed_part_mod_257"
+    },
+    {
+      "id": "sec5.k18_t639_terms",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "evaluates to \\$132 \\\\pmod\\{257\\}\\$[^\\d]*\\$(\\d+)\\$ higher-order correction terms",
+      "group": 1,
+      "expected": "18",
+      "json_check": "results_k18_p257.json:c128_reductions_and_diagnostics.k18_t639_reduction.unresolved_nonzero_term_count"
+    },
+    {
+      "id": "sec5.open_16_pairs",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "for the remaining (sixteen) finite pairs",
+      "group": 1,
+      "expected": "sixteen"
+    },
+    {
+      "id": "sec5.k18_pool_u",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "pool of \\$\\|U\\| = (\\d+)\\$ active subsets \\(\\$(\\d+)\\$-bit subset space",
+      "group": 1,
+      "expected": "126",
+      "json_check": "results_k18_p257.json:c128_reductions_and_diagnostics.k18_H_r_subset_pool_dimensions[0].universe_U_size"
+    },
+    {
+      "id": "sec5.lambert_n25",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "regex": "crosses unity at \\$n = (\\d+)\\$",
+      "group": 1,
+      "expected": "25"
+    },
+    {
+      "id": "app.total_bytes",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "in \\\\texttt\\{data/\\} total \\$([0-9{,}]+)\\$ bytes",
+      "group": 1,
+      "expected": "174{,}660"
+    }
+  ],
+  "critical_inequalities": [
+    {
+      "id": "ineq.hmin_sq",
+      "file": "sections/01_introduction.tex",
+      "literal": "h_{\\min}^2 < p^r",
+      "forbidden": "h_{\\min}^2 > p^r"
+    },
+    {
+      "id": "ineq.heff_bound",
+      "file": "sections/01_introduction.tex",
+      "literal": "h_{\\min} \\in [2, h_{\\mathrm{eff}}]",
+      "forbidden": "h_{\\min} > h_{\\mathrm{eff}}"
+    },
+    {
+      "id": "ineq.b1_n_bound",
+      "file": "sections/01_introduction.tex",
+      "literal": "n \\ge \\max((p+1)/2, 3)",
+      "forbidden": "n < \\max((p+1)/2, 3)"
+    },
+    {
+      "id": "ineq.thm24_le",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "\\tilde{d}_{\\mathrm{inact}}(n,k) \\le W_0(n,k) \\prod_{s=2}^{\\lceil n/2 \\rceil - 1}",
+      "forbidden": "\\tilde{d}_{\\mathrm{inact}}(n,k) < W_0(n,k) \\prod_{s=2}^{\\lceil n/2 \\rceil - 1}"
+    },
+    {
+      "id": "ineq.prop25_q0",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "or $q_0 > q_{\\max}$",
+      "forbidden": "or $q_0 < q_{\\max}$"
+    },
+    {
+      "id": "ineq.n11_pow_lt2",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "literal": "(1 + 2^{-11})^{1012} < 2",
+      "forbidden": "(1 + 2^{-11})^{1012} > 2"
+    },
+    {
+      "id": "ineq.n10_ratio_bounds",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "literal": "45{,}000\\,w_2 < a_8",
+      "forbidden": "45{,}000\\,w_2 > a_8"
+    },
+    {
+      "id": "ineq.n12_tail_sign",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "literal": "R_{\\mathrm{trunc}} \\equiv 64 q - 8 S_{\\mathrm{small}} \\pmod{T}",
+      "forbidden": "R_{\\mathrm{trunc}} \\equiv 64 q + 8 S_{\\mathrm{small}} \\pmod{T}"
+    },
+    {
+      "id": "ineq.n12_guard",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "2^{24} < \\lfloor 2^{1024} R_{\\mathrm{trunc}}/T \\rfloor \\le \\lceil 2^{1024} R_{\\mathrm{trunc}}/T \\rceil < 2^{1024} - 2^{24}",
+      "forbidden": "2^{24} > \\lfloor 2^{1024} R_{\\mathrm{trunc}}/T \\rfloor"
+    },
+    {
+      "id": "ineq.sec5_hmin_range",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "literal": "16 \\le h_{\\min} \\le h_{\\mathrm{eff}} \\le 79",
+      "forbidden": "16 > h_{\\min}"
+    },
+    {
+      "id": "ineq.sec5_lambert_ratio",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "literal": "\\frac{\\binom{n-1}{2}\\,L_{n-3}}{L_{n-1}} \\ge 1",
+      "forbidden": "\\frac{\\binom{n-1}{2}\\,L_{n-3}}{L_{n-1}} < 1"
+    },
+    {
+      "id": "ineq.sec5_n10_k2_surv",
+      "file": "sections/05_structural_obstructions_and_open_problems.tex",
+      "literal": "2016\\,b_3 + 468\\,b_4 + 496\\,i_{\\mathrm{sz}} - 120\\,\\mathrm{one}_5 > 12068",
+      "forbidden": "2016\\,b_3 + 468\\,b_4 + 496\\,i_{\\mathrm{sz}} - 120\\,\\mathrm{one}_5 < 12068"
+    }
+  ],
+  "rounding_checks": [
+    {
+      "id": "round.n12_mprime_approx",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\$\\(12, \\\\ge 11\\)\\$ & \\$3\\$ & \\$\\\\ge ([0-9.]+) \\\\times 10\\^8\\$",
+      "group": 1,
+      "expected_le_lo_scaled_1e8": true,
+      "source_json": "results_n12_k11.json:gate1a_combinatorics_and_bounds.e_bits_interval",
+      "relation": "conservative_lower_bound_scaled_1e8"
+    }
+  ],
+  "tables": [
+    {
+      "id": "tab:master-frontier",
+      "file": "sections/01_introduction.tex",
+      "caption_contains": ["Closure summary for $D_n(k) \\notin \\mathbb{Z}$ across arity $n$ and carrier width $k$"],
+      "header_rows": [["Arity $n$", "Proven widths $k$", "Open widths $k$", "Primary proof mechanism"]],
+      "rows": [
+        ["$4 \\le n \\le 8$", "All $k \\ge 1$ ($25$ pairs)", "None", "Direct exact $\\gcd(\\Delta(n,k), M'(n,k)) = 1$"],
+        ["$9$", "$k = 1$, $k = 2$, $k \\ge 3$ ($k \\ge 8$ stab.)", "None", "$4+5$ bipartite mod $3^{126}+2$; $5$-adic quotient"],
+        ["$10$", "$k = 3$, $k = 4..8$, $k \\ge 9$ (stab.)", "$k \\in \\{1, 2\\}$", "Composite $(3,5,7)$-quotient; even-$n$ folding"],
+        ["$11$", "$k = 5$, $k = 6..9$, $k \\ge 10$ (stab.)", "$k \\in \\{1, 2, 3, 4\\}$", "Dual/triple prime-power quotients; $M'=2+B$"],
+        ["$12$", "$k \\ge 11$ (stab.)", "$1 \\le k \\le 10$", "Two-sided $(8-E)S = (64-E^2)q$ shifted proof"],
+        ["$n \\ge 13$", "Congruence subfamilies", "All remaining $(n,k)$", "Proth/Vandermonde progressions ($38$ fixed-$k$ lines)"]
+      ]
+    },
+    {
+      "id": "tab:finite-certs",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "caption_contains": ["Summary of finite-arity non-integrality certificates for $n = 9..12$."],
+      "header_rows": [["Pair $(n,k)$", "$\\gcd(e_{(k)},n)$", "$M'(n,k)$ bits", "Modulus $T$", "Margin (bits)", "$q_0 \\bmod (10^9+7)$"]],
+      "rows": [
+        ["$(9, 1)$", "$9$", "$200$ (prime $P$)", "$P = 3^{126}+2$", "Exact $\\bmod\\, P$", "N/A ($\\tilde{\\Delta} \\not\\equiv 0$)"],
+        ["$(9, 2)$", "$9$", "$19{,}073$", "$5^{30100},\\allowbreak\\; 5^{30110}$", "$+9,\\; +34$", "$905402134$ ($T_2$)"],
+        ["$(10, 3)$", "$5$", "$619{,}696$", "$a_8^9 a_7^{21},\\allowbreak\\; a_8^9 a_7^{21} a_5$", "$+562,\\allowbreak\\; +1{,}145$", "$277836500,\\allowbreak\\; 475963253$"],
+        ["$(10, 4)$", "$5$", "Growing to $k=9$", "$a_8^9$", "$+7{,}251$", "$690406428$"],
+        ["$(10, 5..9)$", "$5$ ($k=5..9$)", "Growing to $k=9$", "$a_8^8$ vs.\\ $a_8^8 a_7$", "$91{,}911\\text{--}167{,}557$", "Dual-$T$ verified"],
+        ["$(11, 5)$", "$11$", "$[15283842,\\allowbreak\\, 15283913]$", "$T_1,\\; T_2$ (3,5,7,11)", "$\\ge +43{,}550,\\allowbreak\\; \\ge +46{,}043$", "$428259169,\\allowbreak\\; 49138609$"],
+        ["$(11, 6..10)$", "$11$", "Growing to $k=10$", "$T_1, T_2 \\mid a_9^9,\\allowbreak\\; T_3 \\mid a_9^9 a_8$", "$93{,}342\\text{--}537{,}202$ ($2^{1012} W_0$)", "Triple-$T$ verified"],
+        ["$(12, \\ge 11)$", "$3$", "$\\ge 1.611 \\times 10^8$", "$T_*' \\mid T_* \\mid E^2$", "$+607{,}359,\\allowbreak\\; +619{,}806$ (trunc.)", "$147301537,\\allowbreak\\; 922728589$ (trunc.)"]
+      ]
+    },
+    {
+      "id": "tab:fixed-k-lines",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "caption_contains": ["yielding $38$ distinct widths in $\\{1..16390\\}$."],
+      "header_rows": [["Prime $p$", "Exponents $r$ used", "Certified count", "Representative widths $k$"]],
+      "rows": [
+        ["$17$ ($2^4+1$)", "$r=1$ ($k=1$); $r=2$ ($k=2..7$)", "$7$ ($6$ shift + $k=2$)", "$1..7$"],
+        ["$257$ ($2^8+1$)", "$r=1$ ($8$ widths); $r=2$ ($7$ widths)", "$15$", "Subset ($8$ in $k \\le 12$, $7$ above)"],
+        ["$65537$ ($2^{16}+1$)", "$r=1$ ($12$ widths); $r=2$ ($15$ widths)", "$27$", "Subset up to $k = 16390$"],
+        ["$5 \\cdot 2^{55} + 1$, $5 \\cdot 2^{127} + 1$", "$r=1$ ($k \\in \\{1, 2\\}$)", "$2$ ($k=1, 2$)", "$1, 2$ (Proth $k=2$, $(5/p)=+1$)"]
+      ]
+    },
+    {
+      "id": "tab:p17-periods",
+      "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
+      "caption_contains": ["for $p = 17$, $c = 8$, $k = 1..7$, $n = 8 + 17^r t$."],
+      "header_rows": [["Width $k$", "$h_{\\min}$", "Minimal vector period $T_{\\min}$", "Mod-$17$ active phases", "Density ($r = 2$)", "Density ($r = 3$)"]],
+      "rows": [
+        ["$1$", "$4$", "$4$", "$3/4$", "$3/1156$", "$3/19652$"],
+        ["$2$", "$5$", "$4$", "$1$", "$1/289$", "$1/4913$"],
+        ["$3$", "$5$", "$32$", "$15/16$", "$15/4624$", "$15/78608$"],
+        ["$4$", "$6$", "$32$", "$1$", "$1/289$", "$1/4913$"],
+        ["$5$", "$6$", "$64$", "$15/16$", "$15/4624$", "$15/78608$"],
+        ["$6$", "$7$", "$64$", "$31/32$", "$31/9248$", "$31/157216$"],
+        ["$7$", "$7$", "$64$", "$57/64$", "$57/18496$", "$57/314432$"]
+      ]
+    },
+    {
+      "id": "tab:artifact-modules",
+      "file": "sections/A_artifact_map.tex",
+      "caption_contains": ["Source computational modules and standalone verification scripts in the Release~21 repository."],
+      "header_rows": [["Repository path", "Primary computational or verification scope"]],
+      "rows": [
+        ["\\texttt{src/general\\_car\\_o03\\_shifts.py}", "$n=4..8$ ($25/25$), $38$ fixed-$k$ shifts, Zsigmondy, B1--B4"],
+        ["\\texttt{src/attack\\_car\\_o03\\_n9\\_n10.py}", "$D_9(2)$ $5$-adic CRT, $n=9$ ($k=4..8$), $n=10$ ($k \\ge 4$)"],
+        ["\\texttt{src/attack\\_n10\\_k3.py}", "Repaired colex $D_{10}(3)$ dual-modulus CRT and $(10,2)$ map"],
+        ["\\texttt{src/attack\\_n9\\_k1.py}", "Closed $(9,1)$ sectors mod $P=3^{126}+2$ and mixed-CRT profile"],
+        ["\\texttt{src/attack\\_k13\\_32\\_and\\_n11.py}", "$D_{11}(k \\ge 6)$, $p=17$ periods, $p=257$ $A_1$ flip, $n=11..24$"],
+        ["\\texttt{src/prove\\_n11\\_k5.py}", "$D_{11}(5)$ dual-modulus geometric inversion over $\\{3,5,7,11\\}$"],
+        ["\\texttt{src/attack\\_k18\\_p257.py}", "Conditional parity-flip reduction at $(k=18, p=257)$"],
+        ["\\texttt{src/solve\\_n9\\_k1\\_4plus5.py}", "$(9,1)$ $(4+5)$-bipartite orchestrator and Pocklington check"],
+        ["\\texttt{src/kg94\\_4plus5.rs}", "Zero-crate $8$-thread Rust evaluator of $\\KG(9,4)$ and $H_1$"],
+        ["\\texttt{src/prove\\_n12\\_k11.py}", "Stabilized $D_{12}(k \\ge 11)$ two-sided shifted-fraction driver"],
+        ["\\texttt{src/n12\\_k11\\_ntt.rs}", "Zero-crate $6$-thread Rust $3$-prime Montgomery NTT engine"],
+        ["\\texttt{verification/verify\\_release21\\_gate.py}", "Standalone verifier (zero imports from \\texttt{src/})"],
+        ["\\texttt{verification/test\\_release21\\_gate.py}", "$10$-gate standalone \\texttt{pytest} release verification suite"],
+        ["\\texttt{paper/build\\_paper.py}", "Reproducible temp-dir PDF build and strict lint/number gate"],
+        ["\\texttt{paper/verify\\_paper\\_numbers.py}", "Positional number, table, inequality, and mutation gate"]
+      ]
+    },
+    {
+      "id": "tab:artifact-sha256",
+      "file": "sections/A_artifact_map.tex",
+      "caption_contains": ["Frozen JSON certificate filenames, sizes (bytes), and cryptographic SHA-256 checksums"],
+      "header_rows": [["\\normalsize Certificate (\\texttt{data/}) and size (B)", "\\normalsize SHA-256 digest"]],
+      "rows": [
+        ["\\texttt{results\\_l1b\\_general.json} ($40{,}096$\\,B)", "\\texttt{136aaa83603615bf2b00c07014e5447b12d00f3f9652306acaa0523802e4e7f3}"],
+        ["\\texttt{results\\_l1b\\_n9.json} ($8{,}402$\\,B)", "\\texttt{d0d6ee50757495e3f78124cd81e371d9c497a34803467544f10afb8d5c4ab96c}"],
+        ["\\texttt{results\\_n10\\_k3.json} ($10{,}212$\\,B)", "\\texttt{ffc9f3a9ddf48b8a087ea74735498100cabd1a6be8323200d92d535d07367848}"],
+        ["\\texttt{results\\_n9\\_k1.json} ($10{,}088$\\,B)", "\\texttt{86c485c9d8848d53e7e96bb757c751c1f371d7ab0efd1cce892aec9ddadc9c74}"],
+        ["\\texttt{results\\_k13\\_32\\_n11.json} ($49{,}201$\\,B)", "\\texttt{f2780af162469597b596928a7f94867857c329ae3edecc79e156642068801371}"],
+        ["\\texttt{results\\_n11\\_k5.json} ($4{,}869$\\,B)", "\\texttt{6e74f7e2664287c32e9fa3d5aa7e057214b9899e729abe0c691f8c095d3d03fb}"],
+        ["\\texttt{results\\_k18\\_p257.json} ($34{,}541$\\,B)", "\\texttt{fb9f09032db05b5986d447b455f241eaecd6883613045c6df6c6485f1e233645}"],
+        ["\\texttt{results\\_n9\\_k1\\_4plus5.json} ($4{,}578$\\,B)", "\\texttt{98ddcd61bb4e94ded7d31f20365611d9b080d737e887f43d4094c4749c9eabe8}"],
+        ["\\texttt{results\\_n12\\_k11.json} ($12{,}673$\\,B)", "\\texttt{ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e}"]
+      ]
+    }
+  ]
+}

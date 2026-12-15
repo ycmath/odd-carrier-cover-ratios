@@ -1,0 +1,76 @@
+\section{Artifact Map and Verification Summary}\label{app:artifact-map}
+
+This appendix documents the modular source files, frozen computational certificates, cryptographic SHA-256 digests, and reproduction commands for Release~21, archived in the release tree \nolinkurl{car_o03_release21_20261214}. All paths below are repository-relative.
+
+\subsection{Repository Modules and Verification Gates}\label{subsec:repo-modules}
+
+The repository separates numerical proof generators (\texttt{src/}, $11$ files), frozen JSON certificates (\texttt{data/}, $9$ certificates plus manifest), standalone pure-stdlib verifiers (\texttt{verification/}, $2$ files), six root metadata and license files (\texttt{README.md}, \texttt{LICENSE} [Apache-2.0 for code and data], \texttt{LICENSE-text} [CC BY 4.0 for manuscript and prose], \texttt{CITATION.cff} [Apache-2.0 and CC-BY-4.0 metadata citing the expanded Release~20 repository \cite{Yang2026R20}], \texttt{.zenodo.json} [dual-license scope and precursor provenance links], \texttt{.gitignore}), and the reproducible manuscript tree (\texttt{paper/}). Both Rust accelerators (\texttt{src/kg94\_4plus5.rs} and \texttt{src/n12\_k11\_ntt.rs}) use zero external crates and compile solely into the system temporary directory (using SHA-256 content-keyed filenames in both \texttt{verification/verify\_release21\_gate.py} and the standalone \texttt{src/} drivers), leaving zero binary executables or cache directories inside the repository. Table~\ref{tab:artifact-modules} catalogs the computational engines and verification scripts.
+
+\begin{table}[t]
+\centering
+\caption{Source computational modules and standalone verification scripts in the Release~21 repository.}
+\label{tab:artifact-modules}
+\small
+\begin{tabular}{@{}p{66mm}@{\hspace{6pt}}>{\raggedright\arraybackslash}p{74mm}@{}}
+\toprule
+Repository path & Primary computational or verification scope \\
+\midrule
+\texttt{src/general\_car\_o03\_shifts.py} & $n=4..8$ ($25/25$), $38$ fixed-$k$ shifts, Zsigmondy, B1--B4 \\
+\texttt{src/attack\_car\_o03\_n9\_n10.py} & $D_9(2)$ $5$-adic CRT, $n=9$ ($k=4..8$), $n=10$ ($k \ge 4$) \\
+\texttt{src/attack\_n10\_k3.py} & Repaired colex $D_{10}(3)$ dual-modulus CRT and $(10,2)$ map \\
+\texttt{src/attack\_n9\_k1.py} & Closed $(9,1)$ sectors mod $P=3^{126}+2$ and mixed-CRT profile \\
+\texttt{src/attack\_k13\_32\_and\_n11.py} & $D_{11}(k \ge 6)$, $p=17$ periods, $p=257$ $A_1$ flip, $n=11..24$ \\
+\texttt{src/prove\_n11\_k5.py} & $D_{11}(5)$ dual-modulus geometric inversion over $\{3,5,7,11\}$ \\
+\texttt{src/attack\_k18\_p257.py} & Conditional parity-flip reduction at $(k=18, p=257)$ \\
+\texttt{src/solve\_n9\_k1\_4plus5.py} & $(9,1)$ $(4+5)$-bipartite orchestrator and Pocklington check \\
+\texttt{src/kg94\_4plus5.rs} & Zero-crate $8$-thread Rust evaluator of $\KG(9,4)$ and $H_1$ \\
+\texttt{src/prove\_n12\_k11.py} & Stabilized $D_{12}(k \ge 11)$ two-sided shifted-fraction driver \\
+\texttt{src/n12\_k11\_ntt.rs} & Zero-crate $6$-thread Rust $3$-prime Montgomery NTT engine \\
+\texttt{verification/verify\_release21\_gate.py} & Standalone verifier (zero imports from \texttt{src/}) \\
+\texttt{verification/test\_release21\_gate.py} & $10$-gate standalone \texttt{pytest} release verification suite \\
+\texttt{paper/build\_paper.py} & Reproducible temp-dir PDF build and strict lint/number gate \\
+\texttt{paper/verify\_paper\_numbers.py} & Positional number, table, inequality, and mutation gate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Frozen Certificates and SHA-256 Digests}\label{subsec:sha-manifest}
+
+All nine computational certificates in \texttt{data/} total $174{,}660$ bytes, obey LF-only line endings, and are indexed by \texttt{data/data\_manifest\_sha256.json}. Table~\ref{tab:artifact-sha256} lists the exact SHA-256 cryptographic digest and byte size of each frozen certificate.
+
+\begin{table}[!htbp]
+\centering
+\caption{Frozen JSON certificate filenames, sizes (bytes), and cryptographic SHA-256 checksums matching \texttt{data/data\_manifest\_sha256.json}.}
+\label{tab:artifact-sha256}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\footnotesize\raggedright\arraybackslash}p{41mm}@{\hspace{5pt}}>{\footnotesize}l@{}}
+\toprule
+\normalsize Certificate (\texttt{data/}) and size (B) & \normalsize SHA-256 digest \\
+\midrule
+\texttt{results\_l1b\_general.json} ($40{,}096$\,B) & \texttt{136aaa83603615bf2b00c07014e5447b12d00f3f9652306acaa0523802e4e7f3} \\
+\texttt{results\_l1b\_n9.json} ($8{,}402$\,B) & \texttt{d0d6ee50757495e3f78124cd81e371d9c497a34803467544f10afb8d5c4ab96c} \\
+\texttt{results\_n10\_k3.json} ($10{,}212$\,B) & \texttt{ffc9f3a9ddf48b8a087ea74735498100cabd1a6be8323200d92d535d07367848} \\
+\texttt{results\_n9\_k1.json} ($10{,}088$\,B) & \texttt{86c485c9d8848d53e7e96bb757c751c1f371d7ab0efd1cce892aec9ddadc9c74} \\
+\texttt{results\_k13\_32\_n11.json} ($49{,}201$\,B) & \texttt{f2780af162469597b596928a7f94867857c329ae3edecc79e156642068801371} \\
+\texttt{results\_n11\_k5.json} ($4{,}869$\,B) & \texttt{6e74f7e2664287c32e9fa3d5aa7e057214b9899e729abe0c691f8c095d3d03fb} \\
+\texttt{results\_k18\_p257.json} ($34{,}541$\,B) & \texttt{fb9f09032db05b5986d447b455f241eaecd6883613045c6df6c6485f1e233645} \\
+\texttt{results\_n9\_k1\_4plus5.json} ($4{,}578$\,B) & \texttt{98ddcd61bb4e94ded7d31f20365611d9b080d737e887f43d4094c4749c9eabe8} \\
+\texttt{results\_n12\_k11.json} ($12{,}673$\,B) & \texttt{ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproduction Commands}\label{subsec:repro-cmds}
+
+From the repository root, the lint checks, independent $10$-test verification suite, $19$-mutation positional and certificate gate, and deterministic PDF build execute without writing cache directories.
+\begin{small}
+\begin{verbatim}
+ruff check --no-cache .
+python -B -m pytest -p no:cacheprovider -v verification/test_release21_gate.py
+python -B -X utf8 verification/verify_release21_gate.py
+python -B -X utf8 paper/verify_paper_numbers.py --mutation-test
+python -B -X utf8 paper/build_paper.py
+\end{verbatim}
+\end{small}
+The test harness in \texttt{verification/test\_release21\_gate.py} exercises ten standalone gates (reaching $10$ passed, zero failed, zero skipped, with \texttt{ruff} clean). Specifically, it checks SHA-256 and AST non-materialization hygiene, directly recomputes all $25$ exact $n=4..8$ gcds and non-integrality inequalities, checks $(9, 4..8)$ and $n=10$ ($k \ge 4$) against saved quotient bounds, compiles and runs the Rust $(9,1)$ self-test and closed-sector recombination (the full multi-hour $S_5 \times S_4$ scalar run is regenerated directly via \texttt{src/solve\_n9\_k1\_4plus5.py}), checks repaired $D_{10}(3)$ colex profiles and valuations, verifies $D_{11}(k \ge 5)$ inequalities and bounds, compiles and executes Rust NTT/Barrett unit self-tests and orbit/tail bounds for $D_{12}(k \ge 11)$ (regenerated in full via \texttt{src/prove\_n12\_k11.py}), and verifies generalized shifts plus $p=17$, $p=257$, conditional $(k=18, p=257)$ status, and Theorem~\ref{thm:fixed-prime-exclusion}.
