@@ -7,8 +7,12 @@ authors:
     orcid: "https://orcid.org/0009-0004-6447-2688"
     email: wcy0969@gmail.com
     affiliation: Independent Researcher
-version: 1.0.0
-date-released: 2026-12-14
+version: 1.0.1
+date-released: 2026-12-16
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25221839
+    description: "Zenodo Concept DOI (all versions of Release 21)"
 repository-code: "https://github.com/ycmath/odd-carrier-cover-ratios"
 license:
   - Apache-2.0
@@ -21,6 +25,7 @@ references:
         given-names: Won Chul
         orcid: "https://orcid.org/0009-0004-6447-2688"
     version: "1.0.0-expanded-doi-pending"
+    commit: 0bea9a993589979a2d8fcb80ef0ff3d8a49c5bbd
     repository-code: "https://github.com/ycmath/odd-carrier-all-strata-assembly"
   - type: software
     title: "Direct All-Strata Normal Form, Exact Counting, and the Odd Flat Carrier Assembly Theorem"
@@ -29,5 +34,14 @@ references:
         given-names: Won Chul
         orcid: "https://orcid.org/0009-0004-6447-2688"
     version: "1.0.0"
-    doi: 10.5281/zenodo.25179276
+    doi: 10.5281/zenodo.25179277
     repository-code: "https://github.com/ycmath/odd-carrier-all-strata-assembly"
+  - type: software
+    title: "Non-Integrality of Odd Flat Carrier Cover Ratios: Exact Arity Closures, Quotient-Modulus Certificates, and Proth-Prime Shift Families (Release 21, superseded v1.0.0)"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    doi: 10.5281/zenodo.25221840
+    repository-code: "https://github.com/ycmath/odd-carrier-cover-ratios"

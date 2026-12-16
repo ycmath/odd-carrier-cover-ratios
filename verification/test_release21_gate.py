@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pytest release gate for CAR-O03 Release 21.
+"""Pytest release gate for CAR-O03 Release 21 (v1.0.1).
 
 Run cleanly with zero cache directories:
-    ruff check --no-cache D:\\etc\\car_o03_release21_20261214
-    python -B -m pytest -p no:cacheprovider -v D:\\etc\\car_o03_release21_20261214\\verification\\test_release21_gate.py
+    ruff check --no-cache .
+    python -B -m pytest -p no:cacheprovider -v verification/test_release21_gate.py
 """
 
 from __future__ import annotations
@@ -105,11 +105,26 @@ def test_n11_k5_and_k6_to_10() -> None:
 
 
 def test_n12_k11_and_ntt_rust() -> None:
-    """Verify D_{12}(k>=11) dual-modulus T_*/T_*' proof and live %TEMP%\\n12_k11_ntt.exe gates."""
+    """Verify v1.0.1 D_{12}(k>=11) 1,254-subcase dual-modulus T_*/T_*' proof, erratum cross-checks, and live NTT."""
     res = v21.verify_n12_k11_and_ntt_rust()
     assert res["proven"] is True
-    assert res["T_star_margin"] > 619_800
-    assert res["T_prime_margin"] > 607_000
+    assert res["k7_subcases"] == 1_254
+    assert res["k7_labelled_mass"] == [2_350_602, 1]
+    assert res["T_star_q0_mod_1e9p7"] == 342_914_800
+    assert res["T_prime_q0_mod_1e9p7"] == 960_231_448
+    assert res["T_star_margin"] == 619_808
+    assert res["T_prime_margin"] == 607_359
+    assert res["T_star_true_q_margin"] == 619_803
+    assert res["T_prime_true_q_margin"] == 607_355
+    assert res["T_star_tail_margin"] == 22_969
+    assert res["T_prime_tail_margin"] == 10_521
+    assert res["ground_set_k7_mod_p61_match"] is True
+    assert res["ground_set_s1_to_5_unpruned_match"] is True
+    assert res["noncancellation_affected_primes"] == [3, 11, 13]
+    assert res["noncancellation_invariant_primes"] == [5, 7]
+    assert res["n11_k5_containment_clearance"] is True
+    assert res["n11_both_impls_containment_clearance"] is True
+    assert res["gate3_mutations_rejected"] == 4
     assert res["rust_replayed"] == ["mul_105k_limbs", "barrett_check", "orbits_check"]
 
 

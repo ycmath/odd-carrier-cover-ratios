@@ -1126,7 +1126,7 @@ def build_cover8_diffuse_poly() -> dict[tuple[int, int, int, int, int, int], int
 
 
 def verify_delta_core_identities() -> dict[str, object]:
-    """Cross-check Astra Max's Delta(t) identity and s <= 2 formula against brute-force c=4, 5 & c=8."""
+    """Cross-check the Delta(t) shift identity and s <= 2 formula against brute-force c=4, 5 & c=8."""
     t0 = now_ms()
     rng = random.Random(20261210)
     c45_summary: list[dict[str, object]] = []

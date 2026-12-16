@@ -130,20 +130,14 @@ def compile_once_in_temp(stage: Path) -> tuple[bytes, str, str, int]:
 
 
 def resolve_lint_script(cli_arg: str | None) -> Path | None:
-    """Locate lint_paper_prose.py without hardcoding machine user paths."""
-    candidates: list[Path] = []
-    if cli_arg:
-        candidates.append(Path(cli_arg))
-    env_p = os.environ.get("PAPER_LINT_SCRIPT")
-    if env_p:
-        candidates.append(Path(env_p))
-    candidates.append(
-        Path.home() / ".gemini" / "config" / "skills" / "academic-paper-craft" / "scripts" / "lint_paper_prose.py"
-    )
-    for cand in candidates:
-        if cand.is_file():
-            return cand
-    return None
+    """Locate an optional external prose linter via --lint-script or PAPER_LINT_SCRIPT."""
+    raw = cli_arg or os.environ.get("PAPER_LINT_SCRIPT")
+    if not raw:
+        return None
+    cand = Path(raw)
+    if not cand.is_file():
+        raise FileNotFoundError(f"Configured lint script not found: {cand}")
+    return cand
 
 
 def main() -> int:
@@ -158,6 +152,11 @@ def main() -> int:
         "--check-only",
         action="store_true",
         help="Verify reproducible dual build and strict lint match existing paper.pdf without modifying it",
+    )
+    parser.add_argument(
+        "--log-copy",
+        default=None,
+        help="Optional path outside the repository that receives a copy of the validated paper.log",
     )
     args = parser.parse_args()
 
@@ -186,31 +185,42 @@ def main() -> int:
 
         lint_script = resolve_lint_script(args.lint_script)
         if lint_script is None:
-            raise FileNotFoundError("lint_paper_prose.py not found; pass --lint-script")
-        lint_proc = subprocess.run(
-            [
-                sys.executable,
-                "-B",
-                "-X",
-                "utf8",
-                str(lint_script),
-                str(PAPER_DIR),
-                "--strict",
-                "--log",
-                str(Path(d1) / "paper.log"),
-                "--pdf",
-                str(Path(d1) / "paper.pdf"),
-            ],
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        if lint_proc.stdout.strip():
-            print(lint_proc.stdout.strip())
-        if lint_proc.stderr.strip():
-            print(lint_proc.stderr.strip(), file=sys.stderr)
-        if lint_proc.returncode != 0:
-            raise RuntimeError(f"lint_paper_prose.py failed ({lint_proc.returncode})")
+            print(
+                "[INFO] External prose linter not configured (pass --lint-script or set PAPER_LINT_SCRIPT); "
+                "skipping prose lint."
+            )
+        else:
+            lint_proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-X",
+                    "utf8",
+                    str(lint_script),
+                    str(PAPER_DIR),
+                    "--strict",
+                    "--log",
+                    str(Path(d1) / "paper.log"),
+                    "--pdf",
+                    str(Path(d1) / "paper.pdf"),
+                ],
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            if lint_proc.stdout.strip():
+                print(lint_proc.stdout.strip())
+            if lint_proc.stderr.strip():
+                print(lint_proc.stderr.strip(), file=sys.stderr)
+            if lint_proc.returncode != 0:
+                raise RuntimeError(f"lint_paper_prose.py failed ({lint_proc.returncode})")
+
+        if args.log_copy:
+            log_dst = Path(args.log_copy).resolve()
+            if PAPER_DIR.parent in log_dst.parents:
+                raise RuntimeError(f"--log-copy target must lie outside the repository: {log_dst}")
+            log_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(Path(d1) / "paper.log", log_dst)
 
         pdf_out = PAPER_DIR / "paper.pdf"
         if args.check_only:

@@ -31,7 +31,7 @@ Three further algebraic locks restrict the shift method.
 While $k = 18$ thus reduces modulo $257$ to $c = 128$, at the symmetric phases $A_2(t)^2 \equiv -1 \pmod{257}$ ($32$ out of $4096$ phases, such as $t = 639$ where the closed part evaluates to $132 \pmod{257}$) $18$ higher-order correction terms $H_r$ ($1 \le r < 25,\; 4 \nmid r$) remain unresolved (and $23$ at $t = 0$, where the closed part is $239 \pmod{257}$), while evaluating $Z_{\ge 2}(t)$ across ranks $r = 1..23$ faces a combinatorial pool of $|U| = 126$ active subsets ($86$-bit subset space at $r = 1$). Hence $(k = 18, p = 257)$ remains open as a conditional reduction.
 \end{enumerate}
 
-\subsection{Quotient-Modulus Scaling Limits and the Lambert-$W$ Crossover}\label{subsec:lambert-w}
+\subsection{Quotient-Modulus Scaling Limits and the Lambert-\texorpdfstring{$W$}{W} Crossover}\label{subsec:lambert-w}
 
 Across stabilized widths $k \ge n - 1$ for $11 \le n \le 24$, comparing the loose quotient bound $\log_2 q_{\max}$ against $a_{n-2}^{n-2}$ and $a_{n-2}^{n-1}$ demonstrates sharp finite thresholds for single-power quotient moduli, since $a_{n-2}^{n-2}$ exceeds $q_{\max,\mathrm{loose}}$ only at $n = 11$, while $a_{n-2}^{n-1}$ exceeds $q_{\max,\mathrm{loose}}$ only at $n \in \{11, 12\}$ and falls below $q_{\max,\mathrm{loose}}$ across all tested arities $13 \le n \le 24$.
 

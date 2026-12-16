@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.4.0",
   "required_tex_files": [
     "sections/00_title_abstract.tex",
     "sections/01_introduction.tex",
@@ -280,22 +280,6 @@
       "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.q_max_loose_upper_bits"
     },
     {
-      "id": "sec3.n12_margins",
-      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
-      "regex": "with truncated margins \\$\\+([0-9{,}]+)\\$ bits and \\$\\+([0-9{,}]+)\\$ bits",
-      "group": 1,
-      "expected": "619{,}806",
-      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
-    },
-    {
-      "id": "sec3.n12_margin_prime",
-      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
-      "regex": "with truncated margins \\$\\+[0-9{,}+]+\\$ bits and \\$\\+([0-9{,}]+)\\$ bits",
-      "group": 1,
-      "expected": "607{,}359",
-      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
-    },
-    {
       "id": "sec4.hat_a1_seed",
       "file": "sections/04_vandermonde_shifts_and_infinite_families.tex",
       "regex": "trace seed \\$(\\\\hat\\{a\\}_1 = 1)\\$",
@@ -374,7 +358,481 @@
       "file": "sections/A_artifact_map.tex",
       "regex": "in \\\\texttt\\{data/\\} total \\$([0-9{,}]+)\\$ bytes",
       "group": 1,
-      "expected": "174{,}660"
+      "expected": "176{,}911",
+      "json_check": "data_manifest_sha256.json:total_certificate_bytes"
+    },
+    {
+      "id": "intro.erratum_k7_buggy",
+      "file": "sections/01_introduction.tex",
+      "regex": "It enumerated \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases of labeled mass",
+      "group": 1,
+      "expected": "1{,}059",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.v1_0_0_buggy_k7_subcases"
+    },
+    {
+      "id": "intro.erratum_mass_buggy",
+      "file": "sections/01_introduction.tex",
+      "regex": "It enumerated \\$1\\{,\\}059\\$ subcases of labeled mass \\$([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 1,
+      "expected": "2{,}097{,}741",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.v1_0_0_buggy_labelled_mass[0]"
+    },
+    {
+      "id": "intro.erratum_k7_exact",
+      "file": "sections/01_introduction.tex",
+      "regex": "in place of the exact \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases",
+      "group": 1,
+      "expected": "1{,}254",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_subcases"
+    },
+    {
+      "id": "intro.erratum_mass_exact",
+      "file": "sections/01_introduction.tex",
+      "regex": "in place of the exact \\$1\\{,\\}254\\$ subcases of labeled mass \\$([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 1,
+      "expected": "2{,}350{,}602",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_labelled_mass[0]"
+    },
+    {
+      "id": "intro.erratum_q_margin_star",
+      "file": "sections/01_introduction.tex",
+      "regex": "with \\$q\\$-side margins of \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ and \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 1,
+      "expected": "619{,}803",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_true_q_margin_bits"
+    },
+    {
+      "id": "intro.erratum_q_margin_prime",
+      "file": "sections/01_introduction.tex",
+      "regex": "with \\$q\\$-side margins of \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ and \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 2,
+      "expected": "607{,}355",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_true_q_margin_bits"
+    },
+    {
+      "id": "intro.erratum_tail_margin_star",
+      "file": "sections/01_introduction.tex",
+      "regex": "and tail margins of \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ and \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 1,
+      "expected": "22{,}969",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_tail_margin_bits"
+    },
+    {
+      "id": "intro.erratum_tail_margin_prime",
+      "file": "sections/01_introduction.tex",
+      "regex": "and tail margins of \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ and \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 2,
+      "expected": "10{,}521",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_tail_margin_bits"
+    },
+    {
+      "id": "intro.erratum_38_lines",
+      "file": "sections/01_introduction.tex",
+      "regex": "and the \\$(\\d+)\\$ fixed-\\$k\\$ progression lines",
+      "group": 1,
+      "expected": "38",
+      "json_check": "results_l1b_general.json:target_a_generalized_shifts.combined_certified_k_count"
+    },
+    {
+      "id": "sec3.n12_s_small_bits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "Here \\$\\|8 S_\\{\\\\mathrm\\{small\\}\\}\\| < 2\\^\\{([0-9]+(?:\\{,\\}[0-9]{3})*)\\}\\$",
+      "group": 1,
+      "expected": "176{,}700{,}264",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.s_small_upper_bits"
+    },
+    {
+      "id": "sec3.n12_max_small_bits",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "single-class upper bound \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits at \\$\\(r,m\\) = \\(2,11\\)\\$",
+      "group": 1,
+      "expected": "176{,}700{,}253",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.max_small_b_upper_bits"
+    },
+    {
+      "id": "sec3.n12_tail_star",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 T_\\* \\\\rfloor - 176\\{,\\}700\\{,\\}264 \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*)\\$",
+      "group": 1,
+      "expected": "22{,}969",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_tail_margin_bits"
+    },
+    {
+      "id": "sec3.n12_tail_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 T_\\*' \\\\rfloor - 176\\{,\\}700\\{,\\}264 \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*)\\$",
+      "group": 1,
+      "expected": "10{,}521",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_tail_margin_bits"
+    },
+    {
+      "id": "sec3.n12_q_star",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 T_\\* \\\\rfloor - 176\\{,\\}103\\{,\\}430 \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*)\\$",
+      "group": 1,
+      "expected": "619{,}803",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_true_q_margin_bits"
+    },
+    {
+      "id": "sec3.n12_q_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 T_\\*' \\\\rfloor - 176\\{,\\}103\\{,\\}430 \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*)\\$",
+      "group": 1,
+      "expected": "607{,}355",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_true_q_margin_bits"
+    },
+    {
+      "id": "sec3.n12_r_star_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "R_\\{\\\\mathrm\\{trunc\\}\\}\\(T_\\*\\) \\\\equiv (\\d+)\\$",
+      "group": 1,
+      "expected": "355472420",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.r_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n12_r_prime_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "R_\\{\\\\mathrm\\{trunc\\}\\}\\(T_\\*'\\) \\\\equiv (\\d+) \\\\pmod\\{10\\^9\\+7\\}",
+      "group": 1,
+      "expected": "520756593",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.r_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n12_q0_bits_star",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 q_\\{0,\\\\mathrm\\{trunc\\}\\}\\(T_\\*\\) \\\\rfloor \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*),",
+      "group": 1,
+      "expected": "176{,}723{,}232",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.exclusion.q0_trunc_bits_lower"
+    },
+    {
+      "id": "sec3.n12_q0_bits_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\\\lfloor \\\\log_2 q_\\{0,\\\\mathrm\\{trunc\\}\\}\\(T_\\*'\\) \\\\rfloor \\\\ge ([0-9]+(?:\\{,\\}[0-9]{3})*),",
+      "group": 1,
+      "expected": "176{,}710{,}783",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.exclusion.q0_trunc_bits_lower"
+    },
+    {
+      "id": "sec3.n12_margins",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "with diagnostic margins \\$\\+([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits and \\$\\+([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 1,
+      "expected": "619{,}808",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
+    },
+    {
+      "id": "sec3.n12_margin_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "with diagnostic margins \\$\\+([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits and \\$\\+([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 2,
+      "expected": "607{,}359",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.exclusion.q0_trunc_margin_over_q_max_loose_bits"
+    },
+    {
+      "id": "sec3.n12_q0_star_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "and residues \\$(\\d+)\\$ and \\$(\\d+)\\$ modulo \\$10\\^9\\+7\\$",
+      "group": 1,
+      "expected": "342914800",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.q0_trunc_mod_1e9p7"
+    },
+    {
+      "id": "sec3.n12_q0_prime_mod",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "and residues \\$(\\d+)\\$ and \\$(\\d+)\\$ modulo \\$10\\^9\\+7\\$",
+      "group": 2,
+      "expected": "960231448",
+      "json_check": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.q0_trunc_mod_1e9p7"
+    },
+    {
+      "id": "sec3.k7_orbits_by_s",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "Up to symmetry this gives \\$(\\([0-9, ]+\\))\\$ subcases",
+      "group": 1,
+      "expected": "(1044, 156, 34, 11, 4, 2, 1, 1)",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_orbits_by_s"
+    },
+    {
+      "id": "sec3.k7_total_exact",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "a total of \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases of labeled mass",
+      "group": 1,
+      "expected": "1{,}254",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_subcases"
+    },
+    {
+      "id": "sec3.k7_mass_exact",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "2\\^\\{\\\\binom\\{7-s\\}\\{2\\}\\} \\+ 1 = ([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 1,
+      "expected": "2{,}350{,}602",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.v1_0_1_exact_labelled_mass[0]"
+    },
+    {
+      "id": "sec3.k7_total_buggy",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "which gave \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases of labeled mass \\$([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 1,
+      "expected": "1{,}059",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.v1_0_0_buggy_k7_subcases"
+    },
+    {
+      "id": "sec3.k7_mass_buggy",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "which gave \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases of labeled mass \\$([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 2,
+      "expected": "2{,}097{,}741",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.v1_0_0_buggy_labelled_mass[0]"
+    },
+    {
+      "id": "sec3.k7_e87z",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "carry \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ distinct class-indexed tuples",
+      "group": 1,
+      "expected": "1{,}674",
+      "json_check": "results_n12_k11.json:gate2b_rust_orbits_check.measured_nonzero_e87z"
+    },
+    {
+      "id": "sec3.k7_e87z_buggy",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "compared with \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ in version 1\\.0\\.0",
+      "group": 1,
+      "expected": "1{,}577"
+    },
+    {
+      "id": "sec3.k7_diff_monomials",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "class polynomials has \\$(\\d+)\\$ monomials",
+      "group": 1,
+      "expected": "922"
+    },
+    {
+      "id": "sec3.k7_e5",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "modulus \\$5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} < 2\\^",
+      "group": 1,
+      "expected": "2229000",
+      "json_check": "results_n12_k11.json:t_star_exponents.5"
+    },
+    {
+      "id": "sec3.k7_e7",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "modulus \\$5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} < 2\\^",
+      "group": 2,
+      "expected": "13504000",
+      "json_check": "results_n12_k11.json:t_star_exponents.7"
+    },
+    {
+      "id": "app.erratum_subcases",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "requires exactly \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ subcases",
+      "group": 1,
+      "expected": "1{,}254",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_subcases"
+    },
+    {
+      "id": "app.erratum_mass",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "and labeled mass \\$([0-9]+(?:\\{,\\}[0-9]{3})*) \\+ 1\\$",
+      "group": 1,
+      "expected": "2{,}350{,}602",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.k7_labelled_mass[0]"
+    },
+    {
+      "id": "app.erratum_monomials",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "confirms the \\$(\\d+)\\$ differing monomials",
+      "group": 1,
+      "expected": "922"
+    },
+    {
+      "id": "app.mutation_count",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "\\$(\\d+)\\$-mutation positional and certificate gate",
+      "group": 1,
+      "expected": "35"
+    },
+    {
+      "id": "sec3.thm35_quantifier",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "For every \\$(k \\\\ge 11)\\$, \\$D_\\{12\\}\\(k\\) = D_\\{12\\}\\(11\\) \\\\notin \\\\mathbb\\{Z\\}\\$",
+      "group": 1,
+      "expected": "k \\ge 11"
+    },
+    {
+      "id": "sec3.t_star_exp_3",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 1,
+      "expected": "47000000",
+      "json_check": "results_n12_k11.json:t_star_exponents.3"
+    },
+    {
+      "id": "sec3.t_star_exp_5",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 2,
+      "expected": "2229000",
+      "json_check": "results_n12_k11.json:t_star_exponents.5"
+    },
+    {
+      "id": "sec3.t_star_exp_7",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 3,
+      "expected": "13504000",
+      "json_check": "results_n12_k11.json:t_star_exponents.7"
+    },
+    {
+      "id": "sec3.t_star_exp_11",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 4,
+      "expected": "13450000",
+      "json_check": "results_n12_k11.json:t_star_exponents.11"
+    },
+    {
+      "id": "sec3.t_star_exp_13",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 5,
+      "expected": "3409000",
+      "json_check": "results_n12_k11.json:t_star_exponents.13"
+    },
+    {
+      "id": "sec3.t_prime_exp_3",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*'\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 1,
+      "expected": "46998000",
+      "json_check": "results_n12_k11.json:t_prime_exponents.3"
+    },
+    {
+      "id": "sec3.t_prime_exp_5",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*'\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 2,
+      "expected": "2228500",
+      "json_check": "results_n12_k11.json:t_prime_exponents.5"
+    },
+    {
+      "id": "sec3.t_prime_exp_7",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*'\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 3,
+      "expected": "13503000",
+      "json_check": "results_n12_k11.json:t_prime_exponents.7"
+    },
+    {
+      "id": "sec3.t_prime_exp_11",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*'\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 4,
+      "expected": "13449000",
+      "json_check": "results_n12_k11.json:t_prime_exponents.11"
+    },
+    {
+      "id": "sec3.t_prime_exp_13",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "T_\\*'\\s*&= 3\\^\\{(\\d+)\\} 5\\^\\{(\\d+)\\} 7\\^\\{(\\d+)\\} 11\\^\\{(\\d+)\\} 13\\^\\{(\\d+)\\}",
+      "group": 5,
+      "expected": "3408500",
+      "json_check": "results_n12_k11.json:t_prime_exponents.13"
+    },
+    {
+      "id": "sec3.t_star_lo",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "binary logarithms lie in \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$ and \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$",
+      "group": 1,
+      "expected": "176{,}723{,}233",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_bits_interval[0]"
+    },
+    {
+      "id": "sec3.t_star_hi",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "binary logarithms lie in \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$ and \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$",
+      "group": 2,
+      "expected": "176{,}724{,}030",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_star_bits_interval[1]"
+    },
+    {
+      "id": "sec3.t_prime_lo",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "binary logarithms lie in \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$ and \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$",
+      "group": 3,
+      "expected": "176{,}710{,}785",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_bits_interval[0]"
+    },
+    {
+      "id": "sec3.t_prime_hi",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "binary logarithms lie in \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$ and \\$\\[([0-9]+(?:\\{,\\}[0-9]{3})*),\\\\; ([0-9]+(?:\\{,\\}[0-9]{3})*)\\]\\$",
+      "group": 4,
+      "expected": "176{,}711{,}582",
+      "json_check": "results_n12_k11.json:gate1a_combinatorics_and_bounds.t_prime_bits_interval[1]"
+    },
+    {
+      "id": "sec3.n12_guard_1001",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "All four margins exceed \\$([0-9]+(?:\\{,\\}[0-9]{3})*)\\$ bits",
+      "group": 1,
+      "expected": "1{,}001"
+    },
+    {
+      "id": "sec3.n12_mixed_e9_27",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "\\(11 - r\\) v_p\\(a_\\{10\\}\\) \\+ (\\d+) v_p\\(a_9\\) \\\\ge e_p\\(T_\\*\\)",
+      "group": 1,
+      "expected": "27"
+    },
+    {
+      "id": "sec3.remark_invar_primes",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "in the channels \\$p \\\\in (\\\\\\{[0-9, ]+\\\\\\})\\$",
+      "group": 1,
+      "expected": "\\{5, 7\\}",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.invariant_channels_bit_for_bit"
+    },
+    {
+      "id": "sec3.remark_aff_primes",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "In each channel \\$p \\\\in (\\\\\\{[0-9, ]+\\\\\\})\\$",
+      "group": 1,
+      "expected": "\\{3, 11, 13\\}",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.affected_channels_noncancelling"
+    },
+    {
+      "id": "sec3.remark_s_range",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "and differ for \\$s \\\\in \\\\\\{(\\d+), \\\\dots, (\\d+)\\\\\\}\\$",
+      "group": 2,
+      "expected": "5",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.affected_s_range[-1]"
+    },
+    {
+      "id": "sec3.remark_s_range_lo",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "and differ for \\$s \\\\in \\\\\\{(\\d+), \\\\dots, (\\d+)\\\\\\}\\$",
+      "group": 1,
+      "expected": "1",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.affected_s_range[0]"
+    },
+    {
+      "id": "app.zenodo_v100_doi",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "Zenodo version DOI \\\\nolinkurl\\{([^}]+)\\}",
+      "group": 1,
+      "expected": "10.5281/zenodo.25221840",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.supersedes_zenodo_doi"
+    },
+    {
+      "id": "app.zenodo_concept_doi",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "concept DOI \\\\nolinkurl\\{([^}]+)\\}",
+      "group": 1,
+      "expected": "10.5281/zenodo.25221839",
+      "json_check": "results_n12_k11.json:erratum_v1_0_1.concept_zenodo_doi"
     }
   ],
   "critical_inequalities": [
@@ -449,6 +907,30 @@
       "file": "sections/05_structural_obstructions_and_open_problems.tex",
       "literal": "2016\\,b_3 + 468\\,b_4 + 496\\,i_{\\mathrm{sz}} - 120\\,\\mathrm{one}_5 > 12068",
       "forbidden": "2016\\,b_3 + 468\\,b_4 + 496\\,i_{\\mathrm{sz}} - 120\\,\\mathrm{one}_5 < 12068"
+    },
+    {
+      "id": "ineq.signed_sum_guard",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "c^2 q_{\\max} + c\\,|S_{\\mathrm{small}}| < 2^{-1000}\\,T",
+      "forbidden": "c^2 q_{\\max} + c\\,|S_{\\mathrm{small}}| > 2^{-1000}\\,T"
+    },
+    {
+      "id": "ineq.prop27_omitted",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "$(c - B) S_{\\mathrm{omitted}} \\equiv 0 \\pmod{T}$",
+      "forbidden": "$(c - B) S_{\\mathrm{omitted}} \\not\\equiv 0 \\pmod{T}$"
+    },
+    {
+      "id": "ineq.prop27_bs_big",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "$B S_{\\mathrm{big}} \\equiv 0 \\pmod{T}$",
+      "forbidden": "$B S_{\\mathrm{big}} \\not\\equiv 0 \\pmod{T}$"
+    },
+    {
+      "id": "ineq.prop27_bs_tail",
+      "file": "sections/02_cover_polynomial_and_quotient_method.tex",
+      "literal": "$B S_{\\mathrm{tail}} \\equiv 0 \\pmod{T}$",
+      "forbidden": "$B S_{\\mathrm{tail}} \\not\\equiv 0 \\pmod{T}$"
     }
   ],
   "rounding_checks": [
@@ -490,7 +972,7 @@
         ["$(10, 5..9)$", "$5$ ($k=5..9$)", "Growing to $k=9$", "$a_8^8$ vs.\\ $a_8^8 a_7$", "$91{,}911\\text{--}167{,}557$", "Dual-$T$ verified"],
         ["$(11, 5)$", "$11$", "$[15283842,\\allowbreak\\, 15283913]$", "$T_1,\\; T_2$ (3,5,7,11)", "$\\ge +43{,}550,\\allowbreak\\; \\ge +46{,}043$", "$428259169,\\allowbreak\\; 49138609$"],
         ["$(11, 6..10)$", "$11$", "Growing to $k=10$", "$T_1, T_2 \\mid a_9^9,\\allowbreak\\; T_3 \\mid a_9^9 a_8$", "$93{,}342\\text{--}537{,}202$ ($2^{1012} W_0$)", "Triple-$T$ verified"],
-        ["$(12, \\ge 11)$", "$3$", "$\\ge 1.611 \\times 10^8$", "$T_*' \\mid T_* \\mid E^2$", "$+607{,}359,\\allowbreak\\; +619{,}806$ (trunc.)", "$147301537,\\allowbreak\\; 922728589$ (trunc.)"]
+        ["$(12, \\ge 11)$", "$3$", "$\\ge 1.611 \\times 10^8$", "$T_*' \\mid T_* \\mid E^2$", "$+607{,}355,\\allowbreak\\; +619{,}803$", "$960231448,\\allowbreak\\; 342914800$ (trunc.)"]
       ]
     },
     {
@@ -557,8 +1039,45 @@
         ["\\texttt{results\\_n11\\_k5.json} ($4{,}869$\\,B)", "\\texttt{6e74f7e2664287c32e9fa3d5aa7e057214b9899e729abe0c691f8c095d3d03fb}"],
         ["\\texttt{results\\_k18\\_p257.json} ($34{,}541$\\,B)", "\\texttt{fb9f09032db05b5986d447b455f241eaecd6883613045c6df6c6485f1e233645}"],
         ["\\texttt{results\\_n9\\_k1\\_4plus5.json} ($4{,}578$\\,B)", "\\texttt{98ddcd61bb4e94ded7d31f20365611d9b080d737e887f43d4094c4749c9eabe8}"],
-        ["\\texttt{results\\_n12\\_k11.json} ($12{,}673$\\,B)", "\\texttt{ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e}"]
+        ["\\texttt{results\\_n12\\_k11.json} ($14{,}924$\\,B)", "\\texttt{d7f4cf5c884cf310e076b16523004a3599000c2cf07034695c3294ddf10be5d6}"]
       ]
+    }
+  ],
+  "fraction_brackets": [
+    {
+      "id": "frac.n12_r_star",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "([0-9]\\.[0-9]{4}) < \\\\mathrm\\{frac\\}\\(R_\\{\\\\mathrm\\{trunc\\}\\}/T_\\*\\) < ([0-9]\\.[0-9]{4})",
+      "json_hex_lo": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.frac_r_lo_hex",
+      "json_hex_hi": "results_n12_k11.json:gate3_dual_modulus_proof.T_star_summary.frac_r_hi_hex",
+      "min_distance_neg_log2": 4,
+      "dist_regex": "distance greater than \\$2\\^\\{-(\\d+)\\}\\$"
+    },
+    {
+      "id": "frac.n12_r_prime",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "([0-9]\\.[0-9]{4}) < \\\\mathrm\\{frac\\}\\(R_\\{\\\\mathrm\\{trunc\\}\\}/T_\\*'\\) < ([0-9]\\.[0-9]{4})",
+      "json_hex_lo": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.frac_r_lo_hex",
+      "json_hex_hi": "results_n12_k11.json:gate3_dual_modulus_proof.T_prime_summary.frac_r_hi_hex",
+      "min_distance_neg_log2": 4,
+      "dist_regex": "distance greater than \\$2\\^\\{-(\\d+)\\}\\$"
+    }
+  ],
+  "log2_upper_bounds": [
+    {
+      "id": "log2.n12_channels_5_7",
+      "file": "sections/03_exact_arity_closures_n8_to_n12.tex",
+      "regex": "7\\^\\{13504000\\} < 2\\^\\{([0-9]+(?:\\{,\\}[0-9]{3})*)\\}\\$",
+      "json_exponents": "results_n12_k11.json:t_star_exponents",
+      "primes": [5, 7]
+    }
+  ],
+  "source_digests": [
+    {
+      "id": "sha.n12_k11_ntt_rs",
+      "file": "sections/A_artifact_map.tex",
+      "source_file": "n12_k11_ntt.rs",
+      "json_check": "results_n12_k11.json:rust_source_sha256"
     }
   ]
 }

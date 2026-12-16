@@ -111,9 +111,9 @@ def a_block_prime_powers(k: int, m: int) -> dict[int, int]:
     return pe
 
 
-def a_block_small(k: int, m: int, max_m: int = 8) -> int:
-    """Materialize A(k, m) strictly ONLY for m <= max_m (Non-Materialization Guard)."""
-    assert m <= max_m, f"Non-materialization firewall: m={m} > {max_m}"
+def a_block_small(k: int, m: int) -> int:
+    """Materialize A(k, m) strictly ONLY for m <= 8 (unconditional Non-Materialization Guard)."""
+    assert 0 <= m <= 8, f"Non-materialization firewall: m={m} not in [0, 8]"
     if m <= 1:
         return 3 if m == 1 else 1
     pe = a_block_prime_powers(k, m)
@@ -238,11 +238,19 @@ def verify_gate1a_combinatorics_and_bounds() -> dict[str, object]:
     total_orbits = r1_cnt + r2_cnt + r3_cnt
     assert total_orbits == 32_627
 
-    # K_7 subcase upper bound check: 1 + sum_{v=0}^7 u_v (<= 1,254 via Polya on v=7)
-    s7_all, _ = count_edge_orbits_range(7, 0, 21)
-    assert s7_all == 1_044
-    k7_upper = 1 + 1 + 1 + 1 + 1 + 1 + 2 + 7 + s7_all
-    assert k7_upper <= 1_254
+    # Exact K_7 subcase count: 1 (Y_7 = {K_7}) + sum_{s=0}^7 g_{7-s} = 1,254
+    # and exact labelled mass 2,350,602 + 1 = sum_{s=0}^7 C(7, s) * 2^{C(7-s, 2)} + 1.
+    k7_orbits_by_s = [
+        count_edge_orbits_range(7 - s, 0, (7 - s) * (6 - s) // 2)[0] if (7 - s) >= 2 else 1
+        for s in range(8)
+    ]
+    assert k7_orbits_by_s == [1_044, 156, 34, 11, 4, 2, 1, 1], f"Unexpected K_7 orbits: {k7_orbits_by_s}"
+    k7_subcases = 1 + sum(k7_orbits_by_s)
+    assert k7_subcases == 1_254, f"Expected exact 1254 K_7 subcases, got {k7_subcases}"
+    k7_labelled_mass_case2 = sum(
+        math.comb(7, s) * (1 << math.comb(7 - s, 2)) for s in range(8)
+    )
+    assert k7_labelled_mass_case2 == 2_350_602, f"Unexpected K_7 mass: {k7_labelled_mass_case2}"
 
     vp_tbl = {m: a_block_prime_powers(11, m) for m in range(2, 12)}
     vp_tbl[0] = {}
@@ -357,7 +365,10 @@ def verify_gate1a_combinatorics_and_bounds() -> dict[str, object]:
         extra_bits = c_bound.bit_length() + k3 + k4 + k5 + math.comb(t, 6) + 2
         return (hi + D_LOG - 1) // D_LOG + extra_bits
 
+    # Maximize S_small strictly over the explicit complement of the 10 BIG classes
+    # (never using a bit-length threshold proxy that could drop class (2, 11)).
     non_div_small: list[tuple[int, int, int]] = []
+    full_div_count = 0
     for r in range(1, 12):
         t = 11 - r
         mr = t * (t - 1) // 2
@@ -367,17 +378,21 @@ def verify_gate1a_combinatorics_and_bounds() -> dict[str, object]:
                     assert pe_e[p] + min_vp_rm(r, m, p) >= ep, (
                         f"E * ({r},{m}) failed divisibility at p={p}"
                     )
-            if (r, m) not in big_set:
-                div_t = all(min_vp_rm(r, m, p) >= ep for p, ep in T_STAR_EXPS)
-                if not div_t:
-                    non_div_small.append((r, m, class_b_upper_bits(r, m)))
-                else:
-                    # Also verify divisibility under T_*' since T_*'[p] <= T_*[p]
-                    assert all(min_vp_rm(r, m, p) >= t_prime_map[p] for p, _ in T_STAR_EXPS)
+            div_t = all(min_vp_rm(r, m, p) >= ep for p, ep in T_STAR_EXPS)
+            if (r, m) in big_set:
+                assert not div_t, f"BIG class {(r, m)} is unexpectedly fully divisible mod T_*"
+            elif div_t:
+                full_div_count += 1
+                # Also verify divisibility under T_*' since T_*'[p] <= T_*[p]
+                assert all(min_vp_rm(r, m, p) >= t_prime_map[p] for p, _ in T_STAR_EXPS)
+            else:
+                non_div_small.append((r, m, class_b_upper_bits(r, m)))
 
+    assert full_div_count == 67, f"Expected 67 omitted classes, got {full_div_count}"
+    assert len(non_div_small) == 99, f"Expected 99 small classes, got {len(non_div_small)}"
     max_small_r, max_small_m, max_small_b_bits = max(non_div_small, key=lambda x: x[2])
     assert (max_small_r, max_small_m) == (2, 11)
-    # Sum of |8 * S_small| over <= 99 non-dividing classes + d_act_tilde is bounded cleanly:
+    # Sum of |8 * S_small| over 99 non-dividing classes + d_act_tilde is bounded cleanly:
     s_small_upper_bits = max_small_b_bits + 3 + 8  # 8 = 2^3, <= 128 classes -> +7
 
     # Compute exact certified bit intervals for E, T_*, T_*', and loose upper bound for q
@@ -434,9 +449,12 @@ def verify_gate1a_combinatorics_and_bounds() -> dict[str, object]:
         "r3_by_g": r3_by_g,
         "total_orbits": total_orbits,
         "k7_orbits": 2,
-        "k7_subcase_upper_bound": k7_upper,
+        "k7_subcases": k7_subcases,
+        "k7_orbits_by_s": k7_orbits_by_s,
+        "k7_labelled_mass": [k7_labelled_mass_case2, 1],
         "total_cand_tuples": tot_cand,
         "surv_cand_tuples": surv_cand,
+        "full_div_classes": full_div_count,
         "big_class_count": len(big_classes),
         "red_class_count": len(red_classes),
         "non_div_small_count": len(non_div_small),
@@ -449,6 +467,8 @@ def verify_gate1a_combinatorics_and_bounds() -> dict[str, object]:
         "q_max_loose_upper_bits": q_max_loose_upper_bits,
         "t_star_margin_over_q_max_loose_bits": t_star_bits_lo - q_max_loose_upper_bits,
         "t_prime_margin_over_q_max_loose_bits": t_prime_bits_lo - q_max_loose_upper_bits,
+        "t_star_true_q_margin_bits": t_star_bits_lo - (q_max_loose_upper_bits + 6),
+        "t_prime_true_q_margin_bits": t_prime_bits_lo - (q_max_loose_upper_bits + 6),
         "t_star_tail_margin_bits": t_star_bits_lo - s_small_upper_bits,
         "t_prime_tail_margin_bits": t_prime_bits_lo - s_small_upper_bits,
         "t_red_exponents": {str(p): e for p, e in sorted(t_red_exps.items())},
@@ -787,7 +807,7 @@ def verify_n8_cross_check() -> dict[str, object]:
 
     checked_last12: dict[int, str] = {}
     for k in range(1, 8):
-        a = [a_block_small(k, m, max_m=7) for m in range(8)]
+        a = [a_block_small(k, m) for m in range(8)]
         m_full = a[7] + 16
         w2 = (a[2] - 1) % m_full
         w3 = (a[3] - 1) % m_full
@@ -1004,14 +1024,18 @@ def verify_shifted_fraction_exclusion(
     assert lo_r > guard, f"{mod_name}: R/T too close to 0 mod 1 (frac_r_lo={lo_r})"
     assert hi_r < scale - guard, f"{mod_name}: R/T too close to 1 mod 1 (frac_r_hi={hi_r})"
 
-    # Tail perturbation margin:
-    # (64*q - 8*S_small) / T in (-2^{-min(t-q-6, t-s_small)}, +2^{-min(t-q-6, t-s_small)})
-    # Since min margin >= 5,800 bits >> 1,000 bits, ANY integer q in [1, q_max] would force
-    # R / T inside (-2^{-1000}, +2^{-1000}) mod 1, contradicting lo_r > guard and hi_r < 2^1024 - guard!
-    assert (t_bits_lo - (q_max_loose_upper_bits + 6)) > 1_000
-    assert (t_bits_lo - s_small_upper_bits) > 1_000
+    # Proposition 2.7(b) signed-sum tail guard: c^2 * q_max + c * |S_small| < 2^{-1000} * T
+    # (here c = 8: 64 * q_max + 8 * |S_small| < 2^{-1000} * T), implied strictly (since T is odd)
+    # when each term individually satisfies <= 2^{-1001} * T:
+    # t_bits_lo - (q_max_loose_upper_bits + 6) >= 1_001 and t_bits_lo - s_small_upper_bits >= 1_001.
+    # Any integer q in [1, q_max] would force R_trunc / T inside [0, 2^{-1000}) U (1 - 2^{-1000}, 1),
+    # contradicting lo_r > guard and hi_r < 2^{1024} - guard.
+    true_q_margin_bits = t_bits_lo - (q_max_loose_upper_bits + 6)
+    true_tail_margin_bits = t_bits_lo - s_small_upper_bits
+    assert true_q_margin_bits >= 1_001, f"{mod_name}: true q-side margin {true_q_margin_bits} < 1001"
+    assert true_tail_margin_bits >= 1_001, f"{mod_name}: true tail margin {true_tail_margin_bits} < 1001"
 
-    # Lower bound on q0_trunc = (64^{-1} R) mod T:
+    # Diagnostic lower bound on q0_trunc = (64^{-1} R_trunc) mod T:
     # q0_trunc / T >= lo_q / 2^{1024} => q0_trunc >= T * lo_q / 2^{1024}
     assert lo_q >= 1, f"{mod_name}: frac_q0_lo == 0"
     assert 0 <= lo_q <= hi_q
@@ -1024,6 +1048,8 @@ def verify_shifted_fraction_exclusion(
         "frac_r_lo_bits_above_neg1000": lo_r.bit_length() - 1 - 24,
         "frac_r_hi_bits_below_one_minus_neg1000": (scale - 1 - hi_r).bit_length() - 1 - 24,
         "r_outside_2_neg1000_nbhd_mod_1": True,
+        "true_q_margin_bits": true_q_margin_bits,
+        "true_tail_margin_bits": true_tail_margin_bits,
         "q0_trunc_bits_lower": q0_bits_lower,
         "q0_trunc_margin_over_q_max_loose_bits": q0_bits_lower - q_max_loose_upper_bits,
         "frac_r_lo_top64_hex": f"{lo_r >> (1024 - 64):016x}",
@@ -1033,16 +1059,28 @@ def verify_shifted_fraction_exclusion(
 
 def main() -> int:
     """Execute all validation gates, dual-modulus CRT proof, and write JSON results."""
+    default_out = Path(os.environ.get("TEMP") or tempfile.gettempdir()) / "results_n12_k11_replay.json"
     parser = argparse.ArgumentParser(description="CAR-O03 D_{12}(k) non-integrality prover.")
     parser.add_argument(
         "--reuse-prove-json",
         type=Path,
         default=None,
-        help="Optional pre-computed JSON output from TEMP\\n12_k11_ntt.exe prove.",
+        help="Optional provenance-tagged pre-computed JSON output from TEMP\\n12_k11_ntt.exe prove.",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=default_out,
+        help=(
+            "Output JSON path (defaults to %%TEMP%%\\results_n12_k11_replay.json so replays never "
+            "silently overwrite the frozen data/results_n12_k11.json certificate; pass "
+            "--out data/results_n12_k11.json to intentionally regenerate the frozen file)."
+        ),
     )
     args = parser.parse_args()
 
     t_start = time.perf_counter()
+    rust_src_sha256 = hashlib.sha256(RUST_SRC.read_bytes()).hexdigest()
     print("[Gate 1a] Verifying Burnside S_8 orbits (32,627), K_7, tuples (71,881/58,270), D_LOG bounds...")
     g1a = verify_gate1a_combinatorics_and_bounds()
 
@@ -1063,13 +1101,17 @@ def main() -> int:
     assert orb_data["r3_orbits"] == 794
     assert orb_data["total_orbits"] == 32_627
     assert orb_data["k7_orbits"] == 2
-    assert orb_data["k7_subcases"] <= 1_254
+    assert orb_data["k7_subcases"] == 1_254, f"Expected 1254 K_7 subcases, got {orb_data['k7_subcases']}"
     assert orb_data["total_cand_tuples"] == 71_881
     assert orb_data["surv_cand_tuples"] == 58_270
+    assert orb_data["measured_nonzero_e87z"] == 1_674
 
     if args.reuse_prove_json is not None:
         print(f"[Gate 3] Loading precomputed dual-modulus proof JSON from {args.reuse_prove_json}...")
         prove_data = json.loads(args.reuse_prove_json.read_text(encoding="utf-8"))
+        assert prove_data.get("rust_source_sha256") == rust_src_sha256, (
+            "Refusing --reuse-prove-json: missing or mismatched rust_source_sha256 vs shipped src/n12_k11_ntt.rs"
+        )
     else:
         print("[Gate 3] Running Rust `prove` under T_* and T_*'...")
         inp_lines = [str(e) for _, e in T_STAR_EXPS] + [str(e) for _, e in T_PRIME_EXPS]
@@ -1077,16 +1119,25 @@ def main() -> int:
             [str(exe_path), "prove"],
             input="\n".join(inp_lines) + "\n",
             text=True,
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=None,
             check=True,
         )
         prove_data = json.loads(res_prove.stdout)
 
     assert prove_data["total_orbits"] == 32_627
     assert prove_data["k7_orbits"] == 2
+    assert prove_data["k7_subcases"] == 1_254
     assert prove_data["total_cand_tuples"] == 71_881
     assert prove_data["surv_cand_tuples"] == 58_270
+    assert prove_data["measured_nonzero_e87z"] == 1_674
     assert prove_data["dual_modulus_channel_consistency"] is True
+    assert [(int(ch["p"]), int(ch["e"])) for ch in prove_data["T_star"]["channels"]] == list(T_STAR_EXPS), (
+        "T_star channel exponents mismatch requested T_STAR_EXPS"
+    )
+    assert [(int(ch["p"]), int(ch["e"])) for ch in prove_data["T_prime"]["channels"]] == list(T_PRIME_EXPS), (
+        "T_prime channel exponents mismatch requested T_PRIME_EXPS"
+    )
 
     t_star_excl = verify_shifted_fraction_exclusion(
         "T_star",
@@ -1106,8 +1157,41 @@ def main() -> int:
     out_payload = {
         "target": "D_{12}(k) not in Z for all k >= 11",
         "equation": "(8 - E) * S = (64 - E^2) * q, E = A(11,11)/3, M'(12,11) = E + 8",
+        "version": "1.0.1",
         "homonym_firewall_aligned": True,
         "non_materialization_compliant": True,
+        "rust_source_sha256": rust_src_sha256,
+        "erratum_v1_0_1": {
+            "release": "car-o03-release21-v1.0.1",
+            "supersedes_version": "1.0.0",
+            "supersedes_zenodo_doi": "10.5281/zenodo.25221840",
+            "concept_zenodo_doi": "10.5281/zenodo.25221839",
+            "defect_location": "src/n12_k11_ntt.rs:compute_k7_shared_poly (v1.0.0 lines 2130-2157)",
+            "defect_summary": (
+                "Inverted outer-Y_6 containment test ((c & v_mask) != c instead of "
+                "(c & a_mask) != a_mask) on K_7, yielding 1,059 subcases (labelled mass "
+                "2,097,741 + 1) instead of 1,254 exact subcases (labelled mass 2,350,602 + 1), "
+                "affecting s = |Y_6| in {1..5} and corrupting channels p in {3, 11, 13} while "
+                "leaving p in {5, 7} and e_s_red bit-for-bit invariant."
+            ),
+            "v1_0_0_buggy_k7_subcases": 1_059,
+            "v1_0_1_exact_k7_subcases": 1_254,
+            "v1_0_1_k7_orbits_by_s": [1_044, 156, 34, 11, 4, 2, 1, 1],
+            "v1_0_0_buggy_labelled_mass": [2_097_741, 1],
+            "v1_0_1_exact_labelled_mass": [2_350_602, 1],
+            "affected_s_range": [1, 2, 3, 4, 5],
+            "affected_channels_noncancelling": [3, 11, 13],
+            "invariant_channels_bit_for_bit": [5, 7],
+            "v1_0_0_buggy_T_star_r_mod_1e9p7": 944_168_734,
+            "v1_0_0_buggy_T_star_q0_trunc_mod_1e9p7": 922_728_589,
+            "v1_0_0_buggy_T_prime_r_mod_1e9p7": 493_242_653,
+            "v1_0_0_buggy_T_prime_q0_trunc_mod_1e9p7": 147_301_537,
+            "v1_0_1_corrected_T_star_r_mod_1e9p7": prove_data["T_star"]["r_mod_1e9p7"],
+            "v1_0_1_corrected_T_star_q0_trunc_mod_1e9p7": prove_data["T_star"]["q0_trunc_mod_1e9p7"],
+            "v1_0_1_corrected_T_prime_r_mod_1e9p7": prove_data["T_prime"]["r_mod_1e9p7"],
+            "v1_0_1_corrected_T_prime_q0_trunc_mod_1e9p7": prove_data["T_prime"]["q0_trunc_mod_1e9p7"],
+            "other_release21_theorems_affected": False,
+        },
         "t_star_exponents": {str(p): e for p, e in T_STAR_EXPS},
         "t_prime_exponents": {str(p): e for p, e in T_PRIME_EXPS},
         "gate1a_combinatorics_and_bounds": g1a,
@@ -1154,9 +1238,10 @@ def main() -> int:
     }
 
     json_text = json.dumps(out_payload, indent=2, allow_nan=False) + "\n"
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    RESULTS_PATH.write_bytes(json_text.encode("utf-8"))
-    print(f"[DONE] Saved {RESULTS_PATH} ({len(json_text)} bytes). D_{{12}}(k) not in Z proved!")
+    out_path: Path = args.out
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_bytes(json_text.encode("utf-8"))
+    print(f"[DONE] Saved {out_path} ({len(json_text)} bytes). D_{{12}}(k) not in Z proved!")
     return 0
 
 

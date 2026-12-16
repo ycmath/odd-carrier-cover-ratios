@@ -12,6 +12,7 @@ Enforces the Homonym Firewall (explicit D_n(k), aligned (n, k) <-> O_{k,n}, and 
 from __future__ import annotations
 
 import ast
+import copy
 import decimal
 import hashlib
 import itertools
@@ -49,15 +50,15 @@ EXCLUDED_TOKENS = tuple(
         ("crib", "_git"),
         ("factory", "2"),
         ("post_rsa", "_expedition"),
-        ("antigravity", "workspaces"),
+        ("anti" + "gravity", "workspaces"),
         ("inkpool_aliquot", "_crypto"),
         ("analytic_special", "_functions_notes"),
         ("quadratic_class", "_complexity_notes"),
         ("ksa_calc", "_kr_edition"),
         ("ksa_la", "_kr_edition"),
         ("etc\\", chr(36) + "out"),
-        ("astraworkloop", "runs"),
-        ("gpt_mis", "align"),
+        ("as" + "traworkloop", "runs"),
+        ("gp" + "t_mis", "align"),
         ("fuse_k", "_twin"),
         ("sqx", "_platform"),
     )
@@ -113,6 +114,7 @@ EXPECTED_DATA_FILES = (
 
 EXPECTED_ROOT_FILES = (
     "README.md",
+    "ERRATUM_v1_0_1.md",
     "LICENSE",
     "LICENSE-text",
     "CITATION.cff",
@@ -248,6 +250,15 @@ def d_act_small(n: int, k: int) -> int:
     out = 1
     for m in range(2, n - 1):
         out *= a_block_small(k, m) ** math.comb(n - 1, m - 1)
+    return out
+
+
+def d_act_mod(n: int, k: int, mod: int) -> int:
+    """Exact d_act(n, k) mod mod without constructing unreduced high powers."""
+    assert n <= 10
+    out = 1 % mod
+    for m in range(2, n - 1):
+        out = (out * pow(a_block_small(k, m), math.comb(n - 1, m - 1), mod)) % mod
     return out
 
 
@@ -683,6 +694,7 @@ def verify_data_manifest_and_hygiene() -> dict[str, Any]:
     manifest_p = DATA_DIR / "data_manifest_sha256.json"
     assert manifest_p.is_file(), "Missing data/data_manifest_sha256.json"
     manifest = strict_json_loads(manifest_p)
+    assert manifest.get("version") == "1.0.1", f"Expected manifest version 1.0.1, got {manifest.get('version')!r}"
     assert manifest["certificate_count"] == len(EXPECTED_DATA_FILES) == 9
     entries = manifest["certificates"]
     assert [e["filename"] for e in entries] == list(EXPECTED_DATA_FILES)
@@ -751,33 +763,91 @@ def verify_data_manifest_and_hygiene() -> dict[str, Any]:
         check_python_hygiene_and_non_mat(VERIF_DIR / vfn, forbid_src_imports=True)
 
     readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
+    erratum_txt = (ROOT / "ERRATUM_v1_0_1.md").read_text(encoding="utf-8")
     cff_txt = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     zenodo = strict_json_loads(ROOT / ".zenodo.json")
     lic_txt = (ROOT / "LICENSE").read_text(encoding="utf-8")
     lic_cc_txt = (ROOT / "LICENSE-text").read_text(encoding="utf-8")
     assert "Apache License" in lic_txt and "Version 2.0" in lic_txt
     assert "Attribution 4.0 International" in lic_cc_txt
-    for doc_name, doc_txt in (("README.md", readme_txt), ("CITATION.cff", cff_txt), (".zenodo.json", zenodo["description"])):
+    for doc_name, doc_txt in (
+        ("README.md", readme_txt),
+        ("ERRATUM_v1_0_1.md", erratum_txt),
+        ("CITATION.cff", cff_txt),
+        (".zenodo.json", zenodo["description"]),
+    ):
         bare = re.findall(r"\bD_(?:\{[0-9n]+\}|(?:n|[4-9]|10|11|12))\b(?!\s*\()", doc_txt)
         assert bare == [], f"Homonym violation in {doc_name}: {bare}"
     assert "Won Chul Yang" in readme_txt and "0009-0004-6447-2688" in readme_txt and "wcy0969@gmail.com" in readme_txt
+    assert "`1.0.1`" in readme_txt and "2026-12-16" in readme_txt
+    assert "10.5281/zenodo.25221840" in readme_txt and "10.5281/zenodo.25221839" in readme_txt
+    assert "ERRATUM_v1_0_1.md" in readme_txt
     assert "odd-carrier-all-strata-assembly" in readme_txt and "pending Zenodo mint" in readme_txt
+    assert "0bea9a9" in readme_txt and "car_o03_release21_20261214" not in readme_txt
     assert "103` $S_{10}$-orbits, `31,730` $S_9$-orbits, and `794` $S_8$-orbits" in readme_txt
-    assert "10.5281/zenodo.25179276" in readme_txt and "10.5281/zenodo.25179276" in cff_txt
-    assert "version: 1.0.0" in cff_txt and "date-released: 2026-12-14" in cff_txt
-    assert "1.0.0-expanded-doi-pending" in cff_txt
+    assert "1,254" in readme_txt and "342914800" in readme_txt and "960231448" in readme_txt
+    assert "Proposition 2.7(b)" in readme_txt and "Theorem 1" not in readme_txt
+    assert "10.5281/zenodo.25179277" in readme_txt and "10.5281/zenodo.25179276" in readme_txt
+    assert "10.5281/zenodo.25221840" in erratum_txt and "10.5281/zenodo.25221839" in erratum_txt
+    assert "1,254" in erratum_txt and "1,059" in erratum_txt and "2,350,602" in erratum_txt
+    assert "342914800" in erratum_txt and "960231448" in erratum_txt
+    assert "Proposition 2.7(b)" in erratum_txt and "Theorem 1" not in erratum_txt
+    assert "43,086,099" in erratum_txt and "43,086,014" not in erratum_txt
+    assert "[12] \\setminus \\{0\\}" in erratum_txt
+    assert "class-indexed" in erratum_txt and "1,674" in erratum_txt
+    assert "version: 1.0.1" in cff_txt and "date-released: 2026-12-16" in cff_txt
+    assert "10.5281/zenodo.25221839" in cff_txt and "10.5281/zenodo.25221840" in cff_txt
+    assert "1.0.0-expanded-doi-pending" in cff_txt and "0bea9a993589979a2d8fcb80ef0ff3d8a49c5bbd" in cff_txt
+    assert "10.5281/zenodo.25179277" in cff_txt
     cff_first_ref = cff_txt.split("references:", 1)[1].split("- type:", 2)[1]
     assert "doi:" not in cff_first_ref and "odd-carrier-all-strata-assembly" in cff_first_ref
     assert "Apache-2.0" in cff_txt and "CC-BY-4.0" in cff_txt
+    assert zenodo["version"] == "1.0.1" and zenodo["publication_date"] == "2026-12-16"
     assert zenodo["creators"][0]["orcid"] == "0009-0004-6447-2688" and zenodo["license"] == "apache-2.0"
+    assert "Proposition 2.7(b)" in zenodo["notes"] and "Theorem 1" not in zenodo["notes"]
+    assert "0bea9a9" in zenodo["notes"]
     assert any(
-        r["identifier"] == "https://github.com/ycmath/odd-carrier-all-strata-assembly" and r["relation"] == "continues"
+        r["identifier"] == "10.5281/zenodo.25221840" and r["relation"] == "isNewVersionOf"
+        for r in zenodo["related_identifiers"]
+    )
+    assert any(
+        r["identifier"] == "10.5281/zenodo.25221839" and r["relation"] == "isVersionOf"
+        for r in zenodo["related_identifiers"]
+    )
+    assert any(
+        r["identifier"] == "https://github.com/ycmath/odd-carrier-all-strata-assembly/tree/0bea9a9"
+        and r["relation"] == "continues"
+        for r in zenodo["related_identifiers"]
+    )
+    assert any(
+        r["identifier"] == "10.5281/zenodo.25179277" and r["relation"] == "references"
         for r in zenodo["related_identifiers"]
     )
     assert any(
         r["identifier"] == "10.5281/zenodo.25179276" and r["relation"] == "references"
         for r in zenodo["related_identifiers"]
     )
+    vendor_toks = tuple(
+        a + b
+        for a, b in (
+            ("as", "tra"),
+            ("clau", "de"),
+            ("open", "ai"),
+            ("anthro", "pic"),
+            ("deep", "seek"),
+            ("gem", "ini"),
+            ("co", "dex"),
+            ("gp", "t-"),
+        )
+    )
+    for fp_chk in (
+        [SRC_DIR / fn for fn in EXPECTED_SRC_FILES]
+        + [VERIF_DIR / "verify_release21_gate.py", VERIF_DIR / "test_release21_gate.py"]
+        + [ROOT / fn for fn in ("README.md", "ERRATUM_v1_0_1.md", "CITATION.cff", ".zenodo.json")]
+    ):
+        low = fp_chk.read_text(encoding="utf-8").lower()
+        for tok in vendor_toks:
+            assert tok not in low, f"Vendor/model token {tok!r} found in {fp_chk.relative_to(ROOT).as_posix()}"
 
     return {
         "src_files_audited": len(EXPECTED_SRC_FILES),
@@ -794,8 +864,8 @@ def verify_data_manifest_and_hygiene() -> dict[str, Any]:
 
 
 @lru_cache(maxsize=1)
-def get_k6_k7_graph_orbits() -> tuple[dict[int, int], dict[int, int]]:
-    """Independently compute S_6 (156) and S_7 (1044) graph orbits via orderly IR generation."""
+def _get_graph_orbits_2_to_7() -> dict[int, dict[int, int]]:
+    """Independently compute S_2..S_7 unlabeled graph orbits via orderly IR generation."""
     res: dict[int, dict[int, int]] = {}
     orbs: dict[int, int] = {0: 1}
     for k in range(2, 8):
@@ -912,11 +982,18 @@ def get_k6_k7_graph_orbits() -> tuple[dict[int, int], dict[int, int]]:
             for m_key, orb_sz in list(nxt.items()):
                 nxt[all_m ^ m_key] = orb_sz
         orbs = nxt
-        if k in (6, 7):
-            res[k] = orbs
+        res[k] = orbs
 
-    assert len(res[6]) == 156 and sum(res[6].values()) == (1 << 15)
-    assert len(res[7]) == 1044 and sum(res[7].values()) == (1 << 21)
+    assert [len(res[v]) for v in range(2, 8)] == [2, 4, 11, 34, 156, 1044]
+    for v in range(2, 8):
+        assert sum(res[v].values()) == (1 << (v * (v - 1) // 2))
+    return res
+
+
+@lru_cache(maxsize=1)
+def get_k6_k7_graph_orbits() -> tuple[dict[int, int], dict[int, int]]:
+    """Return independently computed S_6 (156) and S_7 (1044) graph orbits."""
+    res = _get_graph_orbits_2_to_7()
     return res[6], res[7]
 
 
@@ -1346,13 +1423,37 @@ def _n7_orbit_data() -> list[tuple[int, int, int, int, dict[tuple[int, int], int
     return out_orbs
 
 
-def _d_inact_exact_n7(k: int) -> int:
+def _d_inact_exact_n7_mod(k: int, mod: int) -> int:
+    """Modular exact d_inact(7, k) mod mod (never materializes unreduced a5**(21-r2) = 3^256)."""
+    a2, a3, a4, a5 = (a_block_small(k, m) for m in (2, 3, 4, 5))
+    w2, w3 = (a2 - 1) % mod, (a3 - 1) % mod
+    a3_m, a4_m, a5_m = a3 % mod, a4 % mod, a5 % mod
+    total = 0
+    for mult, r2, b3, surv4_cnt, poly in _n7_orbit_data():
+        s34 = (
+            sum(
+                (cnt % mod) * pow(w3, ca + cb, mod) * pow(a4_m, surv4_cnt - ca, mod)
+                for (ca, cb), cnt in poly.items()
+            )
+            % mod
+        )
+        term = (mult % mod) * pow(w2, r2, mod) % mod
+        term = term * pow(a5_m, 21 - r2, mod) % mod
+        term = term * pow(a3_m, b3, mod) % mod
+        term = term * s34 % mod
+        total = (total + term) % mod
+    return total
+
+
+def _d_inact_n7_div_a5_15(k: int) -> int:
+    """Exact d_inact(7, k) / a_5^{15} with exponent 6 - r2 <= 6 (never constructs a_5^{16})."""
     a2, a3, a4, a5 = (a_block_small(k, m) for m in (2, 3, 4, 5))
     w2, w3 = a2 - 1, a3 - 1
     total = 0
     for mult, r2, b3, surv4_cnt, poly in _n7_orbit_data():
+        assert 0 <= r2 <= 6
         s34 = sum(cnt * (w3 ** (ca + cb)) * (a4 ** (surv4_cnt - ca)) for (ca, cb), cnt in poly.items())
-        total += mult * (w2**r2) * (a5 ** (21 - r2)) * (a3**b3) * s34
+        total += mult * (w2**r2) * (a5 ** (6 - r2)) * (a3**b3) * s34
     return total
 
 
@@ -1386,20 +1487,25 @@ def verify_n4_to_8_baselines() -> dict[str, Any]:
 
     n7_last6: list[str] = []
     for k in range(1, 7):
-        di = _d_inact_exact_n7(k)
-        da = d_act_small(7, k)
-        diff = di - da
+        m_full7 = a_block_small(k, 6) + 14
+        m_16_7 = 16 * m_full7
         mp = m_prime_small(7, k)
-        assert diff % mp != 0 and math.gcd(diff, mp) == 1
-        rem7 = (14 * diff) % (a_block_small(k, 6) + 14)
+        di_16m = _d_inact_exact_n7_mod(k, m_16_7)
+        da_16m = d_act_mod(7, k, m_16_7)
+        diff_m = (di_16m - da_16m) % m_full7
+        assert diff_m % mp != 0 and math.gcd(diff_m, mp) == 1
+        rem7 = (14 * diff_m) % m_full7
         n7_last6.append(f"{rem7 % 10**6:06d}")
-        diffs[(7, k)] = diff
+        diffs[(7, k)] = (di_16m - da_16m) % 16
     assert n7_last6 == ["165918", "062918", "073468", "354003", "047176", "056652"]
 
-    # Also verify (7, 2) 5-adic truncation vs exact _d_inact_exact_n7(2)
+    # Also verify (7, 2) 5-adic truncation via factored d_inact(7, 2) / a_5^{15}
     a72 = [1, 1] + [a_block_small(2, m) for m in range(2, 7)]
-    g72 = (a72[5] ** 15) * (a72[4] ** 20)
-    tilde72 = (_d_inact_exact_n7(2) - d_act_small(7, 2)) // g72
+    da72_div = (a72[2] ** 6) * (a72[3] ** 15) * (a72[4] ** 20)
+    a4_20 = a72[4] ** 20
+    diff72_div = _d_inact_n7_div_a5_15(2) - da72_div
+    assert diff72_div % a4_20 == 0
+    tilde72 = diff72_div // a4_20
     u_tight72 = (a72[5] ** 6) * (a72[4] ** 15) + (1 << 56) * (a72[5] ** 6) * (a72[4] ** 14) * a72[3]
     assert 0 < tilde72 <= u_tight72
 
@@ -1423,7 +1529,7 @@ def verify_n4_to_8_baselines() -> dict[str, Any]:
             * pow(a[4], no, m_16)
             for (r2, e3a, e3w, e5a, nb, no), coeff in c8_terms.items()
         ) % m_16
-        da_16m = d_act_small(8, k) % m_16
+        da_16m = d_act_mod(8, k, m_16)
         diff_m = (di_16m - da_16m) % m_full
         assert diff_m % mp8 != 0 and math.gcd(diff_m, mp8) == 1
         rem16 = (16 * diff_m) % m_full
@@ -2314,11 +2420,733 @@ def _burnside_edge_orbits_range(nv: int, m_min: int, m_max: int) -> tuple[int, d
     return sum(by_m.values()), by_m
 
 
+def _bip_dp_2var_k7(u_disj: list[int], r_all_mask: int, max_bx: int | None = None) -> list[tuple[tuple[int, int], int]]:
+    """Pure-stdlib exact bipartite evaluator for K_7 erratum cross-checks."""
+    nu = len(u_disj)
+    union_disj = 0
+    for dm in u_disj:
+        union_disj |= dm
+    r_act_mask = r_all_mask & union_disj
+    iso_r = (r_all_mask & ~r_act_mask).bit_count()
+    r_total = r_all_mask.bit_count()
+    if nu == 0 or r_act_mask == 0:
+        return [((uc, iso_r), math.comb(nu, uc)) for uc in range(nu + 1)]
+    na_act = r_act_mask.bit_count()
+    if max_bx is not None and max_bx < na_act and nu > 15:
+        u_act = [dm & r_act_mask for dm in u_disj if (dm & r_act_mask) != 0]
+        iso_u = nu - len(u_act)
+        na = len(u_act)
+        out_m: dict[tuple[int, int], int] = defaultdict(int)
+
+        def dfs_b(pos: int, uc: int, killed: int) -> None:
+            if pos == na:
+                out_m[(uc, r_total - killed.bit_count())] += 1
+                return
+            dfs_b(pos + 1, uc, killed)
+            nk = killed | u_act[pos]
+            if nk.bit_count() <= max_bx:
+                dfs_b(pos + 1, uc + 1, nk)
+
+        dfs_b(0, 0, 0)
+        if iso_u:
+            full_m: dict[tuple[int, int], int] = defaultdict(int)
+            for (uc, ha), mult in out_m.items():
+                for iu in range(iso_u + 1):
+                    full_m[(uc + iu, ha)] += mult * math.comb(iso_u, iu)
+            return sorted(full_m.items())
+        return sorted(out_m.items())
+    if nu <= 15 and (max_bx is not None or nu <= na_act):
+        kdp = [0] * (1 << nu)
+        for i, dm in enumerate(u_disj):
+            bit = 1 << i
+            dma = dm & r_act_mask
+            for m in range(bit):
+                kdp[bit | m] = kdp[m] | dma
+        mp: dict[tuple[int, int], int] = defaultdict(int)
+        for m in range(1 << nu):
+            bx = kdp[m].bit_count()
+            if max_bx is not None and bx > max_bx:
+                continue
+            mp[(m.bit_count(), iso_r + na_act - bx)] += 1
+        return sorted(mp.items())
+    assert na_act <= 16 and (max_bx is None or max_bx >= na_act)
+    r_bits = [b for b in range(r_act_mask.bit_length()) if (r_act_mask >> b) & 1]
+    hit_u = [sum(1 << i for i, dm in enumerate(u_disj) if (dm >> b) & 1) for b in r_bits]
+    kdp = [0] * (1 << na_act)
+    for i, hu in enumerate(hit_u):
+        bit = 1 << i
+        for m in range(bit):
+            kdp[bit | m] = kdp[m] | hu
+    by_rsz_fu: dict[tuple[int, int], int] = defaultdict(int)
+    for m in range(1 << na_act):
+        by_rsz_fu[(m.bit_count(), nu - kdp[m].bit_count())] += 1
+    out_dual: dict[tuple[int, int], int] = defaultdict(int)
+    for (rsz, fu), cnt in by_rsz_fu.items():
+        for uc in range(fu + 1):
+            wu = cnt * math.comb(fu, uc)
+            for ha_act in range(rsz + 1):
+                sign = -1 if ((rsz - ha_act) & 1) else 1
+                out_dual[(uc, iso_r + ha_act)] += sign * wu * math.comb(rsz, ha_act)
+    return sorted((k, v) for k, v in out_dual.items() if v != 0)
+
+
+def _compute_k7_shared_poly_check(
+    inverted: bool = False,
+    s_vals: tuple[int, ...] = tuple(range(8)),
+    include_y7: bool = True,
+    max_e8: int | None = None,
+) -> tuple[dict[tuple[int, ...], int], int]:
+    """Independent Python evaluator for repaired (a_mask) vs v1.0.0 inverted (v_mask) K_7 polynomial."""
+    orbs_2_7 = _get_graph_orbits_2_to_7()
+    out_map: dict[tuple[int, ...], int] = {}
+    subcases = 0
+    if include_y7:
+        if max_e8 is None or 34 <= max_e8:
+            out_map[(130, 1, 302, 0, 0, 0, 28, 34)] = 1
+        subcases += 1
+    k3 = [sum(1 << x for x in c) for c in itertools.combinations(range(7), 3)]
+    k4 = [sum(1 << x for x in c) for c in itertools.combinations(range(7), 4)]
+    k3_of_k4 = [sum(1 << i for i, c3 in enumerate(k3) if (c3 & c4) == c3) for c4 in k4]
+    all_k3 = (1 << 35) - 1
+    full7 = 127
+    for s in s_vals:
+        v = 7 - s
+        y6_mult = math.comb(7, s)
+        v_mask = (1 << v) - 1
+        a_mask = full7 ^ v_mask
+        base_d3 = base_d4 = 0
+        for i, c3 in enumerate(k3):
+            if ((c3 & v_mask) != c3) if inverted else ((c3 & a_mask) != a_mask):
+                base_d3 |= 1 << i
+        for i, c4 in enumerate(k4):
+            if ((c4 & v_mask) != c4) if inverted else ((c4 & a_mask) != a_mask):
+                base_d4 |= 1 << i
+        z_orbits: list[tuple[list[int], int]] = []
+        if inverted:
+            if v == 7:
+                edges7 = [(1 << i) | (1 << j) for j in range(1, 7) for i in range(j)]
+                for gm, om in orbs_2_7[7].items():
+                    z_orbits.append(([full7 ^ edges7[ei] for ei in range(21) if (gm >> ei) & 1], om))
+            elif v == 6:
+                for sz in range(7):
+                    z_orbits.append(([63 ^ (1 << x) for x in range(sz)], math.comb(6, sz)))
+            elif v == 5:
+                z_orbits.append(([], 1))
+                z_orbits.append(([31], 1))
+            else:
+                z_orbits.append(([], 1))
+        else:
+            if v <= 1:
+                z_orbits.append(([], 1))
+            else:
+                edges_v = [(1 << i) | (1 << j) for j in range(1, v) for i in range(j)]
+                for gm, om in orbs_2_7[v].items():
+                    z_orbits.append(([full7 ^ edges_v[ei] for ei in range(len(edges_v)) if (gm >> ei) & 1], om))
+        for z_vec, z_mult in z_orbits:
+            subcases += 1
+            d3_m, d4_m = base_d3, base_d4
+            for c5 in z_vec:
+                for i, c3 in enumerate(k3):
+                    if (c3 & c5) == c3:
+                        d3_m |= 1 << i
+                for i, c4 in enumerate(k4):
+                    if (c4 & c5) == c4:
+                        d4_m |= 1 << i
+            d3_c = d3_m.bit_count()
+            d4_c = d4_m.bit_count()
+            if max_e8 is not None and d3_c > max_e8:
+                continue
+            max_bx = None if max_e8 is None else (max_e8 - d3_c)
+            rem_k3_mask = all_k3 & ~d3_m
+            rem_k3_cnt = 35 - d3_c
+            u_disj = [c4_k3 & rem_k3_mask for i, c4_k3 in enumerate(k3_of_k4) if not ((d4_m >> i) & 1)]
+            poly = _bip_dp_2var_k7(u_disj, rem_k3_mask, max_bx)
+            mult_base = y6_mult * z_mult
+            e_7 = d4_c - s
+            for (uc, ha), mc in poly:
+                bx = rem_k3_cnt - ha
+                base_e8 = d3_c + bx
+                if max_e8 is not None and base_e8 > max_e8:
+                    continue
+                e_a5 = 330 - d4_c - uc
+                j_min = 0 if max_e8 is None else max(0, base_e8 + ha - max_e8)
+                for j in range(j_min, ha + 1):
+                    key = (130, j, e_a5, s, len(z_vec), uc, e_7, base_e8 + ha - j)
+                    out_map[key] = out_map.get(key, 0) + mult_base * mc * math.comb(ha, j)
+    return out_map, subcases
+
+
+def _eval_k7_monomap_mod(mp: dict[tuple[int, ...], int], a: list[int], mod_p: int) -> int:
+    """Evaluate normalized (n=12, r=3, m=21) K_7 MonoKey map at vector a[2..10] mod mod_p."""
+    w = [0, 0] + [(a[i] - 1) % mod_p for i in range(2, 11)]
+    base = (
+        pow(w[2], 3, mod_p)
+        * pow(w[3], 7, mod_p) % mod_p
+        * pow(a[3], 27, mod_p) % mod_p
+        * pow(a[10], 8, mod_p) % mod_p
+        * pow(a[9], 21, mod_p) % mod_p
+    )
+    acc = 0
+    for (e_a4, e_w4, e_a5, e_w5, z_cnt, e_w7, e_7, e_8), mult in mp.items():
+        term = mult % mod_p
+        term = term * pow(a[4], e_a4, mod_p) % mod_p
+        term = term * pow(w[4], e_w4, mod_p) % mod_p
+        term = term * pow(a[5], e_a5, mod_p) % mod_p
+        term = term * pow(w[5], e_w5, mod_p) % mod_p
+        term = term * pow(a[6], 462 - z_cnt, mod_p) % mod_p
+        term = term * pow(w[6], z_cnt, mod_p) % mod_p
+        term = term * pow(w[7], e_w7, mod_p) % mod_p
+        term = term * pow(a[7], e_7, mod_p) % mod_p
+        term = term * pow(a[8], e_8, mod_p) % mod_p
+        acc = (acc + term) % mod_p
+    return acc * base % mod_p
+
+
+def _ground_set_eval_n12_k7(
+    a_vecs: list[list[int]],
+    mod_p: int,
+    cap_e8: int | None,
+    fixed_s: int | None = None,
+) -> list[int]:
+    """Literal [12] ground-set evaluator for n=12, r=3, H=K_7 (zero clique formulas or a_mask)."""
+    f2 = [(1 << 0) | (1 << i) for i in (1, 2, 3)]
+    f3_in = [(1 << 0) | (1 << 11) | (1 << x) for x in range(4, 11)]
+    fixed = f2 + f3_in
+    sh_sz: dict[int, int] = defaultdict(int)
+    opt: dict[str, list[int]] = defaultdict(list)
+    for mask in range(1 << 12):
+        sz = mask.bit_count()
+        if sz < 2 or sz > 10:
+            continue
+        if mask in fixed or not all((mask & fx) != 0 for fx in fixed):
+            continue
+        if any((mask & fx) == fx for fx in fixed):
+            sh_sz[sz] += 1
+            continue
+        has0 = (mask & 1) != 0
+        if not has0 and sz <= 6:
+            opt[f"outer_{sz}"].append(mask)
+        elif has0 and sz <= 5:
+            opt[f"inner_{sz}"].append(mask)
+        elif not has0 and sz == 7:
+            opt["outer_7"].append(mask)
+        else:
+            opt[f"upper_{sz}"].append(mask)
+    o4, o5, o6, o7 = opt["outer_4"], opt["outer_5"], opt["outer_6"], opt["outer_7"]
+    i4, i5 = opt["inner_4"], opt["inner_5"]
+    up6, up7, up8, up9, up10 = opt["upper_6"], opt["upper_7"], opt["upper_8"], opt["upper_9"], opt["upper_10"]
+    assert (len(o4), len(o5), len(o6), len(o7), len(i4), len(i5)) == (1, 7, 21, 35, 35, 35)
+    assert sh_sz[8] + len(up8) - len(i4) - 330 == 0
+
+    o_all = o4 + o5 + o6
+    o_sz = [x.bit_count() for x in o_all]
+    k_i4 = [sum(1 << j for j, y in enumerate(i4) if (x & y) == 0) for x in o_all]
+    k_i5 = [sum(1 << j for j, y in enumerate(i5) if (x & y) == 0) for x in o_all]
+    k_up6 = [sum(1 << j for j, y in enumerate(up6) if (x & y) == 0) for x in o_all]
+    k_up7 = [sum(1 << j for j, y in enumerate(up7) if (x & y) == 0) for x in o_all]
+    k_up8 = [sum(1 << j for j, y in enumerate(up8) if (x & y) == 0) for x in o_all]
+    sup_o = [sum(1 << j for j, z in enumerate(o_all) if j != i and (z & x) == x) for i, x in enumerate(o_all)]
+    o7_k_i4 = [sum(1 << j for j, y in enumerate(i4) if (x & y) == 0) for x in o7]
+    o7_k_i5 = [sum(1 << j for j, y in enumerate(i5) if (x & y) == 0) for x in o7]
+    assert all(m.bit_count() == 1 for m in o7_k_i5)
+
+    outer_states: dict[tuple[int, ...], int] = defaultdict(int)
+    no = len(o_all)
+    if fixed_s is not None:
+        # Fix Y_7 = empty, Y_6 = o5[:fixed_s] (indices 1..fixed_s in o_all);
+        # iterate exhaustively over all 2^{C(7 - fixed_s, 2)} unforced o6 subsets.
+        assert 1 <= fixed_s <= 5
+        base_frc = base_ki4 = base_ki5 = base_ku6 = base_ku7 = base_ku8 = 0
+        for y_idx in range(1, 1 + fixed_s):
+            base_frc |= sup_o[y_idx]
+            base_ki4 |= k_i4[y_idx]
+            base_ki5 |= k_i5[y_idx]
+            base_ku6 |= k_up6[y_idx]
+            base_ku7 |= k_up7[y_idx]
+            base_ku8 |= k_up8[y_idx]
+        forced_o6 = [j for j in range(8, no) if (base_frc >> j) & 1]
+        free_o6 = [j for j in range(8, no) if not ((base_frc >> j) & 1)]
+        v_rem = 7 - fixed_s
+        n_free = math.comb(v_rem, 2)
+        assert len(free_o6) == n_free and len(forced_o6) == 21 - n_free
+        for sub in range(1 << n_free):
+            ki4, ki5 = base_ki4, base_ki5
+            ku6, ku7, ku8 = base_ku6, base_ku7, base_ku8
+            tmp = sub
+            while tmp:
+                lb = tmp & -tmp
+                j = free_o6[lb.bit_length() - 1]
+                ki4 |= k_i4[j]
+                ki5 |= k_i5[j]
+                ku6 |= k_up6[j]
+                ku7 |= k_up7[j]
+                ku8 |= k_up8[j]
+                tmp ^= lb
+            outer_states[
+                (ki4, ki5, ku6.bit_count(), ku7.bit_count(), ku8.bit_count(), 0, fixed_s, sub.bit_count(), 0, len(forced_o6))
+            ] += 1
+    else:
+        assert cap_e8 is not None
+
+        def dfs_o(
+            pos: int, frc: int, ki4: int, ki5: int, ku6: int, ku7: int, ku8: int,
+            c4: int, c5: int, c6: int, f5: int, f6: int,
+        ) -> None:
+            if pos == no:
+                outer_states[
+                    (ki4, ki5, ku6.bit_count(), ku7.bit_count(), ku8.bit_count(), c4, c5, c6, f5, f6)
+                ] += 1
+                return
+            sz = o_sz[pos]
+            if (frc >> pos) & 1:
+                dfs_o(pos + 1, frc, ki4, ki5, ku6, ku7, ku8, c4, c5, c6, f5 + (sz == 5), f6 + (sz == 6))
+                return
+            dfs_o(pos + 1, frc, ki4, ki5, ku6, ku7, ku8, c4, c5, c6, f5, f6)
+            nki4 = ki4 | k_i4[pos]
+            nku8 = ku8 | k_up8[pos]
+            if nki4.bit_count() - nku8.bit_count() <= cap_e8:
+                dfs_o(
+                    pos + 1, frc | sup_o[pos], nki4, ki5 | k_i5[pos],
+                    ku6 | k_up6[pos], ku7 | k_up7[pos], nku8,
+                    c4 + (sz == 4), c5 + (sz == 5), c6 + (sz == 6), f5, f6,
+                )
+
+        dfs_o(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+    all_i4 = (1 << 35) - 1
+    inner_cache: dict[tuple[int, int, int], list[int]] = {}
+    e3a, e4a, e5a = sh_sz[3], sh_sz[4], sh_sz[5]
+    e6_base = sh_sz[6] + len(up6)
+    e7_base = sh_sz[7] + len(up7) - 462
+    e9 = sh_sz[9] + len(up9) - 165
+    e10 = sh_sz[10] + len(up10) - 55
+    w_vecs = [[0, 0] + [(a[i] - 1) % mod_p for i in range(2, 11)] for a in a_vecs]
+    totals = [0] * len(a_vecs)
+
+    for (ki4, ki5, ku6_c, ku7_c, ku8_c, c4, c5, c6, f5, f6), mult in outer_states.items():
+        ck = (ki4, ki5, ku8_c)
+        if ck not in inner_cache:
+            rem_o7 = [j for j in range(35) if not (ki5 & o7_k_i5[j])]
+            forced_o7 = 35 - len(rem_o7)
+            rem_i4_m = all_i4 & ~ki4
+            rem_i4_cnt = rem_i4_m.bit_count()
+            e8_min = ki4.bit_count() - ku8_c
+            max_bx = None if cap_e8 is None else (cap_e8 - e8_min)
+            o7_masks = [o7_k_i4[j] & rem_i4_m for j in rem_o7]
+            poly_o7 = _bip_dp_2var_k7(o7_masks, rem_i4_m, max_bx)
+            in_vals = []
+            for a, w in zip(a_vecs, w_vecs):
+                acc_i = 0
+                for (uc, ha), mc in poly_o7:
+                    bx = rem_i4_cnt - ha
+                    be8 = e8_min + bx
+                    j_min = 0 if cap_e8 is None else max(0, be8 + ha - cap_e8)
+                    sub_sum = 0
+                    for j in range(j_min, ha + 1):
+                        sub_sum = (sub_sum + math.comb(ha, j) * pow(w[4], j, mod_p) * pow(a[8], be8 + ha - j, mod_p)) % mod_p
+                    term = mc % mod_p * pow(w[7], uc, mod_p) % mod_p * pow(a[5], len(rem_o7) - uc, mod_p) % mod_p * sub_sum % mod_p
+                    acc_i = (acc_i + term) % mod_p
+                in_vals.append(acc_i * pow(a[7], forced_o7, mod_p) % mod_p)
+            inner_cache[ck] = in_vals
+        in_vals = inner_cache[ck]
+        for idx, (a, w) in enumerate(zip(a_vecs, w_vecs)):
+            ow = (
+                mult % mod_p
+                * pow(w[4], c4, mod_p) % mod_p
+                * pow(w[5], c5, mod_p) % mod_p
+                * pow(w[6], c6, mod_p) % mod_p
+                * pow(a[5], f5, mod_p) % mod_p
+                * pow(a[6], e6_base + f6 - ku6_c, mod_p) % mod_p
+                * pow(a[7], e7_base - ku7_c, mod_p) % mod_p
+            )
+            totals[idx] = (totals[idx] + ow * in_vals[idx]) % mod_p
+
+    out_vals = []
+    for idx, (a, w) in enumerate(zip(a_vecs, w_vecs)):
+        pref = (
+            pow(w[2], 3, mod_p)
+            * pow(w[3], 7, mod_p) % mod_p
+            * pow(a[3], e3a, mod_p) % mod_p
+            * pow(a[4], e4a, mod_p) % mod_p
+            * pow(a[5], e5a, mod_p) % mod_p
+            * pow(a[9], e9, mod_p) % mod_p
+            * pow(a[10], e10, mod_p) % mod_p
+        )
+        out_vals.append(totals[idx] * pref % mod_p)
+    return out_vals
+
+
+def verify_v101_k7_erratum_and_clearance() -> dict[str, Any]:
+    """Independently verify the v1.0.1 K_7 erratum fix, non-cancellation proof, and D_{11}(k>=5) clearance."""
+    # 1. Exact s = 0..7 orbit counts (1044, 156, 34, 11, 4, 2, 1, 1) and labelled mass 2,350,602 + 1 on [12]
+    orbs_by_s = [
+        _burnside_edge_orbits_range(7 - s, 0, (7 - s) * (6 - s) // 2)[0] if (7 - s) >= 2 else 1
+        for s in range(8)
+    ]
+    assert orbs_by_s == [1044, 156, 34, 11, 4, 2, 1, 1]
+    assert 1 + sum(orbs_by_s) == 1_254
+
+    f2 = [(1 << 0) | (1 << i) for i in (1, 2, 3)]
+    f3 = [(1 << 0) | (1 << 11) | (1 << x) for x in range(4, 11)]
+    fixed = f2 + f3
+    outer5, outer6, inner4, inner5 = [], [], [], []
+    for mask in range(1 << 12):
+        sz = mask.bit_count()
+        if sz < 2 or sz > 10 or mask in fixed or not all((mask & fx) != 0 for fx in fixed):
+            continue
+        if any((mask & fx) == fx for fx in fixed):
+            continue
+        if (mask & 1) == 0:
+            if sz == 5:
+                outer5.append(mask)
+            elif sz == 6:
+                outer6.append(mask)
+        else:
+            if sz == 4:
+                inner4.append(mask)
+            elif sz == 5:
+                inner5.append(mask)
+    outer5.sort()
+    assert (len(outer5), len(outer6), len(inner4), len(inner5)) == (7, 21, 35, 35)
+    labelled_corr = labelled_inv = 0
+    affected_s: list[int] = []
+    for s in range(8):
+        v = 7 - s
+        y6 = outer5[:s]
+        d3_c = sum(1 for x in inner4 if any((x & y) == 0 for y in y6))
+        d4_c = sum(1 for x in inner5 if any((x & y) == 0 for y in y6))
+        rem_k5 = sum(1 for x in outer6 if not any((x & y) == y for y in y6))
+        assert d3_c == 35 - math.comb(v, 4) and d4_c == 35 - math.comb(v, 3) and rem_k5 == math.comb(v, 2)
+        inv_d3, inv_d4, inv_rem = 35 - math.comb(v, 3), 35 - math.comb(v, 4), math.comb(v, 5)
+        if (d3_c, d4_c, rem_k5) != (inv_d3, inv_d4, inv_rem):
+            affected_s.append(s)
+        labelled_corr += math.comb(7, s) * (1 << rem_k5)
+        labelled_inv += math.comb(7, s) * (1 << inv_rem)
+    assert affected_s == [1, 2, 3, 4, 5]
+    assert labelled_corr == 2_350_602 and labelled_inv == 2_097_741
+
+    # 2. Full [12] ground-set mod (2^61 - 1) agreement of repaired K_7 rule
+    #    (bounded cap=15 across all s=0..7 + unpruned fixed-s for ALL affected s in {1, 2, 3, 4, 5})
+    p61 = (1 << 61) - 1
+    rng = random.Random(20261216)
+    a_vecs = [[0, 1] + [rng.randrange(5, p61 - 5) for _ in range(9)] for _ in range(5)]
+    gs_c15 = _ground_set_eval_n12_k7(a_vecs, p61, cap_e8=15, fixed_s=None)
+    mp_ok_c15, sub_ok = _compute_k7_shared_poly_check(inverted=False, max_e8=15)
+    mp_bad_c15, sub_bad = _compute_k7_shared_poly_check(inverted=True, max_e8=15)
+    assert sub_ok == 1_254 and sub_bad == 1_059
+    eng_ok_c15 = [_eval_k7_monomap_mod(mp_ok_c15, a, p61) for a in a_vecs]
+    eng_bad_c15 = [_eval_k7_monomap_mod(mp_bad_c15, a, p61) for a in a_vecs]
+    assert gs_c15 == eng_ok_c15, "Repaired K_7 rule disagreed with literal [12] ground set at cap=15"
+    assert gs_c15 != eng_bad_c15, "Inverted v1.0.0 K_7 rule unexpectedly matched literal [12] ground set"
+
+    for s_val in (1, 2, 3, 4, 5):
+        gs_s_unpruned = _ground_set_eval_n12_k7(a_vecs, p61, cap_e8=None, fixed_s=s_val)
+        mp_ok_s, sub_ok_s = _compute_k7_shared_poly_check(
+            inverted=False, s_vals=(s_val,), include_y7=False, max_e8=None
+        )
+        mp_bad_s, _ = _compute_k7_shared_poly_check(
+            inverted=True, s_vals=(s_val,), include_y7=False, max_e8=None
+        )
+        assert sub_ok_s == orbs_by_s[s_val]
+        inv_cs = pow(math.comb(7, s_val), -1, p61)
+        eng_ok_s = [(_eval_k7_monomap_mod(mp_ok_s, a, p61) * inv_cs) % p61 for a in a_vecs]
+        eng_bad_s = [(_eval_k7_monomap_mod(mp_bad_s, a, p61) * inv_cs) % p61 for a in a_vecs]
+        assert gs_s_unpruned == eng_ok_s, f"Repaired unpruned s={s_val} K_7 polynomial disagreed with literal [12]"
+        assert gs_s_unpruned != eng_bad_s, f"Inverted v1.0.0 unpruned s={s_val} K_7 unexpectedly matched literal [12]"
+
+    # 3. Exact non-cancellation at p in {3, 11, 13} and vanishing at p in {5, 7} across ALL differing monomials
+    mp67_ok, _ = _compute_k7_shared_poly_check(inverted=False, s_vals=(6, 7), include_y7=True)
+    mp67_bad, _ = _compute_k7_shared_poly_check(inverted=True, s_vals=(6, 7), include_y7=True)
+    assert mp67_ok == mp67_bad
+    mp15_ok, sub15_ok = _compute_k7_shared_poly_check(inverted=False, s_vals=(1, 2, 3, 4, 5), include_y7=False)
+    mp15_bad, sub15_bad = _compute_k7_shared_poly_check(inverted=True, s_vals=(1, 2, 3, 4, 5), include_y7=False)
+    assert sub15_ok == 207 and sub15_bad == 12
+    diff_mp = {k: mp15_ok.get(k, 0) - mp15_bad.get(k, 0) for k in set(mp15_ok) | set(mp15_bad)}
+    diff_mp = {k: v for k, v in diff_mp.items() if v != 0}
+    lead_key = (130, 20, 310, 1, 0, 0, 19, 15)
+    assert len(diff_mp) == 922 and diff_mp[lead_key] == -7
+
+    vp_tbl = {m: a_block_prime_powers(11, m) for m in range(2, 12)}
+    t_star = {3: 47_000_000, 5: 2_229_000, 7: 13_504_000, 11: 13_450_000, 13: 3_409_000}
+    t_prime = {3: 46_998_000, 5: 2_228_500, 7: 13_503_000, 11: 13_449_000, 13: 3_408_500}
+    vw: dict[int, dict[int, int]] = {}
+    for m in range(2, 9):
+        vw[m] = {}
+        for p_v in (3, 5, 7, 11, 13):
+            if vp_tbl[m].get(p_v, 0) > 0:
+                vw[m][p_v] = 0
+            else:
+                mod_p4 = p_v**4
+                w_m = (a_block_mod(11, m, mod_p4) - 1) % mod_p4
+                assert w_m != 0
+                vw[m][p_v] = vp(w_m, p_v)
+    assert vw[2][11] == 1 and all(
+        vw[m][p_v] == 0 for m in range(2, 9) for p_v in (3, 5, 7, 11, 13) if not (m == 2 and p_v == 11)
+    )
+    min_vps: dict[tuple[int, int], int] = {}
+    for m_cls, h_m in ((21, 8), (22, 56)):
+        outer_mult = h_m * 12 * math.comb(11, 3)
+        for p_v in (3, 5, 7, 11, 13):
+            base_vp = (
+                3 * vw[2][p_v]
+                + (28 - m_cls) * vw[3][p_v]
+                + 27 * vp_tbl[3].get(p_v, 0)
+                + 8 * vp_tbl[10].get(p_v, 0)
+                + m_cls * vp_tbl[9].get(p_v, 0)
+            )
+            best_vp = 10**18
+            best_keys: list[tuple[int, ...]] = []
+            for mk, dc in diff_mp.items():
+                ea4, ew4, ea5, ew5, zc, ew7, e7, e8 = mk
+                tvp = (
+                    base_vp
+                    + vp(abs(outer_mult * dc), p_v)
+                    + ea4 * vp_tbl[4].get(p_v, 0)
+                    + ew4 * vw[4][p_v]
+                    + ea5 * vp_tbl[5].get(p_v, 0)
+                    + ew5 * vw[5][p_v]
+                    + (462 - zc) * vp_tbl[6].get(p_v, 0)
+                    + zc * vw[6][p_v]
+                    + ew7 * vw[7][p_v]
+                    + e7 * vp_tbl[7].get(p_v, 0)
+                    + e8 * vp_tbl[8].get(p_v, 0)
+                )
+                if tvp < best_vp:
+                    best_vp = tvp
+                    best_keys = [mk]
+                elif tvp == best_vp:
+                    best_keys.append(mk)
+            assert best_keys == [lead_key], f"Non-unique leader at (3,{m_cls}) p={p_v}"
+            min_vps[(m_cls, p_v)] = best_vp
+    assert (min_vps[(21, 3)], min_vps[(21, 11)], min_vps[(21, 13)]) == (46_991_677, 13_372_750, 3_383_604)
+    assert (min_vps[(22, 3)], min_vps[(22, 11)], min_vps[(22, 13)]) == (47_491_061, 13_483_966, 3_404_772)
+    for p_aff in (3, 11, 13):
+        assert min_vps[(21, p_aff)] < t_prime[p_aff] < t_star[p_aff]
+    assert min_vps[(22, 13)] < t_prime[13] < t_star[13]
+    for m_cls in (21, 22):
+        for p_inv in (5, 7):
+            assert min_vps[(m_cls, p_inv)] >= t_star[p_inv]
+
+    # 4. Source-level containment audit: n12_k11_ntt.rs repaired, prove_n12_k11.py tightened,
+    #    and BOTH n = 11 implementations (prove_n11_k5.py & attack_k13_32_and_n11.py) cleared
+    n12_rs = (SRC_DIR / "n12_k11_ntt.rs").read_text(encoding="utf-8")
+    assert "v_mask" not in n12_rs, "Residual inverted v_mask found in src/n12_k11_ntt.rs"
+    assert "(c3 & a_mask) != a_mask" in n12_rs and "(c4 & a_mask) != a_mask" in n12_rs
+    assert "*cache_stats == 1_254" in n12_rs and "labelled_mass_case2 == 2_350_602" in n12_rs
+    assert "(10 - r)" not in n12_rs and "comb_u64(11 - r, 2) as usize" in n12_rs
+
+    n12_py = (SRC_DIR / "prove_n12_k11.py").read_text(encoding="utf-8")
+    assert 'orb_data["k7_subcases"] == 1_254' in n12_py
+    assert 'orb_data["k7_subcases"] <= 1_254' not in n12_py
+    assert "k7_labelled_mass_case2 == 2_350_602" in n12_py
+    assert "- 15_000" not in n12_py
+    assert "def a_block_small(k: int, m: int) -> int:" in n12_py
+    assert "assert 0 <= m <= 8" in n12_py
+    assert '"--out"' in n12_py and '"rust_source_sha256"' in n12_py and '"erratum_v1_0_1"' in n12_py
+    assert "Proposition 2.7(b)" in n12_py and "Theorem 1" not in n12_py
+
+    n11_py = (SRC_DIR / "prove_n11_k5.py").read_text(encoding="utf-8")
+    self_neg_pat = re.compile(r"\(\s*([A-Za-z0-9_]+)\s*&\s*([A-Za-z0-9_]+)\s*\)\s*!=\s*([A-Za-z0-9_]+)")
+    n11_inv_hits = [
+        line.strip()
+        for line in n11_py.splitlines()
+        for m in self_neg_pat.finditer(line)
+        if m.group(1) == m.group(3)
+    ]
+    assert n11_inv_hits == [], f"Unexpected self-negated mask check in src/prove_n11_k5.py: {n11_inv_hits}"
+    for marker in (
+        "orbs8_le13 = generate_graph_orbits(8, max_edges=13)",
+        "if r2 == 2 and b3_tot < 15:",
+        "8 * v[9][p] + 14 * v[8][p] >= ep",
+        "8 * v9 + 14 * v8 >= e_ev",
+        "cov1 = 6",
+        "(x & v6)",
+    ):
+        assert marker in n11_py, f"Missing D_{{11}}(k>=5) clearance marker in src/prove_n11_k5.py: {marker}"
+
+    n11_k6_path = SRC_DIR / "attack_k13_32_and_n11.py"
+    n11_k6_py = n11_k6_path.read_text(encoding="utf-8")
+    n11_k6_tree = ast.parse(n11_k6_py, filename=str(n11_k6_path))
+    prof_fn = next(
+        (n for n in ast.walk(n11_k6_tree) if isinstance(n, ast.FunctionDef) and n.name == "build_n11_r2_ge2_profile"),
+        None,
+    )
+    assert prof_fn is not None and prof_fn.end_lineno is not None
+    prof_src_lines = n11_k6_py.splitlines()[prof_fn.lineno - 1 : prof_fn.end_lineno]
+    prof_src = "\n".join(prof_src_lines)
+    n11_k6_inv_hits = [
+        line.strip()
+        for line in prof_src_lines
+        for m in self_neg_pat.finditer(line)
+        if m.group(1) == m.group(3)
+    ]
+    assert n11_k6_inv_hits == [], (
+        f"Unexpected self-negated mask check in build_n11_r2_ge2_profile: {n11_k6_inv_hits}"
+    )
+    for marker in (
+        "orbs8_le13 = generate_graph_orbits(8, max_edges=13)",
+        "if r2 == 2 and b3_tot < 15:",
+        "cov1 = 6",
+        "(x & v6)",
+    ):
+        assert marker in prof_src, f"Missing D_{{11}}(k>=6) clearance marker in build_n11_r2_ge2_profile: {marker}"
+    assert "8 * v9 + 14 * v8 >= e_ev" in n11_k6_py
+
+    return {
+        "k7_orbits_by_s": orbs_by_s,
+        "k7_subcases": 1_254,
+        "k7_labelled_mass": [labelled_corr, 1],
+        "affected_s_range": affected_s,
+        "ground_set_k7_mod_p61_match": True,
+        "ground_set_s1_to_5_unpruned_match": True,
+        "differing_monomials": len(diff_mp),
+        "noncancellation_affected_primes": [3, 11, 13],
+        "noncancellation_invariant_primes": [5, 7],
+        "n11_k5_containment_clearance": True,
+        "n11_both_impls_containment_clearance": True,
+    }
+
+
+def _verify_n12_gate3_summary(
+    sm: dict[str, Any],
+    exp_dict: dict[int, int],
+    t_bits_lo: int,
+    q_max_bits: int,
+    s_small_upper_bits: int,
+) -> tuple[int, int, int, int]:
+    """Strictly verify one Gate 3 dual-modulus summary (exact 5 channels, tight widths, 1024-bit k_T binding)."""
+    ck_mods = (1_000_000_007, (1 << 61) - 1, 998_244_353)
+    ck_keys = ("mod_1e9p7", "mod_2p61m1", "mod_998")
+    scale = 1 << 1024
+    guard = 1 << 24
+
+    expected_primes = [3, 5, 7, 11, 13]
+    assert sorted(exp_dict) == expected_primes
+    channels = sm["channels"]
+    assert [ch["p"] for ch in channels] == expected_primes, (
+        f"Expected exact 5 prime channels {expected_primes}, got {[ch['p'] for ch in channels]}"
+    )
+
+    for ch in channels:
+        p_c, e_c = ch["p"], ch["e"]
+        assert e_c == exp_dict[p_c]
+        if p_c in (11, 13):
+            assert ch["e_s_red_ck"] == [0, 0, 0]
+        wraps, ks = [], []
+        for idx_m, m_ck in enumerate(ck_mods):
+            inv_pe = pow(pow(p_c, e_c, m_ck), -1, m_ck)
+            dr = ((ch["s_big_ck"][idx_m] - ch["e_s_red_ck"][idx_m] - ch["r_ck"][idx_m]) * inv_pe) % m_ck
+            dq = ((64 * ch["q0_trunc_ck"][idx_m] - ch["r_ck"][idx_m]) * inv_pe) % m_ck
+            wraps.append(dr if dr == 0 else dr - m_ck)
+            ks.append(dq)
+        assert len(set(wraps)) == 1 and wraps[0] in (0, -1)
+        assert len(set(ks)) == 1 and 0 <= ks[0] < 64
+
+    kt_list = []
+    for m_ck, kf in zip(ck_mods, ck_keys):
+        t_ck = 1
+        for p_c, e_c in exp_dict.items():
+            t_ck = (t_ck * pow(p_c, e_c, m_ck)) % m_ck
+        kt_list.append(((64 * sm["q0_trunc_" + kf] - sm["r_" + kf]) * pow(t_ck, -1, m_ck)) % m_ck)
+    assert len(set(kt_list)) == 1 and 0 <= kt_list[0] < 64
+    k_t = kt_list[0]
+
+    lo_r, hi_r = int(sm["frac_r_lo_hex"], 16), int(sm["frac_r_hi_hex"], 16)
+    lo_q, hi_q = int(sm["frac_q0_lo_hex"], 16), int(sm["frac_q0_hi_hex"], 16)
+    assert guard < lo_r <= hi_r < scale - guard and 0 < lo_q <= hi_q < scale
+    # 5 prime channels => exact CRT floor-bracket width is <= 5 grid units (reject wide/forged brackets)
+    assert 0 <= hi_r - lo_r <= 5, f"frac_r bracket width {hi_r - lo_r} exceeds 5 grid units"
+    assert 0 <= hi_q - lo_q <= 5, f"frac_q0 bracket width {hi_q - lo_q} exceeds 5 grid units"
+    # Bind 1024-bit endpoints directly to exact algebraic identity 64 * frac(q0/T) = k_T + frac(R/T)
+    assert 64 * lo_q <= k_t * scale + hi_r and k_t * scale + lo_r <= 64 * hi_q, (
+        "1024-bit frac_r / frac_q0 endpoints inconsistent with 64 * q0_trunc = k_T * T + R_trunc"
+    )
+
+    excl = sm["exclusion"]
+    assert excl["r_outside_2_neg1000_nbhd_mod_1"] is True
+    assert excl["frac_r_lo_top64_hex"] == f"{lo_r >> (1024 - 64):016x}"
+    assert excl["frac_q0_lo_top64_hex"] == f"{lo_q >> (1024 - 64):016x}"
+    assert excl["frac_r_lo_bits_above_neg1000"] == lo_r.bit_length() - 1 - 24
+    assert excl["frac_r_hi_bits_below_one_minus_neg1000"] == (scale - 1 - hi_r).bit_length() - 1 - 24
+
+    # Proposition 2.7(b) signed-sum tail guard: 64*q_max + 8*|S_small| < 2^{-1000}*T,
+    # implied strictly (odd T) by <= 2^{-1001}*T per term (integer margins >= 1,001 bits).
+    tq_margin = t_bits_lo - (q_max_bits + 6)
+    tt_margin = t_bits_lo - s_small_upper_bits
+    assert tq_margin >= 1_001 and tt_margin >= 1_001
+    assert tq_margin == excl["true_q_margin_bits"]
+    assert tt_margin == excl["true_tail_margin_bits"]
+    q0_bits_lo = t_bits_lo - 1024 + (lo_q.bit_length() - 1)
+    assert q0_bits_lo == excl["q0_trunc_bits_lower"]
+    margin = q0_bits_lo - q_max_bits
+    assert margin == excl["q0_trunc_margin_over_q_max_loose_bits"] > 600_000
+    return margin, tq_margin, tt_margin, k_t
+
+
+def _verify_n12_gate3_negative_mutations(
+    sm_orig: dict[str, Any],
+    exp_dict: dict[int, int],
+    t_bits_lo: int,
+    q_max_bits: int,
+    s_small_upper_bits: int,
+) -> int:
+    """Verify Gate 3 assertions reject channel deletion and wide/shifted/inconsistent fraction brackets."""
+    muts: list[tuple[str, dict[str, Any]]] = []
+
+    # 1. Delete p = 13 channel
+    m1 = copy.deepcopy(sm_orig)
+    m1["channels"] = [ch for ch in m1["channels"] if ch["p"] != 13]
+    muts.append(("delete_p13_channel", m1))
+
+    # 2. Replace T_* fraction bracket by one near 1/2 with width 123,456 grid units
+    m2 = copy.deepcopy(sm_orig)
+    half_lo = (1 << 1023) - 61_728
+    half_hi = half_lo + 123_456
+    m2["frac_r_lo_hex"] = f"{half_lo:x}"
+    m2["frac_r_hi_hex"] = f"{half_hi:x}"
+    muts.append(("wide_half_bracket_123456", m2))
+
+    # 3. Replace T_* fraction bracket by a tight width-5 bracket near 1/2 (breaks 64*frac_q0 - k_T)
+    m3 = copy.deepcopy(sm_orig)
+    m3["frac_r_lo_hex"] = f"{1 << 1023:x}"
+    m3["frac_r_hi_hex"] = f"{(1 << 1023) + 5:x}"
+    muts.append(("tight_half_bracket_kT_mismatch", m3))
+
+    # 4. Mutate frac_r_lo_top64_hex independently
+    m4 = copy.deepcopy(sm_orig)
+    m4["exclusion"]["frac_r_lo_top64_hex"] = "8000000000000000"
+    muts.append(("top64_hex_mismatch", m4))
+
+    for name, mutated in muts:
+        rejected = False
+        try:
+            _verify_n12_gate3_summary(mutated, exp_dict, t_bits_lo, q_max_bits, s_small_upper_bits)
+        except AssertionError:
+            rejected = True
+        assert rejected, f"Gate 3 negative mutation {name!r} was unexpectedly accepted"
+    return len(muts)
+
+
 def verify_n12_k11_and_ntt_rust() -> dict[str, Any]:
-    """Verify D_{12}(k>=11) proof, dual-modulus T_*/T_*' consistency, and live %TEMP%\\n12_k11_ntt.exe."""
+    """Verify v1.0.1 D_{12}(k>=11) proof, dual-modulus T_*/T_*' consistency, and live %TEMP%\\n12_k11_ntt.exe."""
+    erratum_res = verify_v101_k7_erratum_and_clearance()
     data = strict_json_loads(DATA_DIR / "results_n12_k11.json")
     assert data["proven"] is True and data["homonym_firewall_aligned"] is True
     assert data["non_materialization_compliant"] is True
+    assert data.get("version") == "1.0.1"
+    rust_sha = hashlib.sha256((SRC_DIR / "n12_k11_ntt.rs").read_bytes()).hexdigest()
+    assert data["rust_source_sha256"] == rust_sha
+    err = data["erratum_v1_0_1"]
+    assert err["v1_0_0_buggy_k7_subcases"] == 1_059 and err["v1_0_1_exact_k7_subcases"] == 1_254
+    assert err["v1_0_1_k7_orbits_by_s"] == [1044, 156, 34, 11, 4, 2, 1, 1]
+    assert err["v1_0_1_exact_labelled_mass"] == [2_350_602, 1]
+    assert err["affected_channels_noncancelling"] == [3, 11, 13]
+    assert err["invariant_channels_bit_for_bit"] == [5, 7]
+    assert err["other_release21_theorems_affected"] is False
+    assert "recertification_source_engine_sha256" not in err
+    raw_n12_txt = (DATA_DIR / "results_n12_k11.json").read_text(encoding="utf-8")
+    assert "multi-k" not in raw_n12_txt and "k = 7..11" not in raw_n12_txt
+    assert "timings_note" not in data["gate3_dual_modulus_proof"]
 
     exe_path = _ensure_temp_rust_binary(
         "n12_k11_ntt.rs",
@@ -2337,6 +3165,11 @@ def verify_n12_k11_and_ntt_rust() -> dict[str, Any]:
     assert r1_tot + r2_tot + r3_tot == 32_627
     g1a = data["gate1a_combinatorics_and_bounds"]
     assert g1a["total_orbits"] == 32_627 and g1a["total_cand_tuples"] == 71_881 and g1a["surv_cand_tuples"] == 58_270
+    assert g1a["k7_subcases"] == 1_254 and g1a["k7_subcases"] != 1_059
+    assert g1a["k7_orbits_by_s"] == [1044, 156, 34, 11, 4, 2, 1, 1]
+    assert g1a["k7_labelled_mass"] == [2_350_602, 1]
+    assert data["gate2b_rust_orbits_check"]["k7_subcases"] == 1_254
+    assert data["gate2b_rust_orbits_check"]["measured_nonzero_e87z"] == 1_674
 
     t_star = {int(p): int(e) for p, e in data["t_star_exponents"].items()}
     t_prime = {int(p): int(e) for p, e in data["t_prime_exponents"].items()}
@@ -2349,6 +3182,8 @@ def verify_n12_k11_and_ntt_rust() -> dict[str, Any]:
     assert g1a["max_big_e_rem_bits"] < floor_log2_a_block_lb(11, 10, D_LOG_ALT)
 
     big_classes = [(1, m) for m in range(4, 7)] + [(2, m) for m in range(12, 15)] + [(3, m) for m in range(19, 23)]
+    red_set = set([(7, m) for m in range(6)] + [(8, m) for m in range(4)] + [(9, m) for m in range(2)] + [(10, 0), (11, 0)])
+    big_set = set(big_classes)
     tot_cand = surv_cand = 0
     for r_v, m_v in big_classes:
         t_v = 11 - r_v
@@ -2374,79 +3209,108 @@ def verify_n12_k11_and_ntt_rust() -> dict[str, Any]:
     assert tot_cand == 71_881 and surv_cand == 58_270
     assert data["gate1b_n8_and_n12_checks"]["n8_k7_rem_16diff_last12"] == "356284777427"
 
-    k3_211 = min(math.comb(9, 3), kk_clique_upper(11, 3))
-    k4_211 = min(math.comb(9, 4), kk_clique_upper(11, 4))
-    k5_211 = min(math.comb(9, 5), kk_clique_upper(11, 5))
-    pe_2_11: dict[int, int] = {}
-    for src_pe, mult_pe in (
-        (vp_tbl[10], 9),
-        (vp_tbl[9], 11),
-        (vp_tbl[2], 2),
-        (vp_tbl[3], 44),
-        (vp_tbl[8], k3_211),
-        (vp_tbl[4], 165 - k3_211),
-        (vp_tbl[7], k4_211),
-        (vp_tbl[5], 330 - k4_211),
-        (vp_tbl[6], 462),
-    ):
-        for p_k, e_k in src_pe.items():
-            pe_2_11[p_k] = pe_2_11.get(p_k, 0) + mult_pe * e_k
-    _, hi_2_11 = pe_log2_bounds(pe_2_11, D_LOG_PRIMARY)
-    c_b_211 = 12 * math.comb(11, 2) * math.comb(36, 11)
-    max_b211 = (
-        (hi_2_11 + D_LOG_PRIMARY - 1) // D_LOG_PRIMARY
-        + c_b_211.bit_length()
-        + k3_211
-        + k4_211
-        + k5_211
-        + math.comb(9, 6)
-        + 2
-    )
-    assert g1a["max_small_class"] == [2, 11]
-    assert max_b211 == g1a["max_small_b_upper_bits"]
-    assert max_b211 + 11 == g1a["s_small_upper_bits"]
+    # Explicit BIG-complement tail maximization across all 176 (r, m) star classes (no bit-length proxy!)
+    def min_vp_rm(r_v: int, m_v: int, p_v: int) -> int:
+        t_v = 11 - r_v
+        mr = t_v * (t_v - 1) // 2
+        k3 = min(math.comb(t_v, 3), kk_clique_upper(m_v, 3))
+        k4 = min(math.comb(t_v, 4), kk_clique_upper(m_v, 4))
+        k5 = min(math.comb(t_v, 5), kk_clique_upper(m_v, 5))
+        return (
+            t_v * vp_tbl[10].get(p_v, 0)
+            + m_v * vp_tbl[9].get(p_v, 0)
+            + (55 - mr) * vp_tbl[3].get(p_v, 0)
+            + (165 - k3) * vp_tbl[4].get(p_v, 0)
+            + (330 - k4) * vp_tbl[5].get(p_v, 0)
+            + (462 - k5) * vp_tbl[6].get(p_v, 0)
+        )
+
+    def class_ub_bits(r_v: int, m_v: int) -> int:
+        t_v = 11 - r_v
+        mr = t_v * (t_v - 1) // 2
+        g_v = mr - m_v
+        k3 = min(math.comb(t_v, 3), kk_clique_upper(m_v, 3))
+        k4 = min(math.comb(t_v, 4), kk_clique_upper(m_v, 4))
+        k5 = min(math.comb(t_v, 5), kk_clique_upper(m_v, 5))
+        pe_c: dict[int, int] = {}
+        for src_pe, mult_pe in (
+            (vp_tbl[10], t_v),
+            (vp_tbl[9], m_v),
+            (vp_tbl[2], r_v),
+            (vp_tbl[3], g_v + 55 - mr),
+            (vp_tbl[8], k3),
+            (vp_tbl[4], 165 - k3),
+            (vp_tbl[7], k4),
+            (vp_tbl[5], 330 - k4),
+            (vp_tbl[6], 462),
+        ):
+            for p_k, e_k in src_pe.items():
+                pe_c[p_k] = pe_c.get(p_k, 0) + mult_pe * e_k
+        _, hi_c = pe_log2_bounds(pe_c, D_LOG_PRIMARY)
+        c_b = 12 * math.comb(11, r_v) * math.comb(mr, m_v)
+        return (hi_c + D_LOG_PRIMARY - 1) // D_LOG_PRIMARY + c_b.bit_length() + k3 + k4 + k5 + math.comb(t_v, 6) + 2
+
+    full_div_cnt = 0
+    small_ubs: list[tuple[int, int, int]] = []
+    for r_v in range(1, 12):
+        t_v = 11 - r_v
+        mr = t_v * (t_v - 1) // 2
+        for m_v in range(mr + 1):
+            if (r_v, m_v) not in red_set:
+                assert all(pe_e[p_v] + min_vp_rm(r_v, m_v, p_v) >= ep for p_v, ep in t_star.items())
+            div_t = all(min_vp_rm(r_v, m_v, p_v) >= ep for p_v, ep in t_star.items())
+            if (r_v, m_v) in big_set:
+                assert not div_t
+            elif div_t:
+                full_div_cnt += 1
+            else:
+                small_ubs.append((r_v, m_v, class_ub_bits(r_v, m_v)))
+    assert full_div_cnt == g1a["full_div_classes"] == 67
+    assert len(small_ubs) == g1a["non_div_small_count"] == 99
+    max_r, max_m, max_b211 = max(small_ubs, key=lambda x: x[2])
+    assert [max_r, max_m] == g1a["max_small_class"] == [2, 11]
+    assert max_b211 == g1a["max_small_b_upper_bits"] == 176_700_253
+    assert max_b211 + 11 == g1a["s_small_upper_bits"] == 176_700_264
 
     g3 = data["gate3_dual_modulus_proof"]
     assert g3["dual_modulus_channel_consistency"] is True
-    ck_mods = (1_000_000_007, (1 << 61) - 1, 998_244_353)
-    ck_keys = ("mod_1e9p7", "mod_2p61m1", "mod_998")
-    scale = 1 << 1024
-    guard = 1 << 24
+    assert g3["T_star_summary"]["r_mod_1e9p7"] == 355_472_420
+    assert g3["T_star_summary"]["q0_trunc_mod_1e9p7"] == 342_914_800
+    assert g3["T_prime_summary"]["r_mod_1e9p7"] == 520_756_593
+    assert g3["T_prime_summary"]["q0_trunc_mod_1e9p7"] == 960_231_448
+    # Verify p=5,7 s_big_ck invariance vs v1.0.0
+    t_star_ch = {ch["p"]: ch for ch in g3["T_star_summary"]["channels"]}
+    t_prime_ch = {ch["p"]: ch for ch in g3["T_prime_summary"]["channels"]}
+    assert t_star_ch[5]["s_big_ck"][0] == 365_284_352 and t_star_ch[7]["s_big_ck"][0] == 391_057_905
+    assert t_prime_ch[5]["s_big_ck"][0] == 61_239_841 and t_prime_ch[7]["s_big_ck"][0] == 920_962_666
+
     q_max_bits = g1a["q_max_loose_upper_bits"]
     margins: dict[str, int] = {}
+    true_q_margins: dict[str, int] = {}
+    true_tail_margins: dict[str, int] = {}
+    k_ts: dict[str, int] = {}
     for s_key, exp_dict, t_bits_lo in (
         ("T_star_summary", t_star, g1a["t_star_bits_interval"][0]),
         ("T_prime_summary", t_prime, g1a["t_prime_bits_interval"][0]),
     ):
-        sm = g3[s_key]
-        for ch in sm["channels"]:
-            p_c, e_c = ch["p"], ch["e"]
-            assert e_c == exp_dict[p_c]
-            wraps, ks = [], []
-            for idx_m, m_ck in enumerate(ck_mods):
-                inv_pe = pow(pow(p_c, e_c, m_ck), -1, m_ck)
-                dr = ((ch["s_big_ck"][idx_m] - ch["e_s_red_ck"][idx_m] - ch["r_ck"][idx_m]) * inv_pe) % m_ck
-                dq = ((64 * ch["q0_trunc_ck"][idx_m] - ch["r_ck"][idx_m]) * inv_pe) % m_ck
-                wraps.append(dr if dr == 0 else dr - m_ck)
-                ks.append(dq)
-            assert len(set(wraps)) == 1 and wraps[0] in (0, -1)
-            assert len(set(ks)) == 1 and 0 <= ks[0] < 64
-        kt_list = []
-        for m_ck, kf in zip(ck_mods, ck_keys):
-            t_ck = 1
-            for p_c, e_c in exp_dict.items():
-                t_ck = (t_ck * pow(p_c, e_c, m_ck)) % m_ck
-            kt_list.append(((64 * sm["q0_trunc_" + kf] - sm["r_" + kf]) * pow(t_ck, -1, m_ck)) % m_ck)
-        assert len(set(kt_list)) == 1 and 0 <= kt_list[0] < 64
-        lo_r, hi_r = int(sm["frac_r_lo_hex"], 16), int(sm["frac_r_hi_hex"], 16)
-        lo_q, hi_q = int(sm["frac_q0_lo_hex"], 16), int(sm["frac_q0_hi_hex"], 16)
-        assert guard < lo_r <= hi_r < scale - guard and 0 < lo_q <= hi_q < scale
-        q0_bits_lo = t_bits_lo - 1024 + (lo_q.bit_length() - 1)
-        assert q0_bits_lo == sm["exclusion"]["q0_trunc_bits_lower"]
-        margin = q0_bits_lo - q_max_bits
-        assert margin == sm["exclusion"]["q0_trunc_margin_over_q_max_loose_bits"] > 600_000
-        assert t_bits_lo - g1a["s_small_upper_bits"] > 1_000
+        margin, tq_margin, tt_margin, k_t = _verify_n12_gate3_summary(
+            g3[s_key], exp_dict, t_bits_lo, q_max_bits, g1a["s_small_upper_bits"]
+        )
         margins[s_key] = margin
+        true_q_margins[s_key] = tq_margin
+        true_tail_margins[s_key] = tt_margin
+        k_ts[s_key] = k_t
+
+    assert k_ts == {"T_star_summary": 35, "T_prime_summary": 20}
+    assert g3["T_star_summary"]["exclusion"]["frac_r_lo_top64_hex"] == "e830d6d8b9269d96"
+    assert g3["T_star_summary"]["exclusion"]["frac_q0_lo_top64_hex"] == "8fa0c35b62e49a76"
+    assert g3["T_prime_summary"]["exclusion"]["frac_r_lo_top64_hex"] == "7cf232ae30c1053a"
+    assert g3["T_prime_summary"]["exclusion"]["frac_q0_lo_top64_hex"] == "51f3c8cab8c30414"
+    assert true_q_margins["T_star_summary"] == 619_803 and true_q_margins["T_prime_summary"] == 607_355
+    assert true_tail_margins["T_star_summary"] == 22_969 and true_tail_margins["T_prime_summary"] == 10_521
+    gate3_muts_rejected = _verify_n12_gate3_negative_mutations(
+        g3["T_star_summary"], t_star, g1a["t_star_bits_interval"][0], q_max_bits, g1a["s_small_upper_bits"]
+    )
 
     rng = random.Random(20261214)
     na = int.from_bytes(rng.randbytes(105_000 * 8), "little") | (1 << (105_000 * 64 - 1))
@@ -2472,13 +3336,29 @@ def verify_n12_k11_and_ntt_rust() -> dict[str, Any]:
 
     out_orb = json.loads(subprocess.run([str(exe_path), "orbits_check"], text=True, capture_output=True, check=True).stdout)
     assert out_orb["total_orbits"] == 32_627 and out_orb["k7_orbits"] == 2
-    assert out_orb["k7_subcases"] <= 1_254
+    assert out_orb["k7_subcases"] == 1_254, f"Expected 1254 K_7 subcases, got {out_orb['k7_subcases']}"
+    assert out_orb["measured_nonzero_e87z"] == 1_674
     assert out_orb["total_cand_tuples"] == 71_881 and out_orb["surv_cand_tuples"] == 58_270
 
     return {
         "proven": True,
+        "k7_subcases": 1_254,
+        "k7_labelled_mass": erratum_res["k7_labelled_mass"],
+        "T_star_q0_mod_1e9p7": g3["T_star_summary"]["q0_trunc_mod_1e9p7"],
+        "T_prime_q0_mod_1e9p7": g3["T_prime_summary"]["q0_trunc_mod_1e9p7"],
         "T_star_margin": margins["T_star_summary"],
         "T_prime_margin": margins["T_prime_summary"],
+        "T_star_true_q_margin": true_q_margins["T_star_summary"],
+        "T_prime_true_q_margin": true_q_margins["T_prime_summary"],
+        "T_star_tail_margin": true_tail_margins["T_star_summary"],
+        "T_prime_tail_margin": true_tail_margins["T_prime_summary"],
+        "ground_set_k7_mod_p61_match": erratum_res["ground_set_k7_mod_p61_match"],
+        "ground_set_s1_to_5_unpruned_match": erratum_res["ground_set_s1_to_5_unpruned_match"],
+        "noncancellation_affected_primes": erratum_res["noncancellation_affected_primes"],
+        "noncancellation_invariant_primes": erratum_res["noncancellation_invariant_primes"],
+        "n11_k5_containment_clearance": erratum_res["n11_k5_containment_clearance"],
+        "n11_both_impls_containment_clearance": erratum_res["n11_both_impls_containment_clearance"],
+        "gate3_mutations_rejected": gate3_muts_rejected,
         "rust_replayed": ["mul_105k_limbs", "barrett_check", "orbits_check"],
     }
 

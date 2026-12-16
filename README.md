@@ -1,9 +1,9 @@
 # CAR-O03 Release 21: Non-Integrality of Odd Flat Carrier Cover Ratios
 
 **Author:** Won Chul Yang — Independent Researcher ([wcy0969@gmail.com](mailto:wcy0969@gmail.com), ORCID: [`0009-0004-6447-2688`](https://orcid.org/0009-0004-6447-2688))
-**Version:** `1.0.0` (`2026-12-14`)
+**Version:** `1.0.1` (`2026-12-16`) — surgical erratum superseding `v1.0.0` (`2026-12-14`, Zenodo Version DOI [`10.5281/zenodo.25221840`](https://doi.org/10.5281/zenodo.25221840); Concept DOI [`10.5281/zenodo.25221839`](https://doi.org/10.5281/zenodo.25221839)); see [`ERRATUM_v1_0_1.md`](ERRATUM_v1_0_1.md).
 **Repository:** [`ycmath/odd-carrier-cover-ratios`](https://github.com/ycmath/odd-carrier-cover-ratios)
-**Continuation of:** Release 20 ([`odd-carrier-all-strata-assembly`](https://github.com/ycmath/odd-carrier-all-strata-assembly), expanded Section-6 edition: DOI pending Zenodo mint; prior v1.0.0 R-#15 snapshot archived at [`10.5281/zenodo.25179276`](https://doi.org/10.5281/zenodo.25179276)) within the Dual-Rail Carrier Program (`R-#13` [`10.5281/zenodo.21887403`](https://doi.org/10.5281/zenodo.21887403), `R-#14` [`10.5281/zenodo.22069704`](https://doi.org/10.5281/zenodo.22069704)).
+**Continuation of:** Release 20 ([`odd-carrier-all-strata-assembly`](https://github.com/ycmath/odd-carrier-all-strata-assembly/tree/0bea9a9), commit `0bea9a9`, expanded Section-6 edition: DOI pending Zenodo mint; prior v1.0.0 R-#15 snapshot archived at version DOI [`10.5281/zenodo.25179277`](https://doi.org/10.5281/zenodo.25179277), concept DOI [`10.5281/zenodo.25179276`](https://doi.org/10.5281/zenodo.25179276)) within the Dual-Rail Carrier Program (`R-#13` [`10.5281/zenodo.21887403`](https://doi.org/10.5281/zenodo.21887403), `R-#14` [`10.5281/zenodo.22069704`](https://doi.org/10.5281/zenodo.22069704)).
 
 ---
 
@@ -32,8 +32,9 @@ where $\Delta(n, k) = d_{\mathrm{inact}}(n, k) - d_{\mathrm{act}}(n, k)$.
 4. **`n = 11` Closure for all `k >= 5` (`D_{11}(k) ∉ ℤ`):**
    - `D_{11}(5) ∉ ℤ`: Reused `6,530`-term `r_2 >= 2` profile, closed `h <= 3` `r_2 = 1` polynomial `C`, exact `h >= 4` vanishing, and trapped-Decimal dual-modulus CRT over `{3, 5, 7, 11}` (`+42,539` / `+45,032` loose bit margins, `q_0(T_1) mod (10^9+7) = 428259169`, `q_0(T_2) mod (10^9+7) = 49138609`).
    - `D_{11}(k) ∉ ℤ` for `k = 6..10` (stabilizing for all `k >= 10`): `1012` vs `385` (`627`-bit slack), `r_2 = 1` `v_5` vanishing (`add[5] = 28,615`), non-materializing `u_9` prime-power folding, and triple-modulus CRT (`+93,969` to `+537,829` bits).
-5. **Stabilized `n = 12` Closure for all `k >= 11` (`D_{12}(k) ∉ ℤ`):**
-   - Two-sided quotient identity $(8 - E) S = (64 - E^2) q$ where $E = A(11, 11)/3$ and $M'(12, 11) = E + 8$, evaluated by a zero-crate 3-prime 62-bit Montgomery NTT solver across `32,627` Burnside orbits (`103` $S_{10}$-orbits, `31,730` $S_9$-orbits, and `794` $S_8$-orbits) and `71,881 / 58,270` candidate tuples under dual moduli $T_* \mid E^2$ (`+619,806` bits quotient margin) and $T_*' \mid E^2$ (`+607,359` bits quotient margin) with full `5`-channel consistency.
+5. **Stabilized `n = 12` Closure for all `k >= 11` (`D_{12}(k) ∉ ℤ` — Re-Certified in `v1.0.1`):**
+   - Two-sided quotient identity $(8 - E) S = (64 - E^2) q$ where $E = A(11, 11)/3$ and $M'(12, 11) = E + 8$, evaluated by a zero-crate 3-prime 62-bit Montgomery NTT solver across `32,627` Burnside orbits (`103` $S_{10}$-orbits, `31,730` $S_9$-orbits, and `794` $S_8$-orbits), the exact **`1,254`-subcase** $K_7$ evaluator (`2,350,602 + 1` labelled mass, fixing `v1.0.0`'s inverted `1,059`-subcase containment test), and `71,881 / 58,270` candidate tuples under dual moduli $T_* \mid E^2$ and $T_*' \mid E^2$ with full `5`-channel consistency.
+   - Certified true safety margins: **`+619,803` bits** ($T_*$) and **`+607,355` bits** ($T_*'$) on the $q$-side, and **`+22,969` bits** ($T_*$) and **`+10,521` bits** ($T_*'$) on the explicit BIG-complement tail (`(2, 11)`), satisfying the Proposition 2.7(b) signed-sum guard $64 q_{\max} + 8 |S_{\mathrm{small}}| < 2^{-1000} T$. Diagnostic truncated quotient checksums: $q_{0,\mathrm{trunc}}(T_*) \bmod (10^9+7) = 342914800$ (`+619,808`b diagnostic) and $q_{0,\mathrm{trunc}}(T_*') \bmod (10^9+7) = 960231448$ (`+607,359`b diagnostic). See [`ERRATUM_v1_0_1.md`](ERRATUM_v1_0_1.md); none of the other Release 21 computations (`n = 4..9`, `D_{10}(k >= 3)`, `D_{11}(k >= 5)`, and all `38` fixed-`k` lines) invoke the $n = 12$ $K_7$ routine, and all eight non-`n=12` frozen JSON certificates remain byte-identical to `v1.0.0`.
 6. **Generalized Proth / 2-Power-Order Shifts & Structural Theorems:**
    - Expanded fixed-`k` certified lines from `23` to **`38`** across Fermat primes $\{17, 257, 65537\}$ and Proth primes (`5 * 2^{55} + 1` and `5 * 2^{127} + 1` giving the first Vandermonde `k = 2` proofs), plus an infinite Zsigmondy family for `k = 1` ($\mathrm{ord}_p(3) = 2^e \ge 16$).
    - Verified `p = 17, c = 8` full periods `(4, 4, 32, 32, 64, 64, 64)`, `p = 257` parity-dependent `A_1(t + T) \equiv (-1)^t A_1(t) \pmod{257}` flip (`k = 18, 34`), Universal Fixed-Prime Exclusion (Theorem B1: $n \ge \max((p + 1)/2, 3)$, noting degenerate $(p = 3, k = 1, n = 2)$), mod-`125` saturation, and mod-$p^2$ Burnside hyperplane/large-set reduction.
@@ -48,10 +49,11 @@ where $\Delta(n, k) = d_{\mathrm{inact}}(n, k) - d_{\mathrm{act}}(n, k)$.
 ## Repository Layout
 
 ```text
-car_o03_release21_20261214/
+odd-carrier-cover-ratios/
 ├── .gitignore
 ├── .zenodo.json
 ├── CITATION.cff
+├── ERRATUM_v1_0_1.md                        # v1.0.1 erratum notice & D_{12}(k>=11) re-certification
 ├── LICENSE                                  # Apache-2.0 (code & data)
 ├── LICENSE-text                             # CC BY 4.0 (manuscript & text)
 ├── README.md

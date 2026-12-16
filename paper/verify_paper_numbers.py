@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import math
@@ -11,6 +12,7 @@ import re
 import shutil
 import sys
 import tempfile
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +20,7 @@ sys.dont_write_bytecode = True
 
 PAPER_DIR = Path(__file__).resolve().parent
 DATA_DIR = PAPER_DIR.parent / "data"
+SRC_DIR = PAPER_DIR.parent / "src"
 MANIFEST_PATH = PAPER_DIR / "number_manifest.json"
 
 RE_TABLE_ENV = re.compile(r"\\begin\{table\}.*?\\end\{table\}", re.S)
@@ -68,6 +71,87 @@ def _resolve_json_path(spec: str, cache: dict[str, Any], data_dir: Path = DATA_D
 
 def _strip_tex_num(text: str) -> str:
     return text.replace("{,}", "").replace(",", "").replace("$", "").strip()
+
+
+def _json_matches(got: str, jval: Any) -> bool:
+    """Compare a printed literal with a JSON scalar or a JSON list printed as a comma-separated tuple/set."""
+    if isinstance(jval, list):
+        printed = re.sub(r"[\s$(){}\\]", "", got)
+        return printed == ",".join(str(x) for x in jval)
+    return _strip_tex_num(got) == str(jval)
+
+
+def _tex_int(value: int) -> str:
+    """Format an integer with TeX thousands separators, e.g. 619803 -> 619{,}803."""
+    return f"{value:,}".replace(",", "{,}")
+
+
+def _verify_derived_checks(
+    texts: dict[str, str],
+    manifest: dict[str, Any],
+    json_cache: dict[str, Any],
+    data_dir: Path,
+    errors: list[str],
+) -> None:
+    """Recompute printed brackets, logarithmic bounds and source digests from the certificates."""
+    scale = 1 << 1024
+    for fb in manifest.get("fraction_brackets", []):
+        src = texts.get(fb["file"], "")
+        matches = list(re.finditer(fb["regex"], src))
+        if len(matches) != 1:
+            errors.append(f"{fb['id']}: expected 1 bracket match in {fb['file']}, found {len(matches)}")
+            continue
+        p_lo, p_hi = Fraction(matches[0].group(1)), Fraction(matches[0].group(2))
+        try:
+            lo = Fraction(int(_resolve_json_path(fb["json_hex_lo"], json_cache, data_dir), 16), scale)
+            hi = Fraction(int(_resolve_json_path(fb["json_hex_hi"], json_cache, data_dir), 16) + 1, scale)
+        except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError) as exc:
+            errors.append(f"{fb['id']}: bracket JSON check failed ({exc})")
+            continue
+        if not (p_lo < lo <= hi < p_hi):
+            errors.append(f"{fb['id']}: printed bracket ({p_lo}, {p_hi}) does not contain [{float(lo)}, {float(hi)}]")
+        dist_matches = list(re.finditer(fb["dist_regex"], src))
+        if len(dist_matches) != 1:
+            errors.append(f"{fb['id']}: expected 1 distance bound match in {fb['file']}, found {len(dist_matches)}")
+            continue
+        k_printed = int(dist_matches[0].group(1))
+        min_dist = Fraction(1, 1 << k_printed)
+        if not (min(p_lo, 1 - p_hi) > min_dist):
+            errors.append(f"{fb['id']}: printed bracket is not at distance > 2^-{k_printed} from Z")
+        elif k_printed != int(fb["min_distance_neg_log2"]):
+            errors.append(
+                f"{fb['id']}: printed distance exponent 2^-{k_printed} differs from expected 2^-{fb['min_distance_neg_log2']}"
+            )
+    for lb in manifest.get("log2_upper_bounds", []):
+        src = texts.get(lb["file"], "")
+        matches = list(re.finditer(lb["regex"], src))
+        if len(matches) != 1:
+            errors.append(f"{lb['id']}: expected 1 match in {lb['file']}, found {len(matches)}")
+            continue
+        bound = int(_strip_tex_num(matches[0].group(1)))
+        try:
+            exps = _resolve_json_path(lb["json_exponents"], json_cache, data_dir)
+        except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError) as exc:
+            errors.append(f"{lb['id']}: exponent JSON check failed ({exc})")
+            continue
+        log2_val = sum(int(exps[str(p)]) * math.log2(p) for p in lb["primes"])
+        if not (bound - log2_val > 1.0):
+            errors.append(f"{lb['id']}: log2 value {log2_val:.3f} is not safely below printed bound {bound}")
+    for sc in manifest.get("source_digests", []):
+        src_path = SRC_DIR / sc["source_file"]
+        if not src_path.is_file():
+            errors.append(f"{sc['id']}: missing source file {src_path}")
+            continue
+        actual = hashlib.sha256(src_path.read_bytes()).hexdigest()
+        try:
+            recorded = _resolve_json_path(sc["json_check"], json_cache, data_dir)
+        except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError) as exc:
+            errors.append(f"{sc['id']}: digest JSON check failed ({exc})")
+            continue
+        if actual != recorded:
+            errors.append(f"{sc['id']}: {src_path.name} SHA-256 {actual} differs from recorded {recorded}")
+        if actual not in texts.get(sc["file"], ""):
+            errors.append(f"{sc['id']}: SHA-256 of {src_path.name} missing from {sc['file']}")
 
 
 def _parse_tables(texts: dict[str, str]) -> dict[str, dict[str, Any]]:
@@ -164,6 +248,7 @@ def _verify_tables_against_json(
             data_dir,
         )
         d_n12_g3 = _resolve_json_path("results_n12_k11.json:gate3_dual_modulus_proof", json_cache, data_dir)
+        d_n12_g1a = _resolve_json_path("results_n12_k11.json:gate1a_combinatorics_and_bounds", json_cache, data_dir)
         d_man = _resolve_json_path("data_manifest_sha256.json:certificates", json_cache, data_dir)
     except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError) as exc:
         errors.append(f"JSON resolution error during table verification: {exc}")
@@ -211,12 +296,15 @@ def _verify_tables_against_json(
         m11_hi = max(c["q0_T3_bits_lower"] - c["q_max_loose_1012_upper_bits"] for c in d_n11_k6)
         if f"{m11_lo:,}".replace(",", "{,}") not in r116[4] or f"{m11_hi:,}".replace(",", "{,}") not in r116[4]:
             errors.append("tab:finite-certs row (11,6..10) margin JSON mismatch")
-        if (
-            "607{,}359" not in r12[4]
-            or "619{,}806" not in r12[4]
-            or str(d_n12_g3["T_prime_summary"]["q0_trunc_mod_1e9p7"]) not in r12[5]
-            or str(d_n12_g3["T_star_summary"]["q0_trunc_mod_1e9p7"]) not in r12[5]
-        ):
+        exp_m12 = (
+            f"$+{_tex_int(d_n12_g1a['t_prime_true_q_margin_bits'])},\\allowbreak\\; "
+            f"+{_tex_int(d_n12_g1a['t_star_true_q_margin_bits'])}$"
+        )
+        exp_q12 = (
+            f"${d_n12_g3['T_prime_summary']['q0_trunc_mod_1e9p7']},\\allowbreak\\; "
+            f"{d_n12_g3['T_star_summary']['q0_trunc_mod_1e9p7']}$ (trunc.)"
+        )
+        if r12[4] != exp_m12 or r12[5] != exp_q12:
             errors.append("tab:finite-certs row (12,>=11) JSON mismatch")
 
     # Table 4 (tab:p17-periods) tied to all 15 entries of p17_c8_exact_finite_phase_certifications
@@ -291,7 +379,7 @@ def verify_all(
             except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError) as exc:
                 errors.append(f"{item['id']}: JSON check failed ({exc})")
             else:
-                if _strip_tex_num(got) != str(jval):
+                if not _json_matches(got, jval):
                     errors.append(f"{item['id']}: JSON mismatch {got!r} vs {jval!r}")
 
     # 2. Verbatim inequalities & forbidden flips
@@ -365,6 +453,7 @@ def verify_all(
                     errors.append(f"Unsafe materialization phrasing in {rel}: {sent[:120]}")
 
     if check_data_dir:
+        _verify_derived_checks(texts, manifest, json_cache, data_dir, errors)
         _verify_data_manifest(json_cache, data_dir, errors)
         try:
             k18_resolved = _resolve_json_path("results_k18_p257.json:k18_resolved", json_cache, data_dir)
@@ -391,8 +480,8 @@ def load_texts(manifest: dict[str, Any]) -> dict[str, str]:
     return texts
 
 
-def run_mutation_suite(orig_texts: dict[str, str], manifest: dict[str, Any]) -> None:
-    """Apply 17 in-memory mutations plus 2 data-dir filesystem guards; assert every one fails."""
+def run_mutation_suite(orig_texts: dict[str, str], manifest: dict[str, Any]) -> int:
+    """Apply the in-memory mutations plus 2 data-dir filesystem guards; assert every one fails."""
     mutations: list[tuple[str, str, str, str]] = [
         (
             "cell-swap",
@@ -496,6 +585,102 @@ def run_mutation_suite(orig_texts: dict[str, str], manifest: dict[str, Any]) -> 
             r"R_{\mathrm{trunc}} \equiv 64 q - 8 S_{\mathrm{small}} \pmod{T}",
             r"R_{\mathrm{trunc}} \equiv 64 q + 8 S_{\mathrm{small}} \pmod{T}",
         ),
+        (
+            "k7-subcase-revert",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"a total of $1{,}254$ subcases",
+            r"a total of $1{,}059$ subcases",
+        ),
+        (
+            "signed-sum-guard-flip",
+            "sections/02_cover_polynomial_and_quotient_method.tex",
+            r"c^2 q_{\max} + c\,|S_{\mathrm{small}}| < 2^{-1000}\,T",
+            r"c^2 q_{\max} + c\,|S_{\mathrm{small}}| > 2^{-1000}\,T",
+        ),
+        (
+            "fraction-bracket-shift",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"0.9069 < \mathrm{frac}(R_{\mathrm{trunc}}/T_*) < 0.9070",
+            r"0.9070 < \mathrm{frac}(R_{\mathrm{trunc}}/T_*) < 0.9071",
+        ),
+        (
+            "n12-checksum-swap",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"and residues $342914800$ and $960231448$ modulo",
+            r"and residues $960231448$ and $342914800$ modulo",
+        ),
+        (
+            "dist-2neg4-to-2neg1",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"distance greater than $2^{-4}$",
+            r"distance greater than $2^{-1}$",
+        ),
+        (
+            "thm35-k-quantifier-widen",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"For every $k \ge 11$, $D_{12}(k) = D_{12}(11) \notin \mathbb{Z}$.",
+            r"For every $k \ge 10$, $D_{12}(k) = D_{12}(11) \notin \mathbb{Z}$.",
+        ),
+        (
+            "prop27-bs-tail-negate",
+            "sections/02_cover_polynomial_and_quotient_method.tex",
+            r"and $B S_{\mathrm{tail}} \equiv 0 \pmod{T}$",
+            r"and $B S_{\mathrm{tail}} \not\equiv 0 \pmod{T}$",
+        ),
+        (
+            "prop27-bs-big-negate",
+            "sections/02_cover_polynomial_and_quotient_method.tex",
+            r"$B S_{\mathrm{big}} \equiv 0 \pmod{T}$",
+            r"$B S_{\mathrm{big}} \not\equiv 0 \pmod{T}$",
+        ),
+        (
+            "prop27-omitted-negate",
+            "sections/02_cover_polynomial_and_quotient_method.tex",
+            r"$(c - B) S_{\mathrm{omitted}} \equiv 0 \pmod{T}$",
+            r"$(c - B) S_{\mathrm{omitted}} \not\equiv 0 \pmod{T}$",
+        ),
+        (
+            "guard-1001-to-999",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"All four margins exceed $1{,}001$ bits",
+            r"All four margins exceed $999$ bits",
+        ),
+        (
+            "t-star-exp-corrupt",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"3^{47000000}",
+            r"3^{47000001}",
+        ),
+        (
+            "t-star-interval-corrupt",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"[176{,}723{,}233,\; 176{,}724{,}030]",
+            r"[176{,}723{,}999,\; 176{,}724{,}030]",
+        ),
+        (
+            "remark-prime-invar-corrupt",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"in the channels $p \in \{5, 7\}$",
+            r"in the channels $p \in \{5, 11\}$",
+        ),
+        (
+            "remark-prime-aff-corrupt",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"In each channel $p \in \{3, 11, 13\}$",
+            r"In each channel $p \in \{3, 7, 13\}$",
+        ),
+        (
+            "remark-s-range-corrupt",
+            "sections/03_exact_arity_closures_n8_to_n12.tex",
+            r"and differ for $s \in \{1, \dots, 5\}$",
+            r"and differ for $s \in \{1, \dots, 4\}$",
+        ),
+        (
+            "app-doi-corrupt",
+            "sections/A_artifact_map.tex",
+            r"10.5281/zenodo.25221840",
+            r"10.5281/zenodo.25221841",
+        ),
     ]
 
     for kind, rel, old, new in mutations:
@@ -522,15 +707,74 @@ def run_mutation_suite(orig_texts: dict[str, str], manifest: dict[str, Any]) -> 
         if not errs:
             raise AssertionError("missing-single-json check returned zero errors!")
         print(f"  [MUTATION REJECTED] missing-single-json: {errs[0]}")
+    return len(mutations) + 2
+
+
+def _dump_manifest(obj: Any, indent: int = 0, key: str | None = None) -> str:
+    """Serialize the manifest in its reviewed layout: scalar lists inline, table rows one per line."""
+    pad = "  " * indent
+    inner = "  " * (indent + 1)
+    if isinstance(obj, dict):
+        items = [f'{inner}{json.dumps(k)}: {_dump_manifest(v, indent + 1, k)}' for k, v in obj.items()]
+        return "{\n" + ",\n".join(items) + "\n" + pad + "}"
+    if isinstance(obj, list):
+        if all(not isinstance(x, (dict, list)) for x in obj) and key != "required_tex_files":
+            return "[" + ", ".join(json.dumps(x) for x in obj) + "]"
+        if key == "header_rows":
+            return "[" + ", ".join(_dump_manifest(x, indent + 1, key) for x in obj) + "]"
+        items = [inner + _dump_manifest(x, indent + 1, key) for x in obj]
+        return "[\n" + ",\n".join(items) + "\n" + pad + "]"
+    return json.dumps(obj)
+
+
+def write_manifest(texts: dict[str, str], manifest: dict[str, Any]) -> int:
+    """Re-freeze positional expectations and table cells from the TeX sources and print the diff."""
+    old_txt = MANIFEST_PATH.read_text(encoding="utf-8")
+    new = json.loads(old_txt)
+    for item in new["positional_bindings"]:
+        matches = list(re.finditer(item["regex"], texts.get(item["file"], ""), re.S))
+        if len(matches) != 1:
+            print(f"[FAIL] {item['id']}: expected 1 match, found {len(matches)}", file=sys.stderr)
+            return 1
+        item["expected"] = matches[0].group(item["group"])
+    parsed = _parse_tables(texts)
+    for t_spec in new["tables"]:
+        pt = parsed.get(t_spec["id"])
+        if pt is None:
+            print(f"[FAIL] table {t_spec['id']} not found", file=sys.stderr)
+            return 1
+        t_spec["header_rows"] = pt["header_rows"]
+        t_spec["rows"] = pt["rows"]
+    new_txt = _dump_manifest(new) + "\n"
+    diff = list(
+        difflib.unified_diff(
+            old_txt.splitlines(), new_txt.splitlines(), "number_manifest.json (old)", "number_manifest.json (new)", lineterm=""
+        )
+    )
+    print("\n".join(diff) if diff else "[INFO] number_manifest.json unchanged")
+    tmp = MANIFEST_PATH.with_suffix(".json.tmp")
+    tmp.write_bytes(new_txt.encode("utf-8"))
+    tmp.replace(MANIFEST_PATH)
+    return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify positional numbers, tables, and inequalities.")
     parser.add_argument("--mutation-test", action="store_true", help="Run in-memory mutation test suite.")
+    parser.add_argument(
+        "--write-manifest",
+        action="store_true",
+        help="Re-freeze expected literals and table cells from the TeX sources, print the diff, then verify.",
+    )
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     texts = load_texts(manifest)
+    if args.write_manifest:
+        rc = write_manifest(texts, manifest)
+        if rc != 0:
+            return rc
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     errs = verify_all(texts, manifest, check_data_dir=True)
     if errs:
         for e in errs:
@@ -540,8 +784,12 @@ def main() -> int:
           f"{len(manifest['critical_inequalities'])} inequalities, {len(manifest['tables'])} tables.")
 
     if args.mutation_test:
-        run_mutation_suite(texts, manifest)
-        print("[PASS] All 19 adversarial mutations (including missing JSON guards) rejected cleanly.")
+        n_mut = run_mutation_suite(texts, manifest)
+        m_cnt = re.search(r"\$(\d+)\$-mutation positional and certificate gate", texts["sections/A_artifact_map.tex"])
+        if not m_cnt or int(m_cnt.group(1)) != n_mut:
+            print(f"[FAIL] Appendix A mutation count differs from the {n_mut} mutations run", file=sys.stderr)
+            return 1
+        print(f"[PASS] All {n_mut} adversarial mutations (including missing JSON guards) rejected cleanly.")
     return 0
 
 

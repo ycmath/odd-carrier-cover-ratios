@@ -2630,7 +2630,7 @@ def analyze_updated_target_and_mixed_crt(
     q_rem_new = (u_rem_new + known_all_mod) // mp91
     q_rem_pure = u_rem_new // mp91
 
-    # Compare against prior Astra centered q_rem (3,382 bits, 3^{2134})
+    # Compare against prior centered q_rem baseline (3,382 bits, 3^{2134})
     e3_need = (q_rem_new.bit_length() * 1000) // 1584
     while (3**e3_need) <= q_rem_new:
         e3_need += 1

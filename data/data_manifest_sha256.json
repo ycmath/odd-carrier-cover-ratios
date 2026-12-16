@@ -8,7 +8,7 @@
     "orcid": "0009-0004-6447-2688"
   },
   "certificate_count": 9,
-  "total_certificate_bytes": 174660,
+  "total_certificate_bytes": 176911,
   "certificates": [
     {
       "file": "data/results_l1b_general.json",
@@ -77,10 +77,11 @@
     {
       "file": "data/results_n12_k11.json",
       "filename": "results_n12_k11.json",
-      "bytes": 12673,
-      "sha256": "ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e",
+      "bytes": 14924,
+      "sha256": "d7f4cf5c884cf310e076b16523004a3599000c2cf07034695c3294ddf10be5d6",
       "lf_only": true,
-      "description": "D_12(k) not in Z for k>=11 via (8-E)*S=(64-E^2)*q & dual-modulus 3-prime Montgomery NTT"
+      "description": "D_12(k) not in Z for k>=11 (v1.0.1 erratum re-certification: exact 1,254-subcase K_7 poly, (8-E)*S=(64-E^2)*q & dual-modulus 3-prime Montgomery NTT)"
     }
-  ]
+  ],
+  "version": "1.0.1"
 }

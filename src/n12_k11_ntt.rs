@@ -2109,7 +2109,10 @@ fn compute_k7_shared_poly(cache_stats: &mut usize) -> HashMap<MonoKey, u128> {
         }
     }
 
-    // Case 2: Y_7 = empty, |Y_6| = s in 0..=7, leaving V = 7 - s vertices [0..V]
+    // Case 2: Y_7 = empty, |Y_6| = s in 0..=7, omitting A = {7-s..6} (V = [0..7-s] of size v = 7 - s).
+    // A clique c3/c4 is covered by Y_6 iff (c & a_mask) != a_mask; an uncovered c5 contains all of A,
+    // so c5 = [7] \ e for an edge e of K_v on [0..v] -> exact S_v graph orbits (1,254 subcases total,
+    // labelled mass 2,350,602 + 1).
     let k3_of_k4: Vec<u64> = k4
         .iter()
         .map(|&c4| {
@@ -2123,54 +2126,44 @@ fn compute_k7_shared_poly(cache_stats: &mut usize) -> HashMap<MonoKey, u128> {
         })
         .collect();
     let all_k3 = (1u64 << 35) - 1;
+    let full7 = 127u16;
+    let mut labelled_mass_case2 = 0u128;
 
     for s in 0..=7usize {
         let v = 7 - s;
         let y6_mult = comb_u64(7, s) as u128;
-        let v_mask = (1u16 << v) - 1;
+        let a_mask = full7 ^ ((1u16 << v) - 1);
         let mut base_d3_m = 0u64;
         for (i, &c3) in k3.iter().enumerate() {
-            if (c3 & v_mask) != c3 {
+            if (c3 & a_mask) != a_mask {
                 base_d3_m |= 1u64 << i;
             }
         }
         let mut base_d4_m = 0u64;
         for (i, &c4) in k4.iter().enumerate() {
-            if (c4 & v_mask) != c4 {
+            if (c4 & a_mask) != a_mask {
                 base_d4_m |= 1u64 << i;
             }
         }
 
-        // Remaining 5-subsets inside [0..V]:
+        // Remaining 5-subsets containing all of A = complements of edges of K_v on [0..v]
         let mut z_orbits: Vec<(Vec<u16>, u128)> = Vec::new();
-        if v <= 4 {
+        if v <= 1 {
             z_orbits.push((Vec::new(), 1));
-        } else if v == 5 {
-            let full5 = (1u16 << 5) - 1;
-            z_orbits.push((Vec::new(), 1));
-            z_orbits.push((vec![full5], 1));
-        } else if v == 6 {
-            let full6 = (1u16 << 6) - 1;
-            let items: Vec<u16> = (0..6).map(|x| full6 ^ (1u16 << x)).collect();
-            for zc in 0..=6usize {
-                z_orbits.push((items[..zc].to_vec(), comb_u64(6, zc) as u128));
-            }
         } else {
-            // v == 7: 5-subsets of [7] are complements of edges of K_7 -> 1,044 S_7 graph orbits!
-            let g_orbs7 = gen_orbits_max_edges(7, 21);
-            assert!(g_orbs7.len() == 1044);
-            let mut edges7 = Vec::with_capacity(21);
-            for j in 1..7 {
+            let max_e = (v * (v - 1) / 2) as u32;
+            let g_orbs = gen_orbits_max_edges(v, max_e);
+            let mut edges_v = Vec::with_capacity(max_e as usize);
+            for j in 1..v {
                 for i in 0..j {
-                    edges7.push((1u16 << i) | (1u16 << j));
+                    edges_v.push((1u16 << i) | (1u16 << j));
                 }
             }
-            let full7 = (1u16 << 7) - 1;
-            for go in g_orbs7 {
+            for go in g_orbs {
                 let mut z_vec = Vec::with_capacity(go.edges as usize);
-                for ei in 0..21 {
+                for ei in 0..(max_e as usize) {
                     if ((go.mask >> ei) & 1) != 0 {
-                        z_vec.push(full7 ^ edges7[ei]);
+                        z_vec.push(full7 ^ edges_v[ei]);
                     }
                 }
                 z_orbits.push((z_vec, go.orb_size as u128));
@@ -2179,6 +2172,7 @@ fn compute_k7_shared_poly(cache_stats: &mut usize) -> HashMap<MonoKey, u128> {
 
         for (z_vec, z_orb_mult) in z_orbits {
             *cache_stats += 1;
+            labelled_mass_case2 += y6_mult * z_orb_mult;
             let mut d3_m = base_d3_m;
             let mut d4_m = base_d4_m;
             for &c5 in &z_vec {
@@ -2231,6 +2225,16 @@ fn compute_k7_shared_poly(cache_stats: &mut usize) -> HashMap<MonoKey, u128> {
             }
         }
     }
+    assert!(
+        *cache_stats == 1_254,
+        "Expected exact 1254 K7 subcases, got {}",
+        *cache_stats
+    );
+    assert!(
+        labelled_mass_case2 == 2_350_602,
+        "Expected exact K7 Case-2 labelled mass 2350602 (+1 Case 1), got {}",
+        labelled_mass_case2
+    );
     out_map
 }
 
@@ -2320,6 +2324,11 @@ fn build_all_orbit_profiles(t_star: &[(u64, u64); 5]) -> OrbitProfileData {
 
     let mut k7_subcase_count = 0usize;
     let k7_shared = compute_k7_shared_poly(&mut k7_subcase_count);
+    assert!(
+        k7_subcase_count == 1_254,
+        "Expected exact 1254 K7 subcases, got {}",
+        k7_subcase_count
+    );
     let mut k7_orbit_count = 0usize;
     let mut r3_non_k7: Vec<(usize, u128, [u16; 10])> = Vec::new();
 
@@ -2395,7 +2404,7 @@ fn build_all_orbit_profiles(t_star: &[(u64, u64); 5]) -> OrbitProfileData {
     let mut total_cand_tuples = 0usize;
     let mut surv_cand_tuples = 0usize;
     for &(r, m) in big_classes.keys() {
-        let mr = (11 - r) * (10 - r) / 2;
+        let mr = comb_u64(11 - r, 2) as usize;
         let k3 = k_j_bound(m, 3);
         let k4 = k_j_bound(m, 4);
         let k5 = k_j_bound(m, 5);
@@ -2517,7 +2526,7 @@ fn build_small_powers(
 }
 
 fn v_p_rm(r: usize, m: usize, p: u64, vp_tbl: &[BTreeMap<u64, u64>]) -> u64 {
-    let mr = (11 - r) * (10 - r) / 2;
+    let mr = comb_u64(11 - r, 2) as usize;
     let k3 = k_j_bound(m, 3) as u64;
     let k4 = k_j_bound(m, 4) as u64;
     let k5 = k_j_bound(m, 5) as u64;
@@ -2715,7 +2724,7 @@ fn eval_class_inner_mod(
     }
 
     // Multiply by w_2^r * w_3^g (exact tiny factors)
-    let mr = (11 - r) * (10 - r) / 2;
+    let mr = comb_u64(11 - r, 2) as usize;
     let g = mr - m;
     let w2 = a_le8[2].sub_ref(&BigUint::from_u64(1));
     let w3 = a_le8[3].sub_ref(&BigUint::from_u64(1));

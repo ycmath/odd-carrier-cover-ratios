@@ -1,12 +1,13 @@
+\clearpage
 \section{Artifact Map and Verification Summary}\label{app:artifact-map}
 
-This appendix documents the modular source files, frozen computational certificates, cryptographic SHA-256 digests, and reproduction commands for Release~21, archived in the release tree \nolinkurl{car_o03_release21_20261214}. All paths below are repository-relative.
+This appendix documents the modular source files, frozen computational certificates, cryptographic SHA-256 digests, and reproduction commands for Release~21 (version 1.0.1 of December 16, 2026), archived in the release repository \nolinkurl{odd-carrier-cover-ratios}. All paths below are repository-relative.
 
 \subsection{Repository Modules and Verification Gates}\label{subsec:repo-modules}
 
-The repository separates numerical proof generators (\texttt{src/}, $11$ files), frozen JSON certificates (\texttt{data/}, $9$ certificates plus manifest), standalone pure-stdlib verifiers (\texttt{verification/}, $2$ files), six root metadata and license files (\texttt{README.md}, \texttt{LICENSE} [Apache-2.0 for code and data], \texttt{LICENSE-text} [CC BY 4.0 for manuscript and prose], \texttt{CITATION.cff} [Apache-2.0 and CC-BY-4.0 metadata citing the expanded Release~20 repository \cite{Yang2026R20}], \texttt{.zenodo.json} [dual-license scope and precursor provenance links], \texttt{.gitignore}), and the reproducible manuscript tree (\texttt{paper/}). Both Rust accelerators (\texttt{src/kg94\_4plus5.rs} and \texttt{src/n12\_k11\_ntt.rs}) use zero external crates and compile solely into the system temporary directory (using SHA-256 content-keyed filenames in both \texttt{verification/verify\_release21\_gate.py} and the standalone \texttt{src/} drivers), leaving zero binary executables or cache directories inside the repository. Table~\ref{tab:artifact-modules} catalogs the computational engines and verification scripts.
+The repository separates numerical proof generators (\texttt{src/}, $11$ files), frozen JSON certificates (\texttt{data/}, $9$ certificates plus manifest), standalone pure-stdlib verifiers (\texttt{verification/}, $2$ files), seven root metadata, erratum, and license files (\texttt{README.md}, \texttt{ERRATUM\_v1\_0\_1.md} [version 1.0.1 erratum notice], \texttt{LICENSE} [Apache-2.0 for code and data], \texttt{LICENSE-text} [CC BY 4.0 for manuscript and prose], \texttt{CITATION.cff} [Apache-2.0 and CC-BY-4.0 metadata citing the expanded Release~20 repository \cite{Yang2026R20} and superseded version 1.0.0 \cite{Yang2026R21v100}], \texttt{.zenodo.json} [dual-license scope and precursor provenance links], \texttt{.gitignore}), and the reproducible manuscript tree (\texttt{paper/}). Both Rust accelerators (\texttt{src/kg94\_4plus5.rs} and \texttt{src/n12\_k11\_ntt.rs}) use zero external crates and compile solely into the system temporary directory (using SHA-256 content-keyed filenames in both \texttt{verification/verify\_release21\_gate.py} and the standalone \texttt{src/} drivers), leaving zero binary executables or cache directories inside the repository. Table~\ref{tab:artifact-modules} catalogs the computational engines and verification scripts.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Source computational modules and standalone verification scripts in the Release~21 repository.}
 \label{tab:artifact-modules}
@@ -34,9 +35,10 @@ Repository path & Primary computational or verification scope \\
 \end{tabular}
 \end{table}
 
+\clearpage
 \subsection{Frozen Certificates and SHA-256 Digests}\label{subsec:sha-manifest}
 
-All nine computational certificates in \texttt{data/} total $174{,}660$ bytes, obey LF-only line endings, and are indexed by \texttt{data/data\_manifest\_sha256.json}. Table~\ref{tab:artifact-sha256} lists the exact SHA-256 cryptographic digest and byte size of each frozen certificate.
+All nine computational certificates in \texttt{data/} total $176{,}911$ bytes, obey LF-only line endings, and are indexed by \texttt{data/data\_manifest\_sha256.json}. Table~\ref{tab:artifact-sha256} lists the exact SHA-256 cryptographic digest and byte size of each frozen certificate.
 
 \begin{table}[!htbp]
 \centering
@@ -56,14 +58,25 @@ All nine computational certificates in \texttt{data/} total $174{,}660$ bytes, o
 \texttt{results\_n11\_k5.json} ($4{,}869$\,B) & \texttt{6e74f7e2664287c32e9fa3d5aa7e057214b9899e729abe0c691f8c095d3d03fb} \\
 \texttt{results\_k18\_p257.json} ($34{,}541$\,B) & \texttt{fb9f09032db05b5986d447b455f241eaecd6883613045c6df6c6485f1e233645} \\
 \texttt{results\_n9\_k1\_4plus5.json} ($4{,}578$\,B) & \texttt{98ddcd61bb4e94ded7d31f20365611d9b080d737e887f43d4094c4749c9eabe8} \\
-\texttt{results\_n12\_k11.json} ($12{,}673$\,B) & \texttt{ed1d60e45d52f3d088cd5052ec59e68c1478202f23b800e341e1f32b92ef7b6e} \\
+\texttt{results\_n12\_k11.json} ($14{,}924$\,B) & \texttt{d7f4cf5c884cf310e076b16523004a3599000c2cf07034695c3294ddf10be5d6} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\subsection{Version 1.0.1 Erratum Record}\label{subsec:erratum-record}
+
+The file \texttt{ERRATUM\_v1\_0\_1.md} documents the correction of Remark~\ref{rem:n12-erratum} against version 1.0.0 (Zenodo version DOI \nolinkurl{10.5281/zenodo.25221840}, concept DOI \nolinkurl{10.5281/zenodo.25221839}). The other eight certificates in \texttt{data/} are byte-identical to version 1.0.0. The changed artifacts are listed below.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \texttt{src/n12\_k11\_ntt.rs}. Inside \texttt{compute\_k7\_shared\_poly} (version 1.0.0 lines 2130--2157), the containment test \texttt{(c \& v\_mask) != c} is replaced with \texttt{(c \& a\_mask) != a\_mask}, and unsigned edge-count expressions at $r = 11$ use \texttt{comb\_u64(11 - r, 2)} so debug-checked builds run without underflow. The shipped source file has SHA-256 digest
+\begin{quote}\footnotesize\texttt{2b372dcbb613769f8b068fa77ce365bc99c745860d72603b11e601ea148c31ec}.\end{quote}
+\item \texttt{src/prove\_n12\_k11.py}. The driver enforces an unconditional $m \le 8$ small-block limit, requires exactly $1{,}254$ subcases and labeled mass $2{,}350{,}602 + 1$, writes replay output to a temporary path by default (with \texttt{-{}-out} for explicit targeting), and emits the full version 1.0.1 schema.
+\item \texttt{data/results\_n12\_k11.json}. The certificate is regenerated end to end from the shipped driver and engine above, storing the source digest under \texttt{rust\_source\_sha256} and the superseded and corrected values under \texttt{erratum\_v1\_0\_1}.
+\item \texttt{verification/verify\_release21\_gate.py}. The standalone checker runs the routine \texttt{verify\_v101\_k7\_erratum\_and\_clearance}, which recomputes both enumerations, performs unpruned direct enumerations on the ground set $[12]$ modulo $2^{61} - 1$ for every affected $s \in \{1, \dots, 5\}$, confirms the $922$ differing monomials and their valuations in the five prime channels, and audits both $n = 11$ modules (\nolinkurl{src/prove_n11_k5.py} and \nolinkurl{src/attack_k13_32_and_n11.py}) for inverted containment tests.
+\end{itemize}
+
 \subsection{Reproduction Commands}\label{subsec:repro-cmds}
 
-From the repository root, the lint checks, independent $10$-test verification suite, $19$-mutation positional and certificate gate, and deterministic PDF build execute without writing cache directories.
+From the repository root, the lint checks, independent $10$-test verification suite, $35$-mutation positional and certificate gate, and deterministic PDF build execute without writing cache directories.
 \begin{small}
 \begin{verbatim}
 ruff check --no-cache .
